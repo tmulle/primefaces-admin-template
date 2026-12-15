@@ -2,6 +2,10 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+Run commands from this application's root, where its `pom.xml` lives.
+Authentication was selected during generation. The demo's Maven profiles
+do not apply here. For local OIDC with Keycloak, start Docker or Podman first.
+
 Use JDK 21 or newer. Run `./mvnw clean verify` and then `./mvnw quarkus:dev`.
 On Windows, use `mvnw.cmd`. Open [Home](http://localhost:8082/index.xhtml).
 

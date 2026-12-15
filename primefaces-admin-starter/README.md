@@ -36,27 +36,11 @@ the four authentication modes and upgrades to existing portals.
 
 Use the [Maven archetype](../primefaces-admin-archetype/README.md) to generate
 a project with its own coordinates, Java package and application name.
-From the repository root, install the core and archetype once.
-
-```sh
-./primefaces-admin-starter/mvnw -f pom.xml -pl :primefaces-admin-core,:primefaces-admin-archetype clean install
-```
-
-From a directory outside a Maven project, run the following with JDK 21+
-and Maven. The generated application includes its own Maven wrapper.
-
-```sh
-mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
-  -DarchetypeCatalog=local \
-  -DarchetypeGroupId=io.github.mullet \
-  -DarchetypeArtifactId=primefaces-admin-archetype \
-  -DarchetypeVersion=17.0.0-M2-SNAPSHOT \
-  -DgroupId=org.example -DartifactId=helpdesk -Dversion=1.0.0-SNAPSHOT \
-  -Dpackage=org.example.helpdesk -DapplicationName="Help Desk"
-cd helpdesk
-./mvnw clean verify
-./mvnw quarkus:dev
-```
+Follow the [quick start](../README.md#generate-an-application) to install
+the core and archetype, then generate `PrimeFacesAdminDemo/customer-portal`
+outside the checkout. Choose authentication at generation time with
+`-Dauth=none` (default), `-Dauth=basic`, `-Dauth=form` or `-Dauth=oidc`.
+Run `./mvnw quarkus:dev` from the generated application directory.
 
 The existing Python helper remains available for local copies. Change the HTTP
 port if running two applications at once.

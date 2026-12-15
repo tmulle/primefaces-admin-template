@@ -9,7 +9,7 @@ navigation, configuration and tests.
 
 [![Demo dashboard with horizontal navigation in the Security light theme](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
 
-[Quick start](#generate-an-application) · [Screenshots](#screenshots) · [Run the demo](#run-the-demo) · [Choose authentication](#choose-authentication) · [Customize the layout](#customize-the-layout) · [Build and test](#build-and-test)
+[Quick start](#generate-an-application) · [Screenshots](#screenshots) · [Demo profiles](#run-the-demo) · [Choose authentication](#choose-authentication) · [Customize the layout](#customize-the-layout) · [Build and test](#build-and-test)
 
 ## Screenshots
 
@@ -98,9 +98,17 @@ or adapt the line continuations and use `mvnw.cmd` in Command Prompt.
 
 ### 1. Clone the repository
 
-Start in a workspace directory without a `pom.xml`. Your new application
-will sit alongside the checkout. If you already cloned the repository,
-open a terminal in its root and go to step 2.
+Start in a directory where you can create two folders. Keep the checkout and
+your generated applications separate. After step 5 the layout will be
+
+```text
+your-workspace/
+├── primefaces-admin-template/     # Git checkout with the Maven wrapper
+└── PrimeFacesAdminDemo/           # Your projects, outside the checkout
+    └── customer-portal/           # Generated app with its own pom.xml
+```
+
+If you already cloned the repository, open a terminal in its root and go to step 2.
 
 ```sh
 git clone https://github.com/tmulle/primefaces-admin-template.git
@@ -133,13 +141,18 @@ after changing the starter or generator.
 
 ### 4. Generate the application skeleton
 
-The first command moves up one directory so Maven creates a sibling project.
-Choose an unused `artifactId` and adjust the group, package and application
-name as needed. The example uses the default Aura theme and guest access.
+From the checkout root, create and enter `PrimeFacesAdminDemo`. This is a
+plain directory with no `pom.xml`. Run the checkout's wrapper from there.
+Maven creates a subdirectory named after `artifactId`. Choose an unused name.
+
+This example generates a guest portal with Aura. For sign-in, replace
+`-Dauth=none` with `-Dauth=basic`, `-Dauth=form` or `-Dauth=oidc` before
+running the command. See [authentication options](#choose-authentication).
 
 ```sh
-cd ..
-./primefaces-admin-template/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
+mkdir -p ../PrimeFacesAdminDemo
+cd ../PrimeFacesAdminDemo
+../primefaces-admin-template/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
@@ -147,6 +160,7 @@ cd ..
   -DgroupId=org.example \
   -DartifactId=customer-portal \
   -Dversion=1.0.0-SNAPSHOT \
+  -Dauth=none \
   -Dpackage=org.example.portal \
   -DapplicationName="Customer Portal"
 ```
@@ -173,13 +187,14 @@ starting in the original checkout with a different artifact ID.
 ## Create a form-based portal with Ocean
 
 Start in the root of the original `primefaces-admin-template` checkout after steps 1–3.
-This second example creates `service-desk` alongside `customer-portal`.
+This example creates `PrimeFacesAdminDemo/service-desk` alongside `customer-portal`.
 Stop the first server before starting the second. The generator copies the
 complete Ocean stylesheet, so the new application can use it without the themes JAR.
 
 ```sh
-cd ..
-./primefaces-admin-template/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
+mkdir -p ../PrimeFacesAdminDemo
+cd ../PrimeFacesAdminDemo
+../primefaces-admin-template/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
@@ -191,7 +206,7 @@ cd ..
   -DapplicationName="Service Desk" \
   -Dauth=form \
   -Dtheme=ocean \
-  -DthemeFile="$(pwd)/primefaces-admin-template/primefaces-admin-themes/src/main/resources/META-INF/resources/primefaces-ocean/theme.css"
+  -DthemeFile="$(pwd)/../primefaces-admin-template/primefaces-admin-themes/src/main/resources/META-INF/resources/primefaces-ocean/theme.css"
 
 cd service-desk
 ./mvnw quarkus:dev
@@ -236,9 +251,11 @@ need to specify the pairing explicitly. The generator rejects incompatible pairs
 | `basic` | `properties` | Browser authentication prompt. Use a new private browser session to switch users. |
 | `oidc` | `none` | The external provider manages accounts. Local development starts Keycloak with a sample realm. |
 
-To generate a Basic or OIDC application, add `-Dauth=basic` or `-Dauth=oidc` to
-the guest command and choose a fresh artifact ID. Run dev mode from the generated
-project root so Quarkus can find the development configuration.
+The archetype applies `-Dauth` **once during generation**. Start any generated
+application from its own directory with `./mvnw quarkus:dev` and open
+[the portal](http://localhost:8082/index.xhtml). For OIDC, start Docker or
+Podman first. To compare modes without generating another project, switch profiles in the
+[separate demo](#run-the-demo). Generated projects have no demo profiles.
 
 ### Development accounts
 
@@ -273,17 +290,38 @@ and [demo authentication walkthroughs](primefaces-admin-demo/SECURITY.md).
 
 ## Run the demo
 
-Start in the root of the cloned `primefaces-admin-template` repository.
-The demo also uses the themes JAR, so build all five modules once before starting it.
-Skip the install if you already ran the full build.
+Use the demo to try all four authentication modes without generating projects.
+From the `primefaces-admin-template` checkout root, install the demo dependencies
+once and enter the demo module. Skip the install if you already built all five modules.
 
 ```sh
-./mvnw clean install
+./mvnw -pl :primefaces-admin-core,:primefaces-admin-themes clean install
 cd primefaces-admin-demo
-./mvnw quarkus:dev
 ```
 
-Open the [demo dashboard](http://localhost:8083/index.xhtml). Try these workflows.
+### Switch authentication in dev mode
+
+Run **one** command below from `primefaces-admin-demo` so Quarkus reads its
+`config/` directory. Open [the dashboard](http://localhost:8083/index.xhtml).
+The dashboard is public in every mode. Use the avatar menu to test sign-in.
+
+| Mode | Maven command | What to expect |
+| --- | --- | --- |
+| NONE (guest) | `./mvnw quarkus:dev` | No sign-in option. Omit `-P` entirely. There is no `-Pnone` profile. |
+| BASIC | `./mvnw -Pbasic quarkus:dev` | Open [My profile](http://localhost:8083/profile.xhtml) for the browser's credentials prompt. |
+| FORM | `./mvnw -Pform quarkus:dev` | Select sign-in to open the themed login page. Sign out from the avatar menu. |
+| OIDC | `./mvnw -Poidc quarkus:dev` | Start Docker or Podman first. Quarkus starts Keycloak and imports the demo realm. Sign-in redirects to Keycloak. |
+
+Try `jordan` with `both-demo` for both roles, or compare the
+[development accounts](#development-accounts). Open **My profile** to check
+the active mode, roles and session deadlines.
+
+To switch modes, stop Quarkus with Ctrl+C, run another command in the same
+directory and open a fresh private browser session. Close all previous private
+windows first, especially after BASIC, because browsers can cache credentials.
+See the [demo security guide](primefaces-admin-demo/SECURITY.md) for browser checks.
+
+### Explore the demo
 
 1. Open **Preferences** and switch between Glass, Ocean and Security. Preview
    horizontal, static, overlay and popup navigation. Cancel a change, then save
@@ -294,20 +332,6 @@ Open the [demo dashboard](http://localhost:8083/index.xhtml). Try these workflow
    messages that survive a redirect. Preview the themed error pages.
 4. Change language and time zone. Compare the regional date, number and
    currency examples. The browser supplies the initial time zone with UTC as fallback.
-5. Stop the dev server with Ctrl+C and restart with one of the profiles below.
-   Sign in through the avatar and open **My profile** to inspect roles,
-   authentication mode and session deadlines.
-
-| Demo mode | Run from `primefaces-admin-demo` |
-| --- | --- |
-| Guest | `./mvnw quarkus:dev` |
-| Form login | `./mvnw -Pform quarkus:dev` |
-| HTTP Basic | `./mvnw -Pbasic quarkus:dev` |
-| OpenID Connect with Keycloak | `./mvnw -Poidc quarkus:dev` |
-
-The profiles let one demo exercise several configurations. In a generated
-project, you choose the authentication mechanism during generation and run
-`./mvnw quarkus:dev` directly.
 
 To inspect the bare starter, run `./mvnw quarkus:dev` from
 `primefaces-admin-template/primefaces-admin-starter` and open [the starter](http://localhost:8082/index.xhtml).

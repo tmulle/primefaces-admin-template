@@ -19,9 +19,20 @@ use `./mvnw clean verify` followed by `java -jar target/quarkus-app/quarkus-run.
 
 ## Test sign-in and role-based access
 
-The default portal runs as a guest. Restart with `./mvnw -Pform quarkus:dev`
-for form login, `-Pbasic` for HTTP Basic or `-Poidc` for Keycloak.
-See [Security examples](SECURITY.md) for setup and browser checks.
+Choose one command from this directory. Each named Maven profile adds the
+required dependencies and activates the matching Quarkus configuration.
+
+| Mode | Start dev mode | Test on [the dashboard](http://localhost:8083/index.xhtml) |
+| --- | --- | --- |
+| NONE | `./mvnw quarkus:dev` | Guest access is the default. Omit `-P`. |
+| BASIC | `./mvnw -Pbasic quarkus:dev` | Open [My profile](http://localhost:8083/profile.xhtml) to trigger the browser prompt. |
+| FORM | `./mvnw -Pform quarkus:dev` | Use the avatar menu to sign in through the themed form. |
+| OIDC | `./mvnw -Poidc quarkus:dev` | Start Docker or Podman first. Use the avatar menu to sign in through Keycloak Dev Services. |
+
+To switch, press Ctrl+C and restart with another command. Close all private
+windows and open a fresh private session to clear cached BASIC credentials.
+The following accounts work in BASIC, FORM and OIDC. See
+[Security examples](SECURITY.md) for configuration files and browser checks.
 
 | Username | Password | Roles | Administration | User-only | Either role | Both roles |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -87,13 +98,16 @@ for feature switches, custom pages, and session behavior.
 
 ## Start a separate application
 
-Run from this directory with Python 3.9 or newer. Choose a new destination outside
-the starter. The generator copies source, tests, docs and the Maven wrapper,
+For a clean application, use the [Maven archetype](../README.md#generate-an-application).
+The demo's Maven profiles are specific to this module.
+
+To copy the demo instead, run the optional helper from this directory with Python 3.9 or newer. The generator copies source, tests, docs and the Maven wrapper,
 updates names and Faces registrations, and leaves the original untouched.
 
 ```sh
-python3 scripts/create.py ../helpdesk org.example helpdesk "Help Desk"
-cd ../helpdesk
+mkdir -p ../../PrimeFacesAdminDemo
+python3 scripts/create.py ../../PrimeFacesAdminDemo/helpdesk org.example helpdesk "Help Desk"
+cd ../../PrimeFacesAdminDemo/helpdesk
 ./mvnw clean verify
 ./mvnw quarkus:dev
 ```

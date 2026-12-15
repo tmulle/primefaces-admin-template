@@ -30,13 +30,16 @@ only requires the core artifact.
 
 ## Generate an application
 
-Start in the checkout root. The following commands move to its parent directory
-and generate a sibling application. The parent must have no `pom.xml` or
-existing `service-desk` directory.
+From the `primefaces-admin-template` checkout root, move into a separate
+workspace beside the clone. Keep `PrimeFacesAdminDemo` free of a `pom.xml`.
+The checkout's wrapper generates `PrimeFacesAdminDemo/service-desk`.
+Choose a fresh artifact ID if that directory already exists. Replace
+`-Dauth=none` with a [sign-in mode](#select-authentication) if desired.
 
 ```sh
-cd ..
-./primefaces-admin-template/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
+mkdir -p ../PrimeFacesAdminDemo
+cd ../PrimeFacesAdminDemo
+../primefaces-admin-template/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
@@ -44,6 +47,7 @@ cd ..
   -DgroupId=org.example \
   -DartifactId=service-desk \
   -Dversion=1.0.0-SNAPSHOT \
+  -Dauth=none \
   -Dpackage=org.example.support \
   -DapplicationName="Service Desk"
 cd service-desk
@@ -62,8 +66,9 @@ Application versions are independent of the archetype and core versions.
 
 ## Select authentication
 
-Omit both options for a guest portal. To add sign-in, append just one
-argument such as `-Dauth=form` to the generation command. Leave
+Guest access is the default. To add sign-in, change the `-Dauth` argument
+during generation. The [demo profiles](../README.md#run-the-demo) apply only
+to the demo. Generated applications use `./mvnw quarkus:dev` in every mode. Leave
 `-DidentityStore=auto` at its default unless you want to specify the store
 explicitly. The archetype rejects incompatible pairs.
 
