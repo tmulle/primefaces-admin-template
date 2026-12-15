@@ -1,0 +1,10 @@
+<ui:composition xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" template="/template/error.xhtml">
+    <ui:param name="code" value="403"/>
+    <ui:param name="heading" value="#{msg.denied}"/>
+    <ui:param name="symbol" value="pi-lock"/>
+    <ui:param name="description" value="#{msg.deniedHelp}"/>
+    <ui:define name="actions">
+        <p:button value="#{msg.myProfile}" outcome="/profile" icon="pi pi-user" styleClass="p-button-outlined"
+                  rendered="#{not currentUser.guest and app.profile}"/>
+    </ui:define>
+</ui:composition>

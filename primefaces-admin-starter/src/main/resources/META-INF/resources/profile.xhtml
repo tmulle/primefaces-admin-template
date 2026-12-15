@@ -1,0 +1,21 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" xmlns:p="primefaces" template="/template/template.xhtml">
+    <ui:define name="title">#{msg.myProfile}</ui:define>
+    <ui:define name="content">
+        <section class="card mx-auto" style="max-width:32rem">
+            <h2>#{msg.myProfile}</h2>
+            <div class="flex align-items-center gap-3 mb-4">
+                <h:graphicImage value="#{currentUser.avatarUrl}" rendered="#{not empty currentUser.avatarUrl}"
+                                alt="" width="64" height="64" styleClass="border-circle"/>
+                <div>
+                    <h:outputText value="#{currentUser.displayName}" styleClass="block text-xl font-semibold"/>
+                    <h:outputText value="#{currentUser.title}" styleClass="text-color-secondary"/>
+                </div>
+            </div>
+            <p>#{msg.username} <strong><h:outputText value="#{currentUser.username}"/></strong></p>
+            <h:form rendered="#{currentUser.logoutAvailable}">
+                <p:commandButton value="#{msg.signOut}" action="#{currentUser.logout}" ajax="false" onclick="if (!AdminSession.requestSignOut(this)) return false;" icon="pi pi-sign-out"/>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

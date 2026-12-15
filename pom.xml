@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.github.mullet</groupId>
+    <artifactId>primefaces-admin-build</artifactId>
+    <version>17.0.0-M2-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <modules>
+        <module>primefaces-admin-core</module>
+        <module>primefaces-admin-starter</module>
+        <module>primefaces-admin-themes</module>
+        <module>primefaces-admin-demo</module>
+        <module>primefaces-admin-archetype</module>
+    </modules>
+</project>

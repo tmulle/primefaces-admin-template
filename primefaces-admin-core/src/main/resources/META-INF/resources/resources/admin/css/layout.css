@@ -1,0 +1,475 @@
+/* PrimeFlex 3 utilities */
+:root, [data-p-scope] {
+    --primary-color: var(--p-primary-color);
+    --primary-color-text: var(--p-primary-contrast-color);
+    --text-color: var(--p-text-color);
+    --text-color-secondary: var(--p-text-muted-color);
+    --surface-card: var(--app-card);
+    --surface-border: var(--p-content-border-color);
+    --surface-hover: var(--p-content-hover-background);
+    --surface-overlay: var(--p-overlay-popover-background);
+    --border-radius: var(--p-border-radius-md);
+    --font-family: var(--p-typography-font-family);
+    --surface-ground: var(--app-body-bg);
+    --surface-section: var(--app-surface);
+    --surface-0: var(--p-surface-0);
+    --surface-50: var(--p-surface-50);
+    --surface-100: var(--p-surface-100);
+    --surface-200: var(--p-surface-200);
+    --surface-300: var(--p-surface-300);
+    --surface-400: var(--p-surface-400);
+    --surface-500: var(--p-surface-500);
+    --surface-600: var(--p-surface-600);
+    --surface-700: var(--p-surface-700);
+    --surface-800: var(--p-surface-800);
+    --surface-900: var(--p-surface-900);
+    --blue-50: var(--p-blue-50);
+    --blue-100: var(--p-blue-100);
+    --blue-200: var(--p-blue-200);
+    --blue-300: var(--p-blue-300);
+    --blue-400: var(--p-blue-400);
+    --blue-500: var(--p-blue-500);
+    --blue-600: var(--p-blue-600);
+    --blue-700: var(--p-blue-700);
+    --blue-800: var(--p-blue-800);
+    --blue-900: var(--p-blue-900);
+    --green-50: var(--p-green-50);
+    --green-100: var(--p-green-100);
+    --green-200: var(--p-green-200);
+    --green-300: var(--p-green-300);
+    --green-400: var(--p-green-400);
+    --green-500: var(--p-green-500);
+    --green-600: var(--p-green-600);
+    --green-700: var(--p-green-700);
+    --green-800: var(--p-green-800);
+    --green-900: var(--p-green-900);
+    --yellow-50: var(--p-yellow-50);
+    --yellow-100: var(--p-yellow-100);
+    --yellow-200: var(--p-yellow-200);
+    --yellow-300: var(--p-yellow-300);
+    --yellow-400: var(--p-yellow-400);
+    --yellow-500: var(--p-yellow-500);
+    --yellow-600: var(--p-yellow-600);
+    --yellow-700: var(--p-yellow-700);
+    --yellow-800: var(--p-yellow-800);
+    --yellow-900: var(--p-yellow-900);
+    --cyan-50: var(--p-cyan-50);
+    --cyan-100: var(--p-cyan-100);
+    --cyan-200: var(--p-cyan-200);
+    --cyan-300: var(--p-cyan-300);
+    --cyan-400: var(--p-cyan-400);
+    --cyan-500: var(--p-cyan-500);
+    --cyan-600: var(--p-cyan-600);
+    --cyan-700: var(--p-cyan-700);
+    --cyan-800: var(--p-cyan-800);
+    --cyan-900: var(--p-cyan-900);
+    --pink-50: var(--p-pink-50);
+    --pink-100: var(--p-pink-100);
+    --pink-200: var(--p-pink-200);
+    --pink-300: var(--p-pink-300);
+    --pink-400: var(--p-pink-400);
+    --pink-500: var(--p-pink-500);
+    --pink-600: var(--p-pink-600);
+    --pink-700: var(--p-pink-700);
+    --pink-800: var(--p-pink-800);
+    --pink-900: var(--p-pink-900);
+    --indigo-50: var(--p-indigo-50);
+    --indigo-100: var(--p-indigo-100);
+    --indigo-200: var(--p-indigo-200);
+    --indigo-300: var(--p-indigo-300);
+    --indigo-400: var(--p-indigo-400);
+    --indigo-500: var(--p-indigo-500);
+    --indigo-600: var(--p-indigo-600);
+    --indigo-700: var(--p-indigo-700);
+    --indigo-800: var(--p-indigo-800);
+    --indigo-900: var(--p-indigo-900);
+    --teal-50: var(--p-teal-50);
+    --teal-100: var(--p-teal-100);
+    --teal-200: var(--p-teal-200);
+    --teal-300: var(--p-teal-300);
+    --teal-400: var(--p-teal-400);
+    --teal-500: var(--p-teal-500);
+    --teal-600: var(--p-teal-600);
+    --teal-700: var(--p-teal-700);
+    --teal-800: var(--p-teal-800);
+    --teal-900: var(--p-teal-900);
+    --orange-50: var(--p-orange-50);
+    --orange-100: var(--p-orange-100);
+    --orange-200: var(--p-orange-200);
+    --orange-300: var(--p-orange-300);
+    --orange-400: var(--p-orange-400);
+    --orange-500: var(--p-orange-500);
+    --orange-600: var(--p-orange-600);
+    --orange-700: var(--p-orange-700);
+    --orange-800: var(--p-orange-800);
+    --orange-900: var(--p-orange-900);
+    --bluegray-50: var(--p-slate-50);
+    --bluegray-100: var(--p-slate-100);
+    --bluegray-200: var(--p-slate-200);
+    --bluegray-300: var(--p-slate-300);
+    --bluegray-400: var(--p-slate-400);
+    --bluegray-500: var(--p-slate-500);
+    --bluegray-600: var(--p-slate-600);
+    --bluegray-700: var(--p-slate-700);
+    --bluegray-800: var(--p-slate-800);
+    --bluegray-900: var(--p-slate-900);
+    --purple-50: var(--p-purple-50);
+    --purple-100: var(--p-purple-100);
+    --purple-200: var(--p-purple-200);
+    --purple-300: var(--p-purple-300);
+    --purple-400: var(--p-purple-400);
+    --purple-500: var(--p-purple-500);
+    --purple-600: var(--p-purple-600);
+    --purple-700: var(--p-purple-700);
+    --purple-800: var(--p-purple-800);
+    --purple-900: var(--p-purple-900);
+    --red-50: var(--p-red-50);
+    --red-100: var(--p-red-100);
+    --red-200: var(--p-red-200);
+    --red-300: var(--p-red-300);
+    --red-400: var(--p-red-400);
+    --red-500: var(--p-red-500);
+    --red-600: var(--p-red-600);
+    --red-700: var(--p-red-700);
+    --red-800: var(--p-red-800);
+    --red-900: var(--p-red-900);
+    --gray-50: var(--p-gray-50);
+    --gray-100: var(--p-gray-100);
+    --gray-200: var(--p-gray-200);
+    --gray-300: var(--p-gray-300);
+    --gray-400: var(--p-gray-400);
+    --gray-500: var(--p-gray-500);
+    --gray-600: var(--p-gray-600);
+    --gray-700: var(--p-gray-700);
+    --gray-800: var(--p-gray-800);
+    --gray-900: var(--p-gray-900);
+    --primary-50: var(--p-primary-50);
+    --primary-100: var(--p-primary-100);
+    --primary-200: var(--p-primary-200);
+    --primary-300: var(--p-primary-300);
+    --primary-400: var(--p-primary-400);
+    --primary-500: var(--p-primary-500);
+    --primary-600: var(--p-primary-600);
+    --primary-700: var(--p-primary-700);
+    --primary-800: var(--p-primary-800);
+    --primary-900: var(--p-primary-900);
+}
+
+/* Page surfaces inherit the active preset, including translucent document backgrounds. */
+html { background-color: var(--app-body-bg); font-family: system-ui, sans-serif; }
+body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background: var(--app-document-background);
+    color: var(--p-text-color);
+    font-family: var(--p-typography-font-family);
+    font-weight: var(--p-typography-font-weight);
+    font-size: var(--p-typography-font-size);
+    line-height: var(--p-typography-line-height);
+}
+:where(h1,h2,h3,h4,h5,h6) { line-height: 1.25; margin-block: 1.25rem .75rem; }
+:where(h1,h2,h3,h4,h5,h6,p):first-child { margin-block-start: 0; }
+:where(.card, .layout-content) > p:last-child { margin-block-end: 0; }
+hr { border: none; border-block-start: 1px solid var(--p-content-border-color); }
+.card {
+    box-sizing: border-box;
+    padding: var(--p-card-body-padding);
+    border-radius: var(--p-card-border-radius);
+    box-shadow: var(--p-card-shadow);
+    color: var(--p-card-color);
+    background: var(--app-card);
+}
+a.card { text-decoration: none; }
+.card + .card { margin-block-start: 1rem; }
+.card-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.card-subtitle { color: var(--p-text-muted-color); }
+
+/* Reserve space only for pinned navigation. Other modes float above the content. */
+.layout-wrapper {
+    --bar: 4rem;
+    --rail: min(17rem, 88vw);
+    --gutter: clamp(1rem, 2vw, 2.25rem);
+    --edge: 1px solid var(--p-content-border-color);
+    --row: 0rem;
+}
+.layout-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding-block-start: calc(var(--bar) + var(--row));
+}
+[data-sidebar] .layout-main { margin-inline-start: var(--rail); }
+.layout-content { flex: 1; padding: var(--gutter); min-width: 0; }
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem var(--gutter);
+    background: var(--app-footer-background);
+    color: var(--app-footer-color);
+    border-block-start: var(--edge);
+}
+.topbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 102;
+    background: var(--app-header-background);
+    color: var(--app-header-color);
+    border-block-end: var(--edge);
+}
+.topbar-main, .brand, .account {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+.topbar-main { padding-inline: var(--gutter); height: var(--bar); }
+.brand {
+    color: inherit;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 700;
+    min-width: 0;
+    text-decoration: none;
+}
+.brand i { font-size: 1.45rem; }
+.brand span, .user-info > span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.account { margin-inline-start: auto; flex: none; }
+.user-info { display: grid; max-width: 22vw; text-align: end; }
+.username { font-weight: 600; }
+.userrole { font-size: .85em; }
+.topbar button, .layout-config-button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 0; background: transparent; }
+:is(#menu-button, #user-display, #scheme-toggle):not([hidden]), .avatar {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    flex: none;
+    border-radius: 50%;
+}
+#menu-button span, #scheme-toggle i { font-size: 1.2rem; }
+.avatar { object-fit: cover; color: var(--p-primary-contrast-color); background: var(--p-primary-color); }
+:is(#menu-button, #scheme-toggle):hover { background: var(--app-header-hover-background); }
+#topbar-menu {
+    position: absolute;
+    inset-block-start: calc(100% + .35rem);
+    inset-inline-end: var(--gutter);
+    inline-size: min(21rem, 100vw - 2rem);
+    max-height: calc(100dvh - var(--bar) - 1rem);
+    border-radius: var(--p-overlay-popover-border-radius);
+}
+#topbar-menu, #portal-navigation {
+    background: var(--app-menu-background);
+    color: var(--app-menu-color);
+    box-shadow: var(--p-overlay-popover-shadow);
+    padding: .65rem;
+    overflow: auto;
+    box-sizing: border-box;
+    overscroll-behavior: contain;
+}
+:is(#portal-navigation, #topbar-menu) :is(a, summary, button):not([hidden]) {
+    cursor: pointer;
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: .7rem;
+    min-height: 2.65rem;
+    padding: .65rem .85rem;
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--p-menu-item-border-radius);
+    overflow-wrap: anywhere;
+}
+:is(#portal-navigation, #topbar-menu) :is(a,summary,button):is(:hover,:focus-visible),
+#portal-navigation :is(a[aria-current="page"], details:has(a[aria-current="page"]) > summary) {
+    background: var(--app-menu-hover-background);
+    color: var(--app-menu-hover-color);
+}
+/* Mark the path visually while only the destination announces the current page. */
+#portal-navigation :is(a[aria-current="page"], details:has(a[aria-current="page"]) > summary) {
+    box-shadow: var(--app-menu-indicator);
+    font-weight: 600;
+}
+:is(#portal-navigation, #topbar-menu) summary::-webkit-details-marker { display: none; }
+:is(#portal-navigation, #topbar-menu) summary::after {
+    content: "";
+    margin-inline-start: auto;
+    width: .4rem;
+    height: .4rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+:is(#portal-navigation, #topbar-menu) details[open] > summary::after { transform: rotate(225deg); }
+:is(#portal-navigation, #topbar-menu) details > :is(details,a,button):not([hidden]) { padding-inline-start: 1.5rem; }
+/* Separate stacked rows, including the first item below an expanded group. */
+#portal-navigation :is(summary, a, details) + :is(a, details, .flyout) {
+    margin-block-start: .25rem;
+}
+/* Only the deepest visible item on the active path carries the bar. */
+#portal-navigation details[open]:has(a[aria-current="page"]) > summary { box-shadow: none; }
+
+/* Vertical layouts indent each level. */
+.layout-wrapper:not(.layout-menu-horizontal) #portal-navigation {
+    details > :not(summary) {
+        margin-inline-start: 1rem;
+        width: auto;
+    }
+    details > :is(details,a,button):not([hidden]) { padding-inline-start: .85rem; }
+    details > details:not([hidden]) { padding-inline-start: 0; }
+}
+#topbar-menu ul { list-style: none; padding-inline: 1rem; }
+#topbar-menu li i { margin-inline-end: .5rem; }
+#portal-navigation {
+    position: fixed;
+    inset-block: var(--bar) 0;
+    inset-inline-start: 0;
+    width: var(--rail);
+    z-index: 101;
+}
+[data-sidebar] #portal-navigation { box-shadow: none; border-inline-end: var(--edge); }
+@media (width > 64rem) {
+    .layout-menu-popup #portal-navigation {
+        inset: calc(var(--bar) + .5rem) auto auto var(--gutter);
+        max-height: calc(100dvh - var(--bar) - 1rem);
+        border-radius: var(--p-menu-border-radius);
+    }
+    .layout-menu-horizontal { --row: 3.5rem; }
+    .layout-menu-horizontal #portal-navigation:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: .35rem;
+        width: 100%;
+        height: var(--row);
+        overflow: visible;
+        padding-inline: var(--gutter);
+        border-block-end: var(--edge);
+        box-shadow: none;
+    }
+    .layout-menu-horizontal #portal-navigation > :is(a, details),
+    .layout-menu-horizontal #portal-navigation > details > .flyout { margin-block-start: 0; }
+    .layout-menu-horizontal #portal-navigation > a:not([hidden]) { width: auto; }
+    .layout-menu-horizontal #portal-navigation > details { position: relative; }
+    .layout-menu-horizontal #portal-navigation > details > .flyout {
+        position: absolute;
+        inset-block-start: calc(100% + .4rem);
+        min-width: 16rem;
+        max-height: calc(100dvh - var(--bar) - var(--row) - 1rem);
+        overflow: auto;
+        padding: .5rem;
+        background: var(--app-menu-background);
+        border-radius: var(--p-menu-border-radius);
+        box-shadow: var(--p-overlay-popover-shadow);
+    }
+}
+@media (max-width: 40rem) {
+    .user-info { display: none; }
+    .topbar-main, .account { gap: .25rem; }
+    .topbar-main { padding-inline: .5rem; }
+}
+@media (max-width: 64rem) {
+    body:has(#portal-navigation:not([hidden])) { overflow: hidden; }
+}
+
+/* Keep preferences independent of the current navigation mode. */
+.layout-config {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 1001;
+    width: min(100%, 28rem);
+    box-sizing: border-box;
+    padding: 1rem;
+    overflow: auto;
+    background: var(--app-preferences-background);
+    box-shadow: var(--p-overlay-modal-shadow);
+}
+.layout-config:not(.layout-config-active) { display: none; }
+.layout-config-button {
+    position: fixed;
+    inset: 48% 0 auto auto;
+    z-index: 100;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--p-border-radius-md) 0 0 var(--p-border-radius-md);
+    background: var(--p-primary-color);
+    color: var(--p-primary-contrast-color);
+    box-shadow: var(--p-overlay-popover-shadow);
+}
+.layout-config-button i { font-size: 1.5rem; }
+.layout-config-button:hover { background: var(--p-primary-hover-color); }
+.exception-body {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 1rem;
+}
+
+.exception-panel {
+    width: min(100%, 34rem);
+    box-sizing: border-box;
+    background: var(--app-card);
+    color: var(--p-card-color);
+    border-radius: var(--p-card-border-radius);
+    box-shadow: var(--p-card-shadow);
+    padding: clamp(1.5rem, 6vw, 4rem);
+    text-align: center;
+
+    > i { color: var(--p-primary-color); }
+    h1 { margin: .5rem 0 1rem; font-size: 2rem; }
+    p { color: var(--p-text-muted-color); margin-bottom: 2rem; }
+}
+
+.layout-config-close {
+    float: right;
+    background: transparent;
+    color: var(--p-text-color);
+    border: none;
+    cursor: pointer;
+    padding: .5rem;
+}
+.layout-config-close:hover { background: var(--p-content-hover-background); }
+.layout-content {
+    overflow-wrap: anywhere;
+}
+
+:is(.topbar a, .footer a, .layout-config-button, .layout-config-close, #user-display, #topbar-menu summary, .account-preferences, a.card):focus-visible {
+    outline: var(--p-focus-ring-width) var(--p-focus-ring-style) var(--p-focus-ring-color);
+    outline-offset: var(--p-focus-ring-offset);
+    box-shadow: var(--p-focus-ring-shadow);
+}
+
+/* Keep the native Growl palette and make its close control available without hover. */
+.p-growl[data-toast-position] {
+    max-height: calc(100dvh - 2 * var(--p-growl-offset));
+    overflow-y: auto;
+}
+.p-growl[data-toast-position^="bottom-"] { top: auto; bottom: var(--p-growl-offset); }
+.p-growl[data-toast-position$="-left"] { right: auto; left: var(--p-growl-offset); }
+.p-growl[data-toast-position$="-center"] { right: auto; left: 50%; transform: translateX(-50%); }
+.p-growl[data-toast-position] .p-growl-icon-close { display: inline-flex !important; }
+.p-growl[data-toast-position] .p-growl-icon-close:focus-visible {
+    outline: var(--p-focus-ring-width) var(--p-focus-ring-style) var(--p-focus-ring-color);
+    outline-offset: var(--p-focus-ring-offset);
+}
+
+/* Keep the commit actions available while browsing the optional theme controls. */
+#preference-buttons {
+    position: sticky;
+    bottom: -1rem;
+    z-index: 2;
+    margin: 1rem -1rem -1rem;
+    padding: .8rem 1rem;
+    border-top: 1px solid var(--p-content-border-color);
+    background: var(--p-overlay-modal-background);
+}
+
+.pref-theme .p-themeconfigurator { width: 100%; max-width: none; }
+
+.portal-dialog { max-width: calc(100vw - 2rem); }
+#sessionCountdown [role="timer"] { font-variant-numeric: tabular-nums; }
+#sessionCountdown progress { accent-color: var(--p-primary-color); }
+
+.layout-config input[name="admin-scheme"] {
+    accent-color: var(--p-primary-color);
+    cursor: pointer;
+    margin: 0;
+}

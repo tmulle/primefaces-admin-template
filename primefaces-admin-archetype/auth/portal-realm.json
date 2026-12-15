@@ -1,0 +1,88 @@
+{
+  "realm": "portal",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin"
+      },
+      {
+        "name": "user"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "portal",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "local-portal-demo-secret",
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "http://localhost:8082/*",
+        "http://127.0.0.1:8082/*"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "+"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "samanta",
+      "enabled": true,
+      "firstName": "Samanta",
+      "lastName": "Rivera",
+      "email": "samanta@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "admin"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "alex",
+      "enabled": true,
+      "firstName": "Alex",
+      "lastName": "Reed",
+      "email": "alex@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "user"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "user-demo",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "jordan",
+      "enabled": true,
+      "firstName": "Jordan",
+      "lastName": "Lee",
+      "email": "jordan@example.invalid",
+      "emailVerified": true,
+      "realmRoles": [
+        "admin",
+        "user"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "both-demo",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

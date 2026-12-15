@@ -1,0 +1,70 @@
+<ui:composition xmlns:a="jakarta.faces.composite/admin" xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces">
+        <ui:include src="heading.xhtml"/>
+        <div class="grid mb-3">
+            <ui:repeat value="#{requestDesk.stages}" var="stage" varStatus="pos">
+                <div class="col-12 md:col-4">
+                    <h:link outcome="/examples/board" styleClass="card flex align-items-center gap-3">
+                        <i class="pi #{stage eq 'New' ? 'pi-inbox' : stage eq 'In progress' ? 'pi-clock' : 'pi-check-circle'} request-stage-icon"
+                           aria-hidden="true"/>
+                        <span class="text-color font-semibold">#{msg['stage'.concat(pos.index)]}</span>
+                        <strong class="text-3xl ml-auto">#{requestDesk.inStage(stage).size()}</strong>
+                    </h:link>
+                </div>
+            </ui:repeat>
+        </div>
+        <div class="grid">
+            <div class="col-12 lg:col-8">
+                <p:panel header="#{msg.recent}">
+                    <p:dataTable value="#{requestDesk.tickets}" var="ticket" rows="7" lazy="false" reflow="true">
+                        <p:column headerText="#{msg.subject}"><h:outputText value="#{ticket.subject}"/></p:column>
+                        <p:column headerText="#{msg.requester}"><h:outputText value="#{ticket.requester}"/></p:column>
+                        <p:column headerText="#{msg.status}"><p:tag value="#{ticket.statusLabel}" severity="#{ticket.severity}"/></p:column>
+                    </p:dataTable>
+                </p:panel>
+            </div>
+            <div class="col-12 lg:col-4">
+                <p:panel header="#{msg.activeQueue}">
+                    <ui:param name="activeRequests" value="#{requestDesk.activePreview}"/>
+                    <h:outputText value="#{msg.noStage}" rendered="#{empty activeRequests}"/>
+                    <ui:repeat value="#{activeRequests}" var="item">
+                        <div class="flex align-items-center gap-2 py-2">
+                            <i class="pi pi-clock text-color-secondary" aria-hidden="true"/>
+                            <div class="flex-auto">
+                                <h:outputText value="#{item.subject}" styleClass="block font-semibold"/>
+                                <h:outputText value="#{item.requester}" styleClass="text-color-secondary text-sm"/>
+                            </div>
+                            <h:outputText value="#{item.priorityLabel}" styleClass="text-sm"/>
+                        </div>
+                    </ui:repeat>
+                    <h:link outcome="/examples/board" styleClass="inline-flex align-items-center gap-2 mt-2">
+                        #{msg.boardTitle}<i class="pi pi-arrow-right" aria-hidden="true"/>
+                    </h:link>
+                </p:panel>
+            </div>
+        </div>
+        <section class="card mt-3" id="regional-formats">
+            <h3 class="mt-0">#{msg.formats}</h3>
+            <dl class="flex flex-wrap gap-4 mb-0">
+                <div class="flex-auto">
+                    <dt class="text-color-secondary mb-1">#{msg.dateTime}</dt>
+                    <dd class="m-0"><a:timestamp value="#{formatExample.timestamp}"/></dd>
+                </div>
+                <div class="flex-auto">
+                    <dt class="text-color-secondary mb-1">#{msg.number}</dt>
+                    <dd class="m-0"><h:outputText value="#{formatExample.amount}">
+                        <f:convertNumber type="number" locale="#{i18n.locale}"/>
+                    </h:outputText></dd>
+                </div>
+                <div class="flex-auto">
+                    <dt class="text-color-secondary mb-1">#{msg.currency}</dt>
+                    <dd class="m-0"><h:outputText value="#{formatExample.amount}">
+                        <f:convertNumber type="currency" locale="#{i18n.locale}"/>
+                    </h:outputText></dd>
+                </div>
+            </dl>
+        </section>
+</ui:composition>

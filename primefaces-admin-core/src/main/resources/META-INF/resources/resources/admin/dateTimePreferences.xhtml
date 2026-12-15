@@ -1,0 +1,67 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite"
+      xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
+<cc:interface/>
+<cc:implementation>
+    <p:outputPanel id="editor" styleClass="dt-editor flex flex-column gap-3">
+        <div class="flex align-items-center justify-content-between">
+            <h5 class="m-0"><i class="pi pi-clock mr-2" aria-hidden="true"/>#{preferencesView.labels.dtHeading}</h5>
+            <p:commandButton id="reset" icon="pi pi-refresh" value="#{preferencesView.labels.dtReset}" styleClass="p-button-text p-button-sm"
+                             process="@this" action="#{preferencesView.time.reset}" update="@(.dt-editor) @(.dt-state)"
+                             oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+        </div>
+        <div>
+            <p:outputLabel for="mode" value="#{preferencesView.labels.dtZone}" styleClass="block mb-2"/>
+            <p:selectOneMenu panelStyleClass="dt-options" id="mode" value="#{preferencesView.time.mode}" styleClass="w-full">
+                <f:selectItem itemValue="browser" itemLabel="#{preferencesView.labels.dtBrowser} (#{preferencesView.time.browserZone})"/>
+                <f:selectItem itemValue="utc" itemLabel="UTC"/>
+                <f:selectItem itemValue="custom" itemLabel="#{preferencesView.labels.dtCustom}"/>
+                <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+            </p:selectOneMenu>
+        </div>
+        <ui:fragment rendered="#{preferencesView.time.mode eq 'custom'}">
+            <div>
+                <p:outputLabel for="zone" value="#{preferencesView.labels.dtCustom}" styleClass="block mb-2"/>
+                <p:selectOneMenu panelStyleClass="dt-options" id="zone" value="#{preferencesView.time.customZone}" styleClass="w-full"
+                                 filter="true" filterMatchMode="contains" autoWidth="false">
+                    <f:selectItems value="#{preferencesView.time.zoneChoices}"/>
+                    <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                </p:selectOneMenu>
+            </div>
+        </ui:fragment>
+        <div class="flex flex-wrap gap-2">
+            <div class="flex-1">
+                <p:outputLabel for="date" value="#{preferencesView.labels.dtDate}" styleClass="block mb-2"/>
+                <p:selectOneMenu panelStyleClass="dt-options" id="date" value="#{preferencesView.time.dateStyle}" styleClass="w-full" autoWidth="false">
+                    <f:selectItem itemValue="default" itemLabel="#{preferencesView.labels.dtLocale}"/>
+                    <f:selectItem itemValue="short" itemLabel="#{preferencesView.labels.dtShort}"/>
+                    <f:selectItem itemValue="medium" itemLabel="#{preferencesView.labels.dtMedium}"/>
+                    <f:selectItem itemValue="long" itemLabel="#{preferencesView.labels.dtLong}"/>
+                    <f:selectItem itemValue="full" itemLabel="#{preferencesView.labels.dtFull}"/>
+                    <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                </p:selectOneMenu>
+            </div>
+            <div class="flex-1">
+                <p:outputLabel for="clock" value="#{preferencesView.labels.dtTime}" styleClass="block mb-2"/>
+                <p:selectOneMenu panelStyleClass="dt-options" id="clock" value="#{preferencesView.time.clock}" styleClass="w-full" autoWidth="false">
+                    <f:selectItem itemValue="default" itemLabel="#{preferencesView.labels.dtLocale}"/>
+                    <f:selectItem itemValue="12" itemLabel="#{preferencesView.labels.dt12}"/>
+                    <f:selectItem itemValue="24" itemLabel="#{preferencesView.labels.dt24}"/>
+                    <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                </p:selectOneMenu>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <p:selectBooleanCheckbox id="seconds" value="#{preferencesView.time.showSeconds}" itemLabel="#{preferencesView.labels.dtSeconds}">
+                <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+            </p:selectBooleanCheckbox>
+            <p:selectBooleanCheckbox id="suffix" value="#{preferencesView.time.showTimeZone}" itemLabel="#{preferencesView.labels.dtShowZone}">
+                <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+            </p:selectBooleanCheckbox>
+        </div>
+        <div class="surface-ground border-round p-3">
+            <span class="block text-sm text-color-secondary mb-1">#{preferencesView.labels.dtPreview}</span>
+            <span class="dt-preview font-medium"></span>
+        </div>
+    </p:outputPanel>
+</cc:implementation>
+</html>

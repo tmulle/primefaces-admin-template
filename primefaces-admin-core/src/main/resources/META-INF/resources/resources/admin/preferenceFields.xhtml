@@ -1,0 +1,22 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite"
+      xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets"
+      xmlns:a="jakarta.faces.composite/admin" xmlns:p="primefaces">
+<cc:interface>
+    <cc:attribute name="language" type="java.lang.Boolean" default="true"/>
+    <cc:attribute name="dateTime" type="java.lang.Boolean" default="true"/>
+</cc:interface>
+<cc:implementation>
+    <ui:fragment rendered="#{cc.attrs.language}">
+        <p:outputPanel styleClass="preference-language">
+            <h5><p:outputLabel for="language" value="#{preferencesView.labels.language}"/></h5>
+            <p:selectOneMenu id="language" value="#{preferencesView.languageTag}" panelStyleClass="dt-options" styleClass="w-full">
+                <f:selectItems value="#{i18n.languages}"/>
+                <p:ajax process="@this" update="@(.preference-language) @(.dt-editor) @(.dt-state) @(.preference-actions) @(.layout-options)"
+                        oncomplete="AdminTime.refresh()"/>
+            </p:selectOneMenu>
+            <hr/>
+        </p:outputPanel>
+    </ui:fragment>
+    <a:dateTimePreferences rendered="#{cc.attrs.dateTime}" id="dateTime"/>
+</cc:implementation>
+</html>

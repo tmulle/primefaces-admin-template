@@ -1,0 +1,24 @@
+@layer primefaces.tokens {
+    /* Shell defaults. Keep document backgrounds separate from solid surface colors. */
+    :where(:root, [data-p-scope]) {
+        --app-document-background: var(--p-document-background);
+        --app-body-bg: light-dark(var(--p-surface-50), var(--p-surface-950));
+        --app-surface: var(--p-content-background);
+        --app-card: var(--p-card-background);
+        --app-footer-background: var(--app-surface);
+        --app-footer-color: var(--p-text-color);
+        --app-preferences-background: var(--p-overlay-modal-background);
+    }
+
+    /* App themes can override these defaults on :root or on a scoped container. */
+    :where(:root, [data-p-scope]) {
+        --app-header-background: var(--p-toolbar-background);
+        --app-header-color: var(--p-toolbar-color);
+        --app-menu-background: var(--p-menu-background);
+        --app-menu-indicator: inset .2rem 0 var(--p-primary-color);
+        --app-menu-color: var(--p-menu-item-color);
+        --app-menu-hover-background: var(--p-menu-item-focus-background);
+        --app-menu-hover-color: var(--p-menu-item-focus-color);
+        --app-header-hover-background: var(--p-content-hover-background);
+    }
+}

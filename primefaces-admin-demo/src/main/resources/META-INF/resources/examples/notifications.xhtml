@@ -1,0 +1,35 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:a="jakarta.faces.composite/admin"
+                template="/template/template.xhtml">
+    <ui:define name="title">#{msg.notifications}</ui:define>
+    <ui:define name="content">
+        <a:pageHeader title="#{msg.notifications}"/>
+        <h:form id="notices" styleClass="card">
+            <h3 class="mt-0">#{msg.noticeSeverity}</h3>
+            <p>#{msg.noticeHelp}</p>
+            <div class="flex flex-wrap gap-2">
+                <p:commandButton id="success" value="#{msg.toastSuccess}" action="#{notificationView.success}" process="@this" icon="pi pi-check-circle" styleClass="p-button-success"/>
+                <p:commandButton id="info" value="#{msg.noticeInformation}" action="#{notificationView.info}" process="@this" icon="pi pi-info-circle" styleClass="p-button-info"/>
+                <p:commandButton id="warn" value="#{msg.noticeWarning}" action="#{notificationView.warn}" process="@this" icon="pi pi-exclamation-triangle" styleClass="p-button-warn"/>
+                <p:commandButton id="error" value="#{msg.noticeErrorLabel}" action="#{notificationView.error}" process="@this" icon="pi pi-times-circle" styleClass="p-button-danger"/>
+                <p:commandButton id="fatal" value="#{msg.noticeCritical}" action="#{notificationView.fatal}" process="@this" icon="pi pi-exclamation-circle" styleClass="p-button-contrast"/>
+            </div>
+            <hr/>
+            <div class="flex flex-wrap gap-2">
+                <p:commandButton id="duplicate" value="#{msg.noticeDuplicate}" action="#{notificationView.duplicate}" process="@this" icon="pi pi-clone" styleClass="p-button-outlined"/>
+                <p:commandButton id="redirect" value="#{msg.noticeRedirect}" action="#{notificationView.redirect}" ajax="false" icon="pi pi-refresh" styleClass="p-button-outlined"/>
+            </div>
+        </h:form>
+        <h:form id="aliasForm" styleClass="card">
+            <h3 class="mt-0">#{msg.noticeField}</h3>
+            <p>#{msg.noticeFieldHelp}</p>
+            <p:outputLabel for="alias" value="#{msg.username}" styleClass="block mb-2"/>
+            <div class="flex flex-wrap gap-2">
+                <p:inputText id="alias" value="#{notificationView.alias}" required="true"/>
+                <p:commandButton id="check" value="#{msg.noticeCheck}" action="#{notificationView.check}"
+                                 process="@form" update="@form" icon="pi pi-check"/>
+            </div>
+            <p:message for="alias" display="text"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

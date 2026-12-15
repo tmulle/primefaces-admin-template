@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Build from the maintained application. Only the generated copy is parameterized. -->
+<project name="assemble-archetype" default="assemble">
+    <target name="assemble">
+        <fail message="The sibling primefaces-admin starter is required">
+            <condition><not><available file="${starter}/pom.xml"/></not></condition>
+        </fail>
+        <delete dir="${template}"/>
+        <!-- Keep dotfiles out of the archive scanner's default excludes. -->
+        <copy file="${starter}/.gitignore" tofile="${template}/gitignore.txt"/>
+        <copy todir="${template}">
+            <fileset dir="${starter}/.." includes="LICENSE,THIRD-PARTY-NOTICES.md"/>
+        </copy>
+        <copy file="application.md" tofile="${template}/README.md"/>
+        <copy todir="${template}" includeEmptyDirs="false">
+            <fileset dir="${starter}">
+                <include name="pom.xml"/>
+                <include name="src/main/resources/**"/>
+                <include name="src/main/docker/**"/>
+                <include name="mvnw"/>
+                <include name="mvnw.cmd"/>
+                <include name=".mvn/wrapper/maven-wrapper.properties"/>
+
+                <include name="scripts/*.cjs"/>
+                <include name="docs/**"/>
+                <include name="ARCHITECTURE.md"/>
+                <include name="SECURITY.md"/>
+            </fileset>
+        </copy>
+
+        <!-- Conditional file sets select the development identities for one mechanism. -->
+        <copy file="auth/application-dev.properties" tofile="${template}/config/application.properties"/>
+        <copy file="auth/portal-realm.json" todir="${template}/dev"/>
+
+        <!-- The descriptor prefixes packaged files with the requested Java package. -->
+        <copy todir="${template}/src/main/java">
+            <fileset dir="${starter}/src/main/java/io/github/mullet/admin"/>
+        </copy>
+        <copy todir="${template}/src/test/java">
+            <fileset dir="${starter}/src/test/java/io/github/mullet/admin"/>
+        </copy>
+        <replace dir="${template}/src" includes="**/*.java" encoding="UTF-8">
+            <replacefilter token="package io.github.mullet.admin." value="package $${package}."/>
+            <replacefilter token="import io.github.mullet.admin.portal." value="import $${package}.portal."/>
+            <replacefilter token="import io.github.mullet.admin.security." value="import $${package}.security."/>
+        </replace>
+
+        <!-- Generated projects keep their notices beside their own POM. -->
+        <replace file="${template}/pom.xml" token="$${project.basedir}/.." value="$${project.basedir}"/>
+
+        <!-- Only rewrite the project's own coordinates. Preserve the dependency versions
+             and Maven expressions below the project description verbatim. -->
+        <replaceregexp file="${template}/pom.xml" encoding="UTF-8" flags="s"
+            match="&lt;groupId&gt;io.github.mullet&lt;/groupId&gt;.*?&lt;/description&gt;"
+            replace="&lt;groupId&gt;$${groupId}&lt;/groupId&gt;&#10;    &lt;artifactId&gt;$${artifactId}&lt;/artifactId&gt;&#10;    &lt;version&gt;$${version}&lt;/version&gt;&#10;    &lt;packaging&gt;jar&lt;/packaging&gt;&#10;    &lt;name&gt;$${applicationName}&lt;/name&gt;&#10;    &lt;description&gt;$${applicationName} on Quarkus and PrimeFaces&lt;/description&gt;#[["/>
+        <replace file="${template}/pom.xml" token="&lt;/project&gt;" value="&lt;/project&gt;]]#"/>
+    </target>
+</project>

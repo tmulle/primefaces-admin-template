@@ -1,0 +1,40 @@
+# ${applicationName}
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Use JDK 21 or newer. Run `./mvnw clean verify` and then `./mvnw quarkus:dev`.
+On Windows, use `mvnw.cmd`. Open [Home](http://localhost:8082/index.xhtml).
+
+The shared PrimeFaces Admin Core JAR must be available in your Maven repository.
+The application owns its menus, page templates, translations and security configuration.
+Start with `src/main/resources/META-INF/resources/index.xhtml` and
+`src/main/resources/application.properties`.
+
+#[[## Next steps
+
+1. [Add a page and menu entry](docs/cookbook.md#add-a-page) using the empty page as a template.
+2. [Install your own theme](docs/themes.md#install-your-own-theme) or keep the theme selected during generation.
+3. [Choose guest access or authentication](SECURITY.md#choose-an-identity-store) and protect your routes.
+4. [Configure user preferences](ARCHITECTURE.md#editing-preferences) and [localize messages](docs/cookbook.md#localize-values-and-messages).
+5. [Verify deployment](SECURITY.md#verify-the-deployment) before going live.
+
+[Brand the portal](docs/themes.md#brand-the-portal) with a logo, favicon, styles and scripts.
+
+The home page shows documentation links only during development. Replace the
+welcome content when your first page is ready.
+
+## Run and test
+
+For a packaged run, use `java -jar target/quarkus-app/quarkus-run.jar` after verification.
+Run browser checks against dev mode with Chrome and Playwright installed using
+`node scripts/smoke.cjs`, `node scripts/locales.cjs`, `node scripts/date-time.cjs`
+and `node scripts/preferences.cjs`.
+
+## License
+
+This project includes code from [PrimeFaces Admin](https://github.com/tmulle/primefaces-admin-template)
+under the [MIT License](LICENSE). The generated POM defaults to MIT. If you choose
+different terms for your additions, update the POM and this README. Preserve the
+original copyright and permission notice in copies or substantial portions of the
+starter. Review [third-party notices](THIRD-PARTY-NOTICES.md) and any custom theme licenses.
+]]#

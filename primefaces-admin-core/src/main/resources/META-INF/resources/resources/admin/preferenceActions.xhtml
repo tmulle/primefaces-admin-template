@@ -1,0 +1,11 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite" xmlns:p="primefaces">
+<cc:interface/>
+<cc:implementation>
+    <p:outputPanel styleClass="preference-actions flex justify-content-end gap-2">
+        <p:commandButton type="button" id="cancel" value="#{preferencesView.labels.cancel}"
+                         styleClass="p-button-outlined pref-cancel" onclick="AdminEditor.cancel()"/>
+        <p:commandButton type="button" id="save" icon="pi pi-check" value="#{preferencesView.labels.save}"
+                         styleClass="pref-save" onclick="AdminEditor.save()"/>
+    </p:outputPanel>
+</cc:implementation>
+</html>

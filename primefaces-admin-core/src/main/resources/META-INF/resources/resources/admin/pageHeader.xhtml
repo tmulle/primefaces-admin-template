@@ -1,0 +1,17 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite"
+      xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+<cc:interface>
+    <cc:attribute name="title" required="true"/>
+</cc:interface>
+<cc:implementation>
+    <nav aria-label="#{msg.breadcrumb}" class="mb-2 text-sm">
+        <h:link outcome="/index" value="#{msg.pageHeaderHome}" rendered="#{view.viewId ne '/index.xhtml'}"/>
+        <h:outputText value=" / " rendered="#{view.viewId ne '/index.xhtml'}"/>
+        <h:outputText value="#{cc.attrs.title}"/>
+    </nav>
+    <div class="flex flex-wrap align-items-center gap-2 mb-3">
+        <h2 class="m-0 mr-auto"><h:outputText value="#{cc.attrs.title}"/></h2>
+        <cc:insertChildren/>
+    </div>
+</cc:implementation>
+</html>

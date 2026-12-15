@@ -1,0 +1,30 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html">
+    <nav id="portal-navigation" class="p-backdrop-overlay" aria-label="#{msg.navigation}">
+        <h:link id="m_dashboard" outcome="/index"><i class="pi pi-fw pi-home" aria-hidden="true"/>#{msg.dashboard}</h:link>
+        <ui:fragment rendered="#{app.examples}">
+            <details id="m_components">
+                <summary><i class="pi pi-fw pi-th-large" aria-hidden="true"/>#{msg.examples}</summary>
+                <div class="flyout">
+                    <h:link id="m_notices" outcome="/examples/notifications"><i class="pi pi-fw pi-bell" aria-hidden="true"/>#{msg.notifications}</h:link>
+                    <h:link id="m_table" outcome="/examples/datatable"><i class="pi pi-fw pi-table" aria-hidden="true"/>#{msg.dataTable}</h:link>
+                    <h:link id="m_board" outcome="/examples/board"><i class="pi pi-fw pi-th-large" aria-hidden="true"/>#{msg.boardTitle}</h:link>
+                    <h:link id="m_new" outcome="/examples/new-request"><i class="pi pi-fw pi-plus" aria-hidden="true"/>#{msg.newRequest}</h:link>
+                    <h:link id="m_formlayout" outcome="/empty"><i class="pi pi-fw pi-id-card" aria-hidden="true"/>#{msg.emptyPage}</h:link>
+                    <h:link outcome="/admin/index" rendered="#{(currentUser.loginAvailable or currentUser.authenticated) and not currentUser.admin}"><i class="pi pi-fw pi-lock" aria-hidden="true"/>#{msg.adminTest}</h:link>
+                    <h:link outcome="/examples/either-role" rendered="#{currentUser.loginAvailable or currentUser.authenticated}"><i class="pi pi-fw pi-users" aria-hidden="true"/>#{msg.eitherRole}</h:link>
+                    <h:link outcome="/examples/both-roles" rendered="#{currentUser.loginAvailable or currentUser.authenticated}"><i class="pi pi-fw pi-users" aria-hidden="true"/>#{msg.bothRoles}</h:link>
+                    <ui:fragment rendered="#{app.errorPreviews}">
+                        <details id="m_errors">
+                            <summary><i class="pi pi-fw pi-exclamation-triangle" aria-hidden="true"/>#{msg.errors}</summary>
+                            <h:link id="m_403" outcome="/errors/403"><i class="pi pi-fw pi-lock" aria-hidden="true"/>#{msg.error403}</h:link>
+                            <h:link id="m_404" outcome="/errors/404"><i class="pi pi-fw pi-compass" aria-hidden="true"/>#{msg.error404}</h:link>
+                            <h:link id="m_500" outcome="/errors/500"><i class="pi pi-fw pi-exclamation-circle" aria-hidden="true"/>#{msg.error500}</h:link>
+                        </details>
+                    </ui:fragment>
+                </div>
+            </details>
+        </ui:fragment>
+        <h:link id="m_admin" outcome="/admin/index" rendered="#{app.examples and currentUser.admin}"><i class="pi pi-fw pi-shield" aria-hidden="true"/>#{msg.administration}</h:link>
+    </nav>
+</ui:composition>

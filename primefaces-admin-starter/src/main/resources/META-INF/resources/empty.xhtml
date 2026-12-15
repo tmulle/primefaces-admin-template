@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:p="primefaces"
+    template="/template/template.xhtml">
+
+    <ui:define name="title">#{msg.emptyPage}</ui:define>
+
+    <ui:define name="content">
+        <section class="card">
+            <h1>#{msg.emptyPage}</h1>
+            <p>#{msg.emptyHelp}</p>
+            <p:button outcome="/index" icon="pi pi-home" value="#{msg.home}"/>
+        </section>
+    </ui:define>
+</ui:composition>

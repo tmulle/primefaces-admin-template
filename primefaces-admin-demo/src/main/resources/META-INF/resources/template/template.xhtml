@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces"
+      lang="#{i18n.languageTag}">
+
+<f:view locale="#{i18n.locale}">
+<f:event type="preRenderView" listener="#{sessionClock.beforeRender}"/>
+<h:head>
+    <link rel="icon" href="#{request.contextPath}/#{app.favicon}"/>
+    <f:facet name="first">
+        <meta name="theme-color"/>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    </f:facet>
+    <title><ui:insert name="title">#{app.name}</ui:insert></title>
+    <h:outputScript library="primefaces" name="jquery/jquery.js" target="head"/>
+    <h:outputScript library="primefaces" name="core.js" target="head"/>
+    <h:outputScript library="primefaces" name="theme.js" rendered="#{app.themePreferences}" target="head"/>
+    <h:outputScript library="primefaces" name="#{primeFacesLocale.script}" rendered="#{not empty primeFacesLocale.script}" target="head"/>
+    <ui:insert name="head"/>
+</h:head>
+
+<h:body>
+    <div class="layout-wrapper layout-menu-#{adminPreferences.menuMode}">
+        <ui:include src="./topbar.xhtml"/>
+        <ui:include src="./menu.xhtml"/>
+        <ui:fragment rendered="#{app.configuratorEnabled}"><ui:include src="./config.xhtml"/></ui:fragment>
+
+        <div class="layout-main">
+            <main class="layout-content">
+                <ui:insert name="content"/>
+            </main>
+            <ui:include src="./footer.xhtml"/>
+        </div>
+    </div>
+
+    <h:form id="feedback">
+        <h:panelGroup id="clockState" styleClass="dt-state" style="display:none"
+                      xmlns:pt="jakarta.faces.passthrough"
+                      pt:data-settings="#{preferencesView.time.settings}"
+                      pt:data-language="#{preferencesView.languageTag}"
+                      pt:data-browser="#{dateTimePreferences.browserZone}"
+                      pt:data-initialized="#{adminPreferences.ready}"
+                      pt:data-local="#{adminPreferences.browserStore}"
+                      pt:data-scope="#{request.contextPath}/#{app.name}"
+                      pt:data-menu="#{adminPreferences.menuMode}"
+                      pt:data-presets="#{adminPreferences.presetNames}"
+                      pt:data-preset="#{adminPreferences.saved.preset}"
+                      pt:data-appearance="#{app.appearancePreferences}"
+                      pt:data-theme="#{adminPreferences.saved.theme}"/>
+        <p:remoteCommand name="syncAdminPreferences" process="@this" ignoreAutoUpdate="true"
+                         action="#{preferencesView.synchronize}" update="clockState @(.preference-language) @(.dt-editor) @(.layout-options) @(.preference-actions) @(.pref-theme)"
+                         oncomplete="if (!args.validationFailed) AdminEditor.loaded()"/>
+        <p:remoteCommand name="saveAdminPreferences" process="@this" action="#{preferencesView.save}"
+                         update="clockState" oncomplete="AdminEditor.saved(args)"/>
+        <p:remoteCommand name="cancelAdminPreferences" process="@this" ignoreAutoUpdate="true"
+                         action="#{preferencesView.cancel}" update="clockState @(.preference-language) @(.dt-editor) @(.layout-options) @(.preference-actions) @(.pref-theme)"
+                         oncomplete="AdminEditor.cancelled()"/>
+        <ui:fragment rendered="#{toastSettings.enabled}">
+            <div id="toast-options" hidden="hidden" data-position="#{toastSettings.position}"
+                 data-dismiss="#{msg.dismissToast}" data-success-label="#{msg.toastSuccess}"
+                 data-success="#{toastSettings.successLife}" data-info="#{toastSettings.infoLife}"
+                 data-warn="#{toastSettings.warnLife}" data-error="#{toastSettings.errorLife}"
+                 data-fatal="#{toastSettings.fatalLife}"/>
+            <p:growl id="alerts" ref="adminAlerts" showDetail="#{toastSettings.showDetail}" escape="true"
+                     skipDetailIfEqualsSummary="true" globalOnly="true" keepAlive="true" sticky="true" redisplay="false">
+                <p:autoUpdate/>
+            </p:growl>
+        </ui:fragment>
+        <p:confirmDialog global="true" responsive="true">
+            <p:commandButton type="button" value="#{msg.cancel}" styleClass="p-confirmdialog-no p-button-outlined"/>
+            <p:commandButton type="button" value="#{msg.confirm}" styleClass="p-confirmdialog-yes"/>
+        </p:confirmDialog>
+        <p:ajaxExceptionHandler onexception="document.getElementById('requestFailure').hidden=false"/>
+        <p:dialog header="#{msg.changesTitle}" ref="changesDialog" modal="true" responsive="true"
+                  width="400" onHide="AdminChanges.dismiss()" styleClass="portal-dialog">
+            <p>#{msg.changesHelp}</p>
+            <div class="flex flex-wrap justify-content-end gap-2">
+                <p:commandButton type="button" value="#{msg.changesStay}" onclick="PF('changesDialog').hide()"
+                                 styleClass="p-button-outlined"/>
+                <p:commandButton type="button" value="#{msg.changesDiscard}" onclick="AdminChanges.discard()"
+                                 styleClass="p-button-danger"/>
+            </div>
+        </p:dialog>
+        <p:dialog rendered="#{currentUser.authenticated}" header="#{currentUser.logoutAvailable and sessionSettings.autoLogout ? msg.expiry : msg.sessionNotice}" ref="expiryDialog"
+                  modal="true" responsive="true" width="420" closable="false" closeOnEscape="false"
+                  styleClass="portal-dialog">
+            <div id="sessionCountdown" class="text-center" data-timeout="#{session.maxInactiveInterval}" data-clock="#{sessionClock.snapshot}"
+                 data-idle="#{sessionSettings.idleSeconds}" data-warning="#{sessionSettings.warningSeconds}"
+                 data-auto="#{sessionSettings.autoLogout}" data-sync="#{sessionSettings.syncTabs}"
+                 data-home="#{request.contextPath}/index.xhtml" data-channel="#{currentUser.activityChannel}" data-exit="#{request.contextPath}#{empty currentUser.loginOutcome ? '/index' : currentUser.loginOutcome}.xhtml">
+                <p class="mt-0" role="alert" data-idle-text="#{currentUser.logoutAvailable and sessionSettings.autoLogout ? msg.idleLogout : msg.idleWarning}"
+                   data-fixed-text="#{msg.sessionFixed}" data-refresh-text="#{msg.sessionRefresh}"
+                   data-expiry-text="#{msg.serverExpiry}"></p>
+                <div class="text-4xl font-semibold mb-2" role="timer"></div>
+                <progress class="w-full mb-3" aria-label="#{msg.timeRemaining}"></progress>
+                <ui:fragment rendered="#{not currentUser.logoutAvailable}">
+                    <p class="text-color-secondary">#{msg.providerSession}</p>
+                </ui:fragment>
+            </div>
+            <div class="flex flex-wrap justify-content-end gap-2">
+                <p:commandButton id="sessionLogout" value="#{msg.signOut}" rendered="#{currentUser.logoutAvailable}"
+                                 ajax="false" action="#{currentUser.logout}" onclick="AdminSession.signOut()"
+                                 styleClass="p-button-outlined" icon="pi pi-sign-out"/>
+                <p:commandButton id="sessionContinue" type="button" value="#{msg.changesStay}" style="display:none"
+                                 onclick="AdminSession.continueEditing()"/>
+                <p:commandButton id="sessionRenew" value="#{msg.renew}" process="@this" action="#{currentUser.renew}"
+                                 oncomplete="if (args &amp;&amp; !args.validationFailed) AdminSession.renew()"
+                                 icon="pi pi-clock"/>
+            </div>
+        </p:dialog>
+    </h:form>
+    <div hidden="hidden" id="requestFailure" role="alert" class="fixed bottom-0 left-0 card m-3 z-5">
+        #{msg.failure} <button type="button" onclick="this.parentElement.hidden=true">#{msg.cancel}</button>
+    </div>
+    <h:outputScript library="admin" name="js/date-time.js" target="body"/>
+    <h:outputScript library="admin" name="js/preferences.js" target="body"/>
+    <h:outputScript library="admin" name="js/locale.js" target="body"/>
+    <h:outputScript library="admin" name="js/toasts.js" target="body"/>
+    <h:outputScript library="admin" name="js/changes.js" target="body"/>
+    <h:outputScript library="admin" name="js/session.js" target="body"/>
+    <p:ajaxStatus onerror="document.getElementById('requestFailure').hidden=false" style="width:32px;height:32px;position:fixed;right:7px;bottom:7px">
+        <f:facet name="start">
+            <i class="pi pi-spin pi-spinner layout-ajax-loader-icon" aria-hidden="true"/>
+        </f:facet>
+
+    </p:ajaxStatus>
+
+    <h:outputStylesheet library="_static" name="primeflex/3.3.1/primeflex.min.css" />
+    <h:outputStylesheet library="admin" name="tokens.css"/>
+    <h:outputStylesheet name="css/layout.css" library="admin"/>
+    <h:outputStylesheet library="admin" name="css/demo.css"/>
+    <h:outputStylesheet library="admin" name="application.css"/>
+
+    <h:outputScript name="js/layout.js" library="admin" target="head"/>
+</h:body>
+
+</f:view>
+</html>

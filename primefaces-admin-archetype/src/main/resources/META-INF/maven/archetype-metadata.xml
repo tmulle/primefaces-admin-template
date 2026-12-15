@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archetype-descriptor xmlns="https://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.2.0"
+                      name="primefaces-admin">
+    <requiredProperties>
+        <requiredProperty key="applicationName">
+            <defaultValue>${artifactId}</defaultValue>
+            <validationRegex>[A-Za-z0-9][A-Za-z0-9 ._-]*</validationRegex>
+        </requiredProperty>
+        <requiredProperty key="theme">
+            <defaultValue>aura</defaultValue>
+            <validationRegex>[a-z][a-z0-9-]*</validationRegex>
+        </requiredProperty>
+        <requiredProperty key="themeFile">
+            <defaultValue>none</defaultValue>
+        </requiredProperty>
+        <requiredProperty key="auth">
+            <defaultValue>none</defaultValue>
+            <validationRegex>none|guest|form|basic|oidc</validationRegex>
+        </requiredProperty>
+        <requiredProperty key="identityStore">
+            <defaultValue>auto</defaultValue>
+            <validationRegex>auto|none|properties</validationRegex>
+        </requiredProperty>
+    </requiredProperties>
+    <fileSets>
+        <fileSet filtered="true" packaged="true" encoding="UTF-8">
+            <directory>src/main/java</directory>
+            <includes><include>**/*.java</include></includes>
+        </fileSet>
+        <fileSet filtered="true" packaged="true" encoding="UTF-8">
+            <directory>src/test/java</directory>
+            <includes><include>**/*.java</include></includes>
+        </fileSet>
+        <fileSet filtered="false">
+            <directory></directory>
+            <includes>
+                <include>src/main/docker/**</include>
+                <include>src/main/resources/**</include>
+                <include>LICENSE</include>
+                <include>THIRD-PARTY-NOTICES.md</include>
+                <include>gitignore.txt</include>
+                <include>.mvn/**</include>
+                <include>mvnw*</include>
+                <include>scripts/**</include>
+                <include>docs/**</include>
+                <include>ARCHITECTURE.md</include>
+                <include>SECURITY.md</include>
+            </includes>
+        </fileSet>
+        <fileSet filtered="false" includeCondition="#if(${auth} == 'form' || ${auth} == 'basic')true#{else}false#end">
+            <directory>config</directory>
+            <includes><include>application.properties</include></includes>
+        </fileSet>
+        <fileSet filtered="false" includeCondition="#if(${auth} == 'oidc')true#{else}false#end">
+            <directory>dev</directory>
+            <includes><include>portal-realm.json</include></includes>
+        </fileSet>
+        <fileSet filtered="true" encoding="UTF-8">
+            <directory></directory>
+            <includes><include>README.md</include></includes>
+        </fileSet>
+    </fileSets>
+</archetype-descriptor>

@@ -1,0 +1,71 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="primefaces"
+                template="/template/template.xhtml">
+
+    <ui:define name="title">#{msg.home}</ui:define>
+
+    <ui:define name="content">
+        <section class="card flex flex-column align-items-center text-center gap-3 py-6">
+            <i class="pi #{app.logo} text-4xl text-primary" aria-hidden="true"/>
+            <h1 class="m-0 text-3xl">#{msg.welcome} <h:outputText value="#{app.name}"/></h1>
+            <ui:fragment rendered="#{app.development}">
+                <p class="m-0 text-color-secondary">#{msg.ready}</p>
+                <div class="flex flex-wrap gap-2 justify-content-center">
+                    <p:button outcome="/empty" icon="pi pi-file" value="#{msg.emptyPage}" styleClass="p-button-outlined"/>
+                    <p:commandButton type="button" rendered="#{app.configuratorEnabled}" icon="pi pi-palette" value="#{msg.preferences}"
+                              onclick="event.stopPropagation();document.getElementById('layout-config-button').click();"/>
+                </div>
+            </ui:fragment>
+        </section>
+
+        <ui:fragment rendered="#{app.development}">
+            <section id="next-steps" aria-labelledby="steps-title" class="mt-4">
+                <h2 id="steps-title" class="text-xl mb-3">#{msg.stepsTitle}</h2>
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <article class="card flex flex-column gap-2 h-full">
+                            <h3 class="text-lg m-0"><i class="pi pi-file-edit text-primary mr-2" aria-hidden="true"/>#{msg.stepsPage}</h3>
+                            <p class="m-0 line-height-3">#{msg.stepsPageHelp}</p>
+                            <a class="mt-auto pt-2 text-primary underline" href="#{request.contextPath}/guides/docs/cookbook.md#add-a-page"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="pi pi-book mr-1" aria-hidden="true"/><code>docs/cookbook.md</code>
+                            </a>
+                            <a class="text-primary font-semibold" href="https://primefaces.github.io/primefaces/17_0_0/" target="_blank" rel="noopener noreferrer">
+                                PrimeFaces 17 <i class="pi pi-external-link text-xs" aria-hidden="true"/>
+                            </a>
+                        </article>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <article class="card flex flex-column gap-2 h-full">
+                            <h3 class="text-lg m-0"><i class="pi pi-palette text-primary mr-2" aria-hidden="true"/>#{msg.stepsTheme}</h3>
+                            <p class="m-0 line-height-3">#{msg.stepsThemeHelp}</p>
+                            <a class="mt-auto pt-2 text-primary underline" href="#{request.contextPath}/guides/docs/themes.md#install-your-own-theme"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="pi pi-book mr-1" aria-hidden="true"/><code>docs/themes.md</code>
+                            </a>
+                            <a class="text-primary font-semibold" href="https://primefaces.github.io/primefaces/17_0_0/#/core/theming" target="_blank" rel="noopener noreferrer">
+                                #{msg.stepsThemeLink} <i class="pi pi-external-link text-xs" aria-hidden="true"/>
+                            </a>
+                        </article>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <article class="card flex flex-column gap-2 h-full">
+                            <h3 class="text-lg m-0"><i class="pi pi-lock text-primary mr-2" aria-hidden="true"/>#{msg.stepsAuth}</h3>
+                            <p class="m-0 line-height-3">#{msg.stepsAuthHelp}</p>
+                            <a class="mt-auto pt-2 text-primary underline" href="#{request.contextPath}/guides/SECURITY.md#choose-an-identity-store"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="pi pi-book mr-1" aria-hidden="true"/><code>SECURITY.md</code>
+                            </a>
+                            <a class="text-primary font-semibold" href="https://quarkus.io/guides/security-authentication-mechanisms" target="_blank" rel="noopener noreferrer">
+                                #{msg.stepsAuthLink} <i class="pi pi-external-link text-xs" aria-hidden="true"/>
+                            </a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </ui:fragment>
+    </ui:define>
+</ui:composition>

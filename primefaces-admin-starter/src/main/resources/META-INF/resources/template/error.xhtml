@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="#{i18n.languageTag}" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+<f:view locale="#{i18n.locale}">
+    <h:head>
+        <link rel="icon" href="#{request.contextPath}/#{app.favicon}"/>
+        <f:facet name="first">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        </f:facet>
+        <h:outputScript library="primefaces" name="jquery/jquery.js" target="head"/>
+        <h:outputScript library="primefaces" name="core.js" target="head"/>
+        <h:outputScript library="primefaces" name="theme.js" rendered="#{app.themePreferences}" target="head"/>
+        <h:outputScript library="primefaces" name="#{primeFacesLocale.script}" rendered="#{not empty primeFacesLocale.script}" target="head"/>
+        <title>#{empty code ? '' : code.concat(' · ')}#{heading} · #{app.name}</title>
+    </h:head>
+    <h:body styleClass="exception-body">
+        <ui:fragment rendered="#{app.themePreferences or app.appearancePreferences}">
+            <h:panelGroup styleClass="saved-appearance" style="display:none" xmlns:pt="jakarta.faces.passthrough"
+                          pt:data-presets="#{adminPreferences.presetNames}"
+                          pt:data-theme="#{adminPreferences.saved.theme}" pt:data-preset="#{adminPreferences.saved.preset}"/>
+            <h:outputScript library="admin" name="js/preferences.js" rendered="#{app.themePreferences or app.appearancePreferences}" target="body"/>
+        </ui:fragment>
+        <main class="exception-panel">
+            <i class="pi #{symbol} text-5xl" aria-hidden="true"/>
+            <ui:fragment rendered="#{not empty code}">
+                <div class="mt-3 text-color-secondary font-semibold">#{i18n.format('httpStatus', code)}</div>
+            </ui:fragment>
+            <h1>#{heading}</h1>
+            <p>#{description}</p>
+            <div class="flex flex-wrap justify-content-center gap-2">
+                <p:button value="#{msg.home}" icon="pi pi-home" outcome="/index"/>
+                <ui:insert name="actions"/>
+            </div>
+        </main>
+        <h:outputStylesheet library="_static" name="primeflex/3.3.1/primeflex.min.css"/>
+        <h:outputStylesheet library="admin" name="tokens.css"/>
+        <h:outputStylesheet library="admin" name="css/layout.css"/>
+        <h:outputStylesheet library="admin" name="application.css"/>
+    </h:body>
+</f:view>
+</html>

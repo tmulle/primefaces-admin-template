@@ -1,0 +1,28 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" template="/template/template.xhtml">
+    <ui:define name="title">#{msg.signIn}</ui:define>
+    <ui:define name="content">
+        <div class="card mx-auto" style="max-width:28rem">
+            <h2>#{msg.signIn}</h2>
+            <ui:fragment rendered="#{currentUser.formLogin and currentUser.guest}">
+                <ui:fragment rendered="#{param.failed eq 'true'}">
+                    <p role="alert">#{msg.invalidLogin}</p>
+                </ui:fragment>
+                <!-- Quarkus handles this POST before Faces. Do not bind credentials to a view bean. -->
+                <form method="post" action="#{request.contextPath}/j_security_check" class="flex flex-column gap-2">
+                    <label for="j_username">#{msg.username}</label>
+                    <input class="p-inputtext p-component" id="j_username" data-required-message="#{validation['login.username']}" name="j_username" type="text"
+                           autocomplete="username" required="required"/>
+                    <label for="j_password">#{msg.password}</label>
+                    <input class="p-inputtext p-component" id="j_password" data-required-message="#{validation['login.password']}" name="j_password" type="password"
+                           autocomplete="current-password" required="required"/>
+                    <button type="submit" class="p-button p-component mt-2"><span class="p-button-label">#{msg.signIn}</span></button>
+                </form>
+            </ui:fragment>
+            <ui:fragment rendered="#{not currentUser.formLogin}">
+                <p>#{msg.loginDisabled}</p>
+            </ui:fragment>
+            <h:link rendered="#{not currentUser.guest and app.profile}" outcome="/profile" value="#{msg.viewProfile}"/>
+        </div>
+    </ui:define>
+</ui:composition>

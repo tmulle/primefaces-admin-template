@@ -1,0 +1,87 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
+    <header class="topbar p-backdrop-navigation">
+        <div class="topbar-main">
+            <button type="button" id="menu-button" aria-controls="portal-navigation" aria-expanded="false" aria-label="#{msg.toggleMenu}">
+                <span class="pi pi-bars" aria-hidden="true"></span>
+            </button>
+            <h:link outcome="/index" styleClass="brand">
+                <i class="pi #{app.logo} app-logo" aria-hidden="true"/>
+                <i class="pi pi-shield security-mark" aria-hidden="true"/>
+                <span>#{app.name}</span>
+            </h:link>
+
+            <!-- CurrentUser supplies guest defaults until Quarkus establishes an identity.
+                 Resolve names, titles and trusted photo URLs there. A missing photo uses the icon.
+                 Keep access checks on the server even when links are hidden. -->
+            <ui:param name="guest" value="#{currentUser.guest}"/>
+            <ui:param name="displayName" value="#{currentUser.displayName}"/>
+            <ui:param name="jobTitle" value="#{currentUser.title}"/>
+            <ui:param name="avatarUrl" value="#{currentUser.avatarUrl}"/>
+
+            <h:form id="account" styleClass="account">
+                <button type="button" id="scheme-toggle" aria-label="#{msg.switchDark}"
+                        data-light="#{msg.switchLight}" data-dark="#{msg.switchDark}">
+                    <i class="pi pi-moon" aria-hidden="true"/>
+                </button>
+                <span class="user-info">
+                    <h:outputText value="#{displayName}" styleClass="username"/>
+                    <h:outputText value="#{jobTitle}" styleClass="userrole"/>
+                </span>
+                <button type="button" id="user-display" aria-controls="topbar-menu" aria-expanded="false"
+                        aria-label="#{msg.userMenu}, #{displayName}, #{jobTitle}">
+                    <h:graphicImage rendered="#{not empty avatarUrl}" value="#{avatarUrl}" alt="" styleClass="avatar"/>
+                    <ui:fragment rendered="#{empty avatarUrl}">
+                        <i class="avatar pi pi-user" aria-hidden="true"/>
+                    </ui:fragment>
+                </button>
+
+                <nav id="topbar-menu" class="p-backdrop-overlay" aria-label="#{msg.userOptions}">
+                    <p:inputText type="search" id="search" placeholder="#{msg.searchMenu}" ariaLabel="#{msg.searchUser}"
+                                 styleClass="w-full mb-2" autocomplete="off"/>
+                    <h:link outcome="/profile" rendered="#{not guest and app.profile}">
+                        <i class="pi pi-user" aria-hidden="true"/>#{msg.profile}
+                    </h:link>
+                    <details>
+                        <summary><i class="pi pi-cog"/>#{msg.settings}</summary>
+                        <ui:fragment rendered="#{app.configuratorEnabled}"><button type="button" class="account-preferences"><i class="pi pi-cog"/>#{msg.preferences}</button></ui:fragment>
+                        <h:link outcome="/index"><i class="pi pi-home"/>#{msg.dashboard}</h:link>
+                        <h:link outcome="/empty"><i class="pi pi-file"/>#{msg.emptyPage}</h:link>
+                    </details>
+                    <ui:fragment rendered="#{not guest and app.messages}">
+                        <details>
+                            <summary><i class="pi pi-envelope"/>#{msg.messages} <p:badge value="#{accountFeed.messages.size()}"/></summary>
+                            <h:outputText rendered="#{empty accountFeed.messages}" value="#{msg.noMessages}"/>
+                            <ul>
+                                <ui:repeat value="#{accountFeed.messages}" var="entry">
+                                    <li><i class="pi pi-envelope"/><h:outputText value="#{entry}"/></li>
+                                </ui:repeat>
+                            </ul>
+                        </details>
+                    </ui:fragment>
+                    <ui:fragment rendered="#{not guest and app.notifications}">
+                        <details>
+                            <summary><i class="pi pi-bell"/>#{msg.notifications} <p:badge value="#{accountFeed.notifications.size()}"/></summary>
+                            <h:outputText rendered="#{empty accountFeed.notifications}" value="#{msg.noNotifications}"/>
+                            <ul>
+                                <ui:repeat value="#{accountFeed.notifications}" var="entry">
+                                    <li><i class="pi pi-bell"/><h:outputText value="#{entry}"/></li>
+                                </ui:repeat>
+                            </ul>
+                        </details>
+                    </ui:fragment>
+                    <span class="account-empty" role="status" hidden="hidden">#{msg.noMatches}</span>
+                    <ui:fragment rendered="#{currentUser.loginAvailable or currentUser.logoutAvailable}">
+                        <hr class="account-divider"/>
+                        <h:link outcome="#{currentUser.loginOutcome}" rendered="#{currentUser.loginAvailable}">
+                            <i class="pi pi-sign-in" aria-hidden="true"/>#{msg.signIn}
+                        </h:link>
+                        <p:commandLink rendered="#{currentUser.logoutAvailable}" action="#{currentUser.logout}" ajax="false" onclick="if (!AdminSession.requestSignOut(this)) return false;">
+                            <i class="pi pi-sign-out" aria-hidden="true"/>#{msg.signOut}
+                        </p:commandLink>
+                    </ui:fragment>
+                </nav>
+            </h:form>
+        </div>
+    </header>
+</ui:composition>

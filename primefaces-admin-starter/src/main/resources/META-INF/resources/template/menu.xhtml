@@ -1,0 +1,7 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html">
+    <nav id="portal-navigation" class="p-backdrop-overlay" aria-label="#{msg.navigation}">
+        <h:link id="m_home" outcome="/index"><i class="pi pi-fw pi-home" aria-hidden="true"/>#{msg.home}</h:link>
+        <h:link id="m_admin" outcome="/admin/index" rendered="#{currentUser.admin}"><i class="pi pi-fw pi-shield" aria-hidden="true"/>#{msg.administration}</h:link>
+    </nav>
+</ui:composition>

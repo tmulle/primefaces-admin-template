@@ -1,0 +1,59 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:a="jakarta.faces.composite/admin"
+                xmlns:pc="jakarta.faces.composite/primefaces"
+                xmlns:p="primefaces">
+
+    <button type="button" aria-label="#{msg.preferences}" aria-controls="preferences" aria-expanded="false" id="layout-config-button" class="layout-config-button">
+        <i class="pi pi-cog"/>
+    </button>
+
+    <div class="layout-config p-backdrop-overlay" id="preferences" role="region" aria-label="#{msg.preferences}">
+        <button type="button" class="layout-config-close pi pi-times" aria-label="#{msg.closePreferences}"></button>
+        <h:form id="config-form">
+            <a:preferenceFields id="personal" language="#{app.languagePreferences}" dateTime="#{app.dateTimePreferences}"/>
+            <p:outputPanel styleClass="layout-options">
+                <ui:fragment rendered="#{app.appearancePreferences and not app.themePreferences}">
+                    <hr/>
+                    <h5 id="scheme-label">#{preferencesView.labels['tc.Colorscheme']}</h5>
+                    <div role="radiogroup" aria-labelledby="scheme-label" class="flex flex-wrap gap-3">
+                        <ui:repeat value="#{['System', 'Light', 'Dark']}" var="scheme">
+                            <label class="flex align-items-center gap-1 cursor-pointer">
+                                <input type="radio" name="admin-scheme" value="#{scheme.toLowerCase()}"
+                                       onchange="AdminEditor.previewScheme(this.value)"/>
+                                <h:outputText value="#{preferencesView.labels['tc.'.concat(scheme)]}"/>
+                            </label>
+                        </ui:repeat>
+                    </div>
+                </ui:fragment>
+                <ui:fragment rendered="#{app.navigationPreferences}">
+                    <hr/>
+                    <h5>#{preferencesView.labels.menuType}</h5>
+                    <p:selectOneRadio value="#{preferencesView.menuMode}" layout="pageDirection" id="menuMode">
+                        <f:selectItem itemLabel="#{preferencesView.labels.staticMenu}" itemValue="static"/>
+                        <f:selectItem itemLabel="#{preferencesView.labels.overlay}" itemValue="overlay"/>
+                        <f:selectItem itemLabel="#{preferencesView.labels.popup}" itemValue="popup"/>
+                        <f:selectItem itemLabel="#{preferencesView.labels.horizontal}" itemValue="horizontal"/>
+                        <p:ajax process="@this" oncomplete="AdminEditor.preview()"/>
+                    </p:selectOneRadio>
+                </ui:fragment>
+            </p:outputPanel>
+        </h:form>
+        <ui:fragment rendered="#{app.themePreferences}">
+            <div hidden="hidden" id="configurator-labels">
+                <ui:repeat value="#{primeFacesLocale.configuratorLabels.entrySet().toArray()}" var="label">
+                    <span data-source="#{label.key}"><h:outputText value="#{label.value}"/></span>
+                </ui:repeat>
+            </div>
+            <p:outputPanel id="themeOptions" styleClass="pref-theme">
+                <pc:themeConfigurator mode="inline" presets="#{adminPreferences.presetNames}"
+                                  style="width:100%" direction="false" export="true"/>
+            </p:outputPanel>
+        </ui:fragment>
+        <h:form id="preference-buttons">
+            <a:preferenceActions/>
+        </h:form>
+    </div>
+</ui:composition>

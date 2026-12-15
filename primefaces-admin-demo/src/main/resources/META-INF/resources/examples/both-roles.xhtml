@@ -1,0 +1,11 @@
+<ui:composition xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" template="/template/template.xhtml">
+    <ui:define name="title">#{msg.bothRoles}</ui:define>
+    <ui:define name="content">
+        <section class="card mx-auto" style="max-width:40rem">
+            <p:tag value="#{msg.profileAllowed}" icon="pi pi-check" severity="success"/>
+            <h2>#{msg.bothRoles}</h2>
+            <p>#{msg.bothRolesHelp}</p>
+            <p:button rendered="#{app.profile}" value="#{msg.myProfile}" icon="pi pi-user" outcome="/profile"/>
+        </section>
+    </ui:define>
+</ui:composition>

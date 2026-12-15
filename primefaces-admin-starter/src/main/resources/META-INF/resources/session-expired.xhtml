@@ -1,0 +1,10 @@
+<ui:composition xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" template="/template/error.xhtml">
+    <ui:param name="code" value=""/>
+    <ui:param name="heading" value="#{msg.sessionExpired}"/>
+    <ui:param name="symbol" value="pi-clock"/>
+    <ui:param name="description" value="#{msg.sessionHelp}"/>
+    <ui:define name="actions">
+        <p:button rendered="#{currentUser.loginAvailable}" outcome="#{currentUser.loginOutcome}"
+                  value="#{msg.signIn}" icon="pi pi-sign-in"/>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,13 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" xmlns:p="primefaces" template="/template/template.xhtml">
+    <ui:define name="title">#{msg.administration}</ui:define>
+    <ui:define name="content">
+        <section class="card mx-auto" style="max-width:40rem">
+            <p:tag value="#{msg.adminAccess}" icon="pi pi-shield" severity="success"/>
+            <h2 class="mt-3">#{msg.administration}</h2>
+            <p>#{msg.signedIn} <strong><h:outputText value="#{currentUser.username}"/></strong>.</p>
+            <p>#{msg.adminHelp}</p>
+            <p:button rendered="#{app.profile}" value="#{msg.myProfile}" icon="pi pi-user" outcome="/profile"/>
+        </section>
+    </ui:define>
+</ui:composition>

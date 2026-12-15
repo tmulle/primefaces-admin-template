@@ -1,0 +1,127 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:a="jakarta.faces.composite/admin"
+                template="/template/template.xhtml">
+    <ui:define name="title">#{msg.myProfile}</ui:define>
+    <ui:define name="content">
+        <h:outputScript library="admin" name="js/profile.js" target="body"/>
+        <a:pageHeader title="#{msg.myProfile}">
+            <h:form rendered="#{currentUser.logoutAvailable}">
+                <p:commandButton value="#{msg.signOut}" action="#{currentUser.logout}" ajax="false" onclick="if (!AdminSession.requestSignOut(this)) return false;"
+                                 styleClass="p-button-outlined" icon="pi pi-sign-out"/>
+            </h:form>
+        </a:pageHeader>
+        <section class="card profile-summary">
+            <div class="profile-overview">
+                <div class="profile-person">
+                    <h:graphicImage value="#{currentUser.avatarUrl}" rendered="#{not empty currentUser.avatarUrl}"
+                                    alt="" width="64" height="64" styleClass="border-circle"/>
+                    <p:avatar rendered="#{empty currentUser.avatarUrl}" icon="pi pi-user" size="xlarge" shape="circle"/>
+                    <div>
+                        <h3><h:outputText value="#{currentUser.displayName}"/></h3>
+                        <span class="text-color-secondary">#{currentUser.title}</span>
+                    </div>
+                </div>
+                <dl class="profile-details">
+                    <div>
+                        <dt>#{msg.username}</dt>
+                        <dd><strong><h:outputText value="#{currentUser.username}"/></strong></dd>
+                    </div>
+                    <ui:fragment rendered="#{not empty profileView.claims.email}">
+                        <div>
+                            <dt>#{msg.profileEmail}</dt>
+                            <dd><h:outputText value="#{profileView.claims.email}"/></dd>
+                        </div>
+                    </ui:fragment>
+                    <div>
+                        <dt>#{msg.profileRoles}</dt>
+                        <dd id="profile-roles">
+                            <ui:repeat value="#{profileView.roles}" var="role">
+                                <p:tag value="#{role}" severity="secondary"/>
+                            </ui:repeat>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>#{msg.status}</dt>
+                        <dd><p:tag value="#{msg.authenticated}" severity="success" icon="pi pi-check-circle"/></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+        <div class="profile-grid #{empty profileView.claims ? 'profile-standard' : ''}">
+            <section class="card" id="identity-panel">
+                <div class="identity-heading">
+                    <h3><i class="pi pi-id-card" aria-hidden="true"/>#{msg.profileIdentity}</h3>
+                    <span class="auth-mode" title="#{msg.authMode}" data-mode="#{app.authMode}">
+                        <i class="pi pi-shield" aria-hidden="true"/>
+                        <h:outputText value="#{msg['authMode.'.concat(app.authMode)]}"/>
+                    </span>
+                </div>
+                <dl>
+                    <dt><code>currentUser.username</code></dt><dd>#{currentUser.username}</dd>
+                    <dt><code>securityIdentity.principal.name</code></dt><dd>#{profileView.principalName}</dd>
+                    <dt><code>request.userPrincipal.name</code></dt><dd>#{request.userPrincipal.name}</dd>
+                    <dt><code>request.isUserInRole('admin')</code></dt><dd>#{request.isUserInRole('admin')}</dd>
+                    <dt><code>currentUser.authenticated</code></dt><dd>#{currentUser.authenticated}</dd>
+                </dl>
+            </section>
+            <section class="card" id="session-panel">
+                <h3><i class="pi pi-clock" aria-hidden="true"/>#{msg.profileSession}</h3>
+                <dl>
+                    <dt>#{msg.profileCreated}</dt><dd><a:timestamp value="#{profileView.createdAt}"/></dd>
+                    <dt>#{msg.profileLastAccess}</dt><dd><a:timestamp value="#{profileView.lastAccessedAt}"/></dd>
+                    <dt>#{msg.profileTimeout}</dt>
+                    <dd>#{profileView.timeoutSeconds gt 0 ? i18n.format('profileMinutes', profileView.timeoutSeconds div 60) : msg.profileUnlimited}</dd>
+                    <dt>#{msg.language}</dt><dd>#{i18n.locale.getDisplayName(i18n.locale)}</dd>
+                    <dt>#{msg.profileZone}</dt><dd data-browser-zone="true">UTC</dd>
+                </dl>
+                <div id="profile-deadlines" data-next="#{msg.profileNext}" data-empty="#{msg.profileUnknown}"
+                     data-idle="#{currentUser.logoutAvailable and sessionSettings.autoLogout ? msg.profileIdleLogout : msg.profileIdleAlert}"
+                     data-http="#{msg.profileHttp}" data-cookie="#{msg.profileCookie}"
+                     data-refresh="#{msg.profileRenewal}" data-fixed="#{msg.profileFixed}">
+                    <h4>#{msg.profileDeadlines}</h4>
+                    <ul></ul>
+                </div>
+            </section>
+            <ui:fragment rendered="#{not empty profileView.claims}">
+                <h:panelGroup layout="block" styleClass="card" id="oidc-panel">
+                    <p:autoUpdate/>
+                    <h3><i class="pi pi-key" aria-hidden="true"/>#{msg.profileClaims}</h3>
+                    <dl>
+                        <dt>#{msg.profileIssuer}</dt><dd>#{profileView.claims.issuer}</dd>
+                        <dt>#{msg.profileSubject}</dt><dd>#{profileView.claims.subject}</dd>
+                        <dt>#{msg.profilePreferred}</dt><dd>#{profileView.claims.username}</dd>
+                        <ui:fragment rendered="#{profileView.claims.emailVerified ne null}">
+                            <dt>#{msg.profileVerified}</dt><dd>#{profileView.claims.emailVerified ? msg.profileYes : msg.profileNo}</dd>
+                        </ui:fragment>
+                        <dt>#{msg.profileIssued}</dt><dd><a:timestamp value="#{profileView.claims.issuedAt}"/></dd>
+                        <dt>#{msg.profileExpires}</dt><dd><a:timestamp value="#{profileView.claims.expiresAt}"/></dd>
+                    </dl>
+                </h:panelGroup>
+            </ui:fragment>
+            <section class="card" id="access-panel">
+                <h3><i class="pi pi-shield" aria-hidden="true"/>#{msg.profileAccess}</h3>
+                <dl>
+                    <dt><h:link outcome="/index" value="#{msg.dashboard}"/></dt>
+                    <dd><p:tag severity="success" value="#{msg.profileAllowed}"/></dd>
+                    <dt><h:link outcome="/profile" value="#{msg.myProfile}"/></dt>
+                    <dd><p:tag severity="success" value="#{msg.profileAllowed}"/></dd>
+                    <ui:fragment rendered="#{app.examples}">
+                        <dt><h:link outcome="/admin/index" value="#{msg.administration}"/></dt>
+                        <dd><p:tag severity="#{currentUser.admin ? 'success' : 'danger'}"
+                                   value="#{currentUser.admin ? msg.profileAllowed : msg.profileDenied}"/></dd>
+                        <dt><h:link outcome="/examples/restricted" value="#{msg.profileRestricted}"/></dt>
+                        <dd><p:tag severity="#{currentUser.hasRole('user') ? 'success' : 'danger'}"
+                                   value="#{currentUser.hasRole('user') ? msg.profileAllowed : msg.profileDenied}"/></dd>
+                        <dt><h:link outcome="/examples/either-role" value="#{msg.eitherRole}"/></dt>
+                        <dd><p:tag severity="#{currentUser.eitherRole ? 'success' : 'danger'}"
+                                   value="#{currentUser.eitherRole ? msg.profileAllowed : msg.profileDenied}"/></dd>
+                        <dt><h:link outcome="/examples/both-roles" value="#{msg.bothRoles}"/></dt>
+                        <dd><p:tag severity="#{currentUser.bothRoles ? 'success' : 'danger'}"
+                                   value="#{currentUser.bothRoles ? msg.profileAllowed : msg.profileDenied}"/></dd>
+                    </ui:fragment>
+                </dl>
+                <h:panelGroup rendered="#{app.examples}" layout="block" styleClass="text-color-secondary mt-3">#{msg.profileHelp}</h:panelGroup>
+            </section>
+        </div>
+    </ui:define>
+</ui:composition>

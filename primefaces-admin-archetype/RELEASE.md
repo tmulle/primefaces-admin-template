@@ -1,0 +1,104 @@
+# PrimeFaces Admin release checks
+
+## Compatibility
+
+| Component | Baseline |
+| --- | --- |
+| Java | Compile for 21. Check the reactor on JDK 21 and 25 |
+| Maven | 3.9.11 via the included wrapper |
+| PrimeFaces | 17.0.0-M2 |
+| Quarkus | 3.40.1.2 |
+| Quarkiverse PrimeFaces | 4.17.0-M2 |
+| Quarkiverse OmniFaces | 5.5.8 |
+| Maven Archetype Plugin | 3.4.1 |
+
+The starter and demo are example applications. The shared JAR, optional
+themes JAR and archetype use the same snapshot version. Generated projects
+own their application version. Check the core dependency in a generated POM
+after any version change. For a new PrimeFaces milestone, compare token
+coverage in both custom themes and retest the configurator's Save and Cancel
+behavior before updating the compatibility table.
+
+## Run the release checks
+
+Use a disposable checkout on macOS or Linux with Python 3.9+, a JDK,
+Node.js, Chrome and a running Docker-compatible container engine.
+Run from the repository root. Stop local dev servers using this checkout
+first because the Maven build cleans module targets. The suite installs
+snapshots and updates the local archetype catalog. It does not publish.
+
+```sh
+npm install --prefix primefaces-admin-archetype --no-save --no-package-lock playwright
+python3 primefaces-admin-archetype/scripts/verify.py
+```
+
+The verifier builds all five modules, generates temporary apps, starts each
+on a loopback port and stops its own processes. It uses local fixtures only.
+Run it without production credentials or provider overrides in the environment.
+
+| Check | Expected result |
+| --- | --- |
+| Invalid authentication and theme arguments | Generation fails with a specific diagnostic |
+| Guest | No local accounts. Protected routes deny access |
+| Form and Basic | Development accounts work. Packaged apps reject those accounts |
+| OIDC | An isolated Keycloak realm handles login, role checks and logout for both dev and packaged apps |
+| Assets | Custom theme files work in generated projects. The demo exercises six built-ins and both JAR themes |
+| User preferences | English and Spanish, dates, time zones, Save, Cancel and the disabled panel |
+| Packaged portal | No development credentials in the application JAR, no guides or error preview URLs, safe 404 content, expected headers and HttpOnly session cookie |
+| Responsive navigation | Chrome at 1440, 768 and 375 CSS pixels, keyboard controls and focus return |
+| Demo workflows | Form login, idle warning, unsaved edits, notifications and table editing |
+
+The browser checks sample specific behaviors. Before deployment test the
+real public URL, proxy, TLS, cookies, target browsers, assistive technology
+and production identity provider. Use [deployment checks](../primefaces-admin-starter/SECURITY.md#verify-the-deployment).
+For OIDC exercise the provider's token lifetime and refresh policy with the
+[demo expiration test](../primefaces-admin-demo/SECURITY.md). For a database
+store, verify identities and role mappings against the intended schema.
+Run the organization's dependency and license checks on the release build.
+
+## Upgrade an existing application
+
+For an M1 portal, install the M2 reactor first. Update the application's
+`primefaces-quarkus.version` to `4.17.0-M2` and the core and optional themes
+dependencies to `17.0.0-M2-SNAPSHOT`. Compare the license files and packaging
+settings with a newly generated portal before distributing your build.
+
+For portals generated with the former `admin:menu` tag, upgrade the templates
+and core together. Use the current `template/menu.xhtml`, `template/topbar.xhtml`
+and `template/template.xhtml` as a baseline. Move custom links and rendered
+conditions to `h:link` and native disclosure groups. The former component and
+renderer are no longer registered. Keep your own favicon or copy `favicon.svg`
+and update `app.favicon`. Add the `navigation` label in each message bundle.
+
+Generating another project does not update an existing one. Generate a
+temporary baseline and compare the templates, configuration and dependencies
+with your application. Preserve application-specific pages and store code.
+
+1. Upgrade the core dependency and update the main and error templates together.
+2. Rename only the application stylesheet to `resources/admin/application.css`.
+   Keep full themes at `primefaces-<name>/theme.css`. Use either the themes
+   JAR or an application-owned copy for each library name.
+3. Keep the embedded provider enabled only if using properties. Move sample
+   accounts to `config/application.properties` under the project root with
+   `%dev.` prefixes. Remove the old development users from classpath resources.
+   Keep OIDC development client credentials outside the packaged resources.
+4. Run a clean build, start from the project directory, and test login, logout,
+   access denial, theme selection, saved preferences and a missing URL.
+
+## Publication gate
+
+A passing local build is suitable for evaluating the starter. Before any
+public distribution, confirm redistribution rights for the original layout,
+images, icons and third-party themes. Check that the MIT license and third-party
+notices are present at project root and in the packaged JARs. Preserve the
+license comments in any custom themes.
+
+For an internal release, choose a repository, verify namespace ownership
+and publish only approved artifacts. Replace snapshot references consistently
+and generate a project using a fresh Maven repository to check resolution.
+Keep signing keys and repository credentials outside the checkout.
+
+For Maven Central, first complete the [Central requirements](https://central.sonatype.org/publish/requirements/)
+including verified coordinates, project URL, licensing, developer and SCM
+metadata, sources, Javadoc, checksums and signatures. Test the publishing
+workflow separately. No public release is configured by this project.

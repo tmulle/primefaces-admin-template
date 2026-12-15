@@ -1,0 +1,36 @@
+# PrimeFaces Admin Core
+
+A library shared by the starter and demo. Applications supply their own
+templates, messages, menus, authentication configuration and pages.
+Core contains no demo accounts or authentication provider installation.
+
+From the repository root, build and test all five modules together.
+
+```sh
+./primefaces-admin-starter/mvnw -f pom.xml clean verify
+```
+
+For independent development, install the library locally first.
+
+```sh
+./primefaces-admin-starter/mvnw -f primefaces-admin-core/pom.xml clean install
+cd primefaces-admin-starter
+./mvnw quarkus:dev
+```
+
+Repeat the install and restart the consuming application after editing core.
+Applications created outside this checkout also resolve the core snapshot
+through Maven. A new development machine or CI runner needs that artifact
+installed locally or supplied by a repository.
+
+The library contributes Faces registrations under META-INF, shared resources
+under the admin library, and CDI services under io.github.mullet.admin.
+See the [starter architecture](../primefaces-admin-starter/ARCHITECTURE.md)
+and [demo security examples](../primefaces-admin-demo/SECURITY.md).
+
+To generate a standalone application from the starter, follow the
+[Maven archetype guide](../primefaces-admin-archetype/README.md).
+
+## License
+
+[MIT License](../LICENSE) · [Third-party notices](../THIRD-PARTY-NOTICES.md)

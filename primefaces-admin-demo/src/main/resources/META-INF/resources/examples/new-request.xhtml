@@ -1,0 +1,50 @@
+<ui:composition xmlns:a="jakarta.faces.composite/admin" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+                template="/template/template.xhtml">
+    <ui:define name="title">#{msg.newRequest}</ui:define>
+    <ui:define name="content">
+        <h:form id="create" styleClass="card mx-auto" style="max-width:54rem">
+            <a:unsavedChanges/>
+            <h2>#{msg.newRequest}</h2>
+            <p>#{msg.exampleHelp}</p>
+            <p:wizard nextLabel="#{msg.next}" backLabel="#{msg.previous}">
+                <p:tab id="request" title="#{msg.requestTitle}">
+                    <p:messages/>
+                    <div class="flex flex-column gap-2 my-4">
+                        <p:outputLabel for="subject" value="#{msg.subject}"/>
+                        <p:inputText id="subject" value="#{requestView.subject}" required="true">
+                            <f:validateBean/>
+                        </p:inputText>
+                        <p:outputLabel for="requester" value="#{msg.requester}"/>
+                        <p:inputText id="requester" value="#{requestView.requester}" required="true">
+                            <f:validateBean/>
+                        </p:inputText>
+                    </div>
+                </p:tab>
+                <p:tab id="details" title="#{msg.details}">
+                    <p:messages/>
+                    <div class="flex flex-column gap-2 my-4">
+                        <p:outputLabel for="priority" value="#{msg.priority}"/>
+                        <p:selectOneRadio id="priority" value="#{requestView.priority}">
+                            <f:selectItems value="#{requestDesk.priorities}" var="level" itemValue="#{level}" itemLabel="#{msg['priority'.concat(level)]}"/>
+                        </p:selectOneRadio>
+                        <p:outputLabel for="notes" value="#{msg.details}"/>
+                        <p:inputTextarea id="notes" value="#{requestView.details}" required="true" rows="5">
+                            <f:validateBean/>
+                        </p:inputTextarea>
+                    </div>
+                </p:tab>
+                <p:tab id="review" title="#{msg.review}">
+                    <dl class="line-height-3">
+                        <dt>#{msg.subject}</dt><dd><h:outputText value="#{requestView.subject}"/></dd>
+                        <dt>#{msg.requester}</dt><dd><h:outputText value="#{requestView.requester}"/></dd>
+                        <dt>#{msg.priority}</dt><dd>#{msg['priority'.concat(requestView.priority)]}</dd>
+                        <dt>#{msg.details}</dt><dd><h:outputText value="#{requestView.details}"/></dd>
+                    </dl>
+                    <p:commandButton value="#{msg.createRequest}" action="#{requestView.submit}"
+                                     onsuccess="AdminChanges.savedRedirect('create', data, '#{request.contextPath}/examples/datatable.xhtml')" icon="pi pi-check" styleClass="mb-3"/>
+                </p:tab>
+            </p:wizard>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,78 @@
+<ui:composition xmlns:a="jakarta.faces.composite/admin" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+                template="/template/template.xhtml">
+    <ui:define name="title">#{msg.requests}</ui:define>
+    <ui:define name="content">
+        <ui:include src="heading.xhtml"/>
+        <h:form id="requests" styleClass="card">
+            <p:dataTable id="table" ref="requestsTable" var="ticket" value="#{requestView.tickets}"
+                         filteredValue="#{requestView.filtered}" rowKey="#{ticket.id}" lazy="false"
+                         reflow="true" paginator="true" paginatorPosition="bottom" rows="10"
+                         rowsPerPageTemplate="5,10,20" emptyMessage="#{msg.noRequests}">
+                <f:facet name="header">
+                    <ui:decorate template="/template/searchToolbar.xhtml">
+                        <p:inputText id="globalFilter" placeholder="#{msg.searchRequests}" ariaLabel="#{msg.searchRequests}"
+                                     oninput="PrimeFaces.debounce(() => PF('requestsTable').filter())"/>
+                        <p:commandButton type="button" value="#{msg.clearFilters}" icon="pi pi-filter-slash"
+                                         styleClass="p-button-outlined" onclick="PF('requestsTable').clearFilters()"/>
+                    </ui:decorate>
+                </f:facet>
+                <p:column style="width:4rem"><p:rowToggler/></p:column>
+                <p:column headerText="#{msg.identifier}" sortBy="#{ticket.id}" style="width:7rem">
+                    <h:outputText value="#{ticket.id}"/>
+                </p:column>
+                <p:column headerText="#{msg.subject}" field="subject" filterMatchMode="contains" filterPlaceholder="#{msg.filterSubject}">
+                    <h:outputText value="#{ticket.subject}"/>
+                </p:column>
+                <p:column headerText="#{msg.requester}" field="requester" filterMatchMode="contains" filterPlaceholder="#{msg.filterName}">
+                    <h:outputText value="#{ticket.requester}"/>
+                </p:column>
+                <p:column headerText="#{msg.priority}" field="priorityLabel" filterMatchMode="contains" filterPlaceholder="#{msg.filterPriority}">
+                    <h:outputText value="#{ticket.priorityLabel}"/>
+                </p:column>
+                <p:column headerText="#{msg.status}" field="statusLabel" filterMatchMode="contains" filterPlaceholder="#{msg.filterStatus}">
+                    <p:tag value="#{ticket.statusLabel}" severity="#{ticket.severity}"/>
+                </p:column>
+                <p:column headerText="#{msg.actions}" style="width:9rem" exportable="false">
+                    <p:commandButton title="#{msg.edit}" icon="pi pi-pencil" process="@this" update=":editor"
+                                     resetValues="true" action="#{requestView.edit(ticket)}"
+                                     oncomplete="AdminChanges.reset('editor'); PF('editDialog').show()" styleClass="p-button-text"/>
+                    <p:commandButton title="#{msg.delete}" icon="pi pi-trash" process="@this" styleClass="p-button-text"
+                                     action="#{requestView.delete(ticket)}">
+                        <p:confirm header="#{msg.deleteRequest}" message="#{i18n.format('deletePrompt', ticket.id.toString())}"/>
+                    </p:commandButton>
+                </p:column>
+                <p:rowExpansion>
+                    <div class="p-3"><strong>#{msg.details}</strong><p class="mt-2"><h:outputText value="#{ticket.details}"/></p></div>
+                </p:rowExpansion>
+            </p:dataTable>
+        </h:form>
+        <p:dialog header="#{msg.editRequest}" ref="editDialog" closeOnEscape="false" closable="false" modal="true" responsive="true" width="420">
+            <h:form id="editor" styleClass="flex flex-column gap-2">
+                <a:unsavedChanges/>
+                <p:messages severity="error,fatal"/>
+                <p:outputLabel for="subject" value="#{msg.subject}"/>
+                <p:inputText id="subject" value="#{requestView.subject}" required="true">
+                    <f:validateBean/>
+                </p:inputText>
+                <p:outputLabel for="requester" value="#{msg.requester}"/>
+                <p:inputText id="requester" value="#{requestView.requester}" required="true">
+                    <f:validateBean/>
+                </p:inputText>
+                <p:outputLabel for="priority" value="#{msg.priority}"/>
+                <p:selectOneRadio id="priority" value="#{requestView.priority}">
+                    <f:selectItems value="#{requestDesk.priorities}" var="level" itemValue="#{level}" itemLabel="#{msg['priority'.concat(level)]}"/>
+                </p:selectOneRadio>
+                <p:outputLabel for="details" value="#{msg.details}"/>
+                <p:inputTextarea id="details" value="#{requestView.details}" required="true">
+                    <f:validateBean/>
+                </p:inputTextarea>
+                <a:formActions>
+                    <p:commandButton type="button" value="#{msg.cancel}" onclick="AdminChanges.confirm(() => PF('editDialog').hide(), 'editor')" styleClass="p-button-outlined"/>
+                    <p:commandButton value="#{msg.save}" action="#{requestView.save}"
+                                     onsuccess="AdminChanges.savedRedirect('editor', data, '#{request.contextPath}/examples/datatable.xhtml')" process="@form" update="@form"/>
+                </a:formActions>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

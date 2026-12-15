@@ -1,0 +1,67 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+(async () => {
+    const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
+    try {
+        const baseURL = process.env.BASE_URL || 'http://127.0.0.1:8083';
+        assert(['localhost','127.0.0.1'].includes(new URL(baseURL).hostname));
+        const context = await browser.newContext({ baseURL, locale: 'en-US' });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', e => errors.push(e.message));
+        page.on('dialog', async dialog => { errors.push(dialog.type()); await dialog.accept(); });
+        context.setDefaultTimeout(8000);
+        const dirty = () => page.evaluate(() => AdminChanges.isDirty());
+        const button = name => page.getByRole('button', {name, exact:true}).click();
+        const subject = page.locator('[id$=":subject"]').first();
+        await page.goto('/examples/new-request.xhtml');
+        await page.waitForLoadState('networkidle');
+        assert.equal(await dirty(), false);
+        await subject.fill('Temporary');
+        assert(await dirty());
+        await subject.fill('');
+        assert.equal(await dirty(), false);
+        await subject.fill('Keep this request');
+        await page.click('.brand');
+        await button('Keep editing');
+        assert.equal(await subject.inputValue(), 'Keep this request');
+        await page.click('.brand');
+        await button('Discard changes');
+        await page.waitForURL('**/index.xhtml');
+        await page.goto('/examples/new-request.xhtml');
+        await page.waitForLoadState('networkidle');
+        await subject.fill('New display');
+        await page.fill('[id$=":requester"]', 'Alex Smith');
+        await button('Next');
+        await page.fill('[id$=":notes"]', 'Please replace the broken display.');
+        await button('Next');
+        await page.getByRole('button', {name:'Create request'}).waitFor();
+        assert(await dirty());
+        await page.getByRole('button', {name:'Create request'}).click();
+        await page.waitForURL('**/examples/datatable.xhtml');
+        await page.locator('tbody tr[data-ri]').first().getByTitle('Edit').click();
+        const editor = page.locator('#editor');
+        await editor.waitFor();
+        assert.equal(await dirty(), false);
+        await editor.locator('[id$=":subject"]').fill('');
+        await button('Save');
+        await page.waitForLoadState('networkidle');
+        assert(await dirty());
+        await editor.getByText('Cancel',{exact:true}).click();
+        await button('Keep editing');
+        assert(await dirty());
+        await editor.getByText('Cancel',{exact:true}).click();
+        await button('Discard changes');
+        await editor.waitFor({state:'hidden'});
+        assert.equal(await dirty(), false);
+        assert.deepEqual(errors, []);
+        await page.goto('/examples/new-request.xhtml');
+        await subject.fill('Test reload');
+        await page.reload();
+        assert.deepEqual(errors, ['beforeunload']);
+        console.log('Edit tracking, navigation, wizard save, validation, cancellation and reload passed.');
+    } finally {
+        await browser.close();
+    }
+})();

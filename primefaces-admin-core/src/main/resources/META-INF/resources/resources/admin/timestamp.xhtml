@@ -1,0 +1,21 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite"
+      xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+<cc:interface>
+    <cc:attribute name="value" type="java.time.Instant" required="true"/>
+    <cc:attribute name="type" default="both"/>
+    <cc:attribute name="timeZone"/>
+    <cc:attribute name="dateStyle"/>
+    <cc:attribute name="showSeconds" type="java.lang.Boolean"/>
+    <cc:attribute name="showTimeZone" type="java.lang.Boolean"/>
+</cc:interface>
+<cc:implementation>
+    <ui:fragment rendered="#{not empty cc.attrs.value}">
+        <time datetime="#{cc.attrs.value}" data-local-time="true" data-type="#{cc.attrs.type}"
+              data-time-zone="#{cc.attrs.timeZone}" data-date-style="#{cc.attrs.dateStyle}"
+              data-seconds="#{cc.attrs.showSeconds}" data-show-zone="#{cc.attrs.showTimeZone}">
+            <h:outputText value="#{dateTimePreferences.formatForView(cc.attrs.value, cc.attrs.type, cc.attrs.timeZone,
+                cc.attrs.dateStyle, cc.attrs.showSeconds, cc.attrs.showTimeZone)}"/>
+        </time>
+    </ui:fragment>
+</cc:implementation>
+</html>

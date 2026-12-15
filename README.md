@@ -1,0 +1,424 @@
+# PrimeFaces Admin Template
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Build a Jakarta Faces portal on **Quarkus 3.40.1.2** and **PrimeFaces 17.0.0-M2**.
+Start with a public site or choose form login, HTTP Basic or OpenID Connect.
+The generated application has its own Maven build, Java package, Facelets pages,
+navigation, configuration and tests.
+
+[![Demo dashboard with horizontal navigation in the Security light theme](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
+
+[Screenshots](#screenshots) · [Run the demo](#run-the-demo) · [Generate an application](#generate-an-application) · [Choose authentication](#choose-authentication) · [Customize the layout](#customize-the-layout) · [Build and test](#build-and-test)
+
+## Screenshots
+
+Expand a section and select any image to see it at full size. These examples use the form-login demo and its sample data. The generated starter includes the layout and leaves the service request pages in the demo.
+
+<details>
+<summary><strong>Dashboard themes in light and dark mode</strong></summary>
+
+| Light | Dark |
+| --- | --- |
+| **Aura**<br>[![Aura dashboard in light mode](docs/screenshots/themes/aura-light.png)](docs/screenshots/themes/aura-light.png) | **Aura**<br>[![Aura dashboard in dark mode](docs/screenshots/themes/aura-dark.png)](docs/screenshots/themes/aura-dark.png) |
+| **Glass**<br>[![Glass dashboard in light mode](docs/screenshots/themes/glass-light.png)](docs/screenshots/themes/glass-light.png) | **Glass**<br>[![Glass dashboard in dark mode](docs/screenshots/themes/glass-dark.png)](docs/screenshots/themes/glass-dark.png) |
+| **Ocean**<br>[![Ocean dashboard in light mode](docs/screenshots/themes/ocean-light.png)](docs/screenshots/themes/ocean-light.png) | **Ocean**<br>[![Ocean dashboard in dark mode](docs/screenshots/themes/ocean-dark.png)](docs/screenshots/themes/ocean-dark.png) |
+| **Security**<br>[![Security dashboard in light mode](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png) | **Security**<br>[![Security dashboard in dark mode](docs/screenshots/themes/security-dark.png)](docs/screenshots/themes/security-dark.png) |
+
+</details>
+
+<details>
+<summary><strong>Navigation layouts on the Notifications page</strong></summary>
+
+| Horizontal | Static |
+| --- | --- |
+| [![Horizontal menu with Examples expanded](docs/screenshots/navigation/horizontal.png)](docs/screenshots/navigation/horizontal.png) | [![Static menu with Examples expanded](docs/screenshots/navigation/static.png)](docs/screenshots/navigation/static.png) |
+| **Overlay** | **Popup** |
+| [![Overlay menu with Examples expanded](docs/screenshots/navigation/overlay.png)](docs/screenshots/navigation/overlay.png) | [![Popup menu with Examples expanded](docs/screenshots/navigation/popup.png)](docs/screenshots/navigation/popup.png) |
+
+</details>
+
+<details>
+<summary><strong>Preferences, authentication and sample pages</strong></summary>
+
+| Preferences | Theme configurator |
+| --- | --- |
+| [![User preferences panel](docs/screenshots/features/preferences.png)](docs/screenshots/features/preferences.png) | [![Theme and color choices](docs/screenshots/features/configurator.png)](docs/screenshots/features/configurator.png) |
+| **Form login** | **Profile and session countdown** |
+| [![Demo sign-in page](docs/screenshots/features/login.png)](docs/screenshots/features/login.png) | [![Signed-in profile and expiration times](docs/screenshots/features/profile.png)](docs/screenshots/features/profile.png) |
+| **Idle warning** | **Unsaved changes** |
+| [![Idle session countdown dialog](docs/screenshots/features/idle-warning.png)](docs/screenshots/features/idle-warning.png) | [![Confirmation before leaving an edited request](docs/screenshots/features/unsaved-changes.png)](docs/screenshots/features/unsaved-changes.png) |
+
+**Service requests**
+
+[![Service requests in a searchable data table](docs/screenshots/features/data-table.png)](docs/screenshots/features/data-table.png)
+
+</details>
+
+<details>
+<summary><strong>Mobile layout</strong></summary>
+
+| Dashboard | Navigation |
+| --- | --- |
+| [![Mobile dashboard](docs/screenshots/mobile/dashboard.png)](docs/screenshots/mobile/dashboard.png) | [![Mobile navigation](docs/screenshots/mobile/navigation.png)](docs/screenshots/mobile/navigation.png) |
+
+</details>
+
+[Regenerate the screenshots](#regenerate-the-screenshots)
+
+## Why this project exists
+
+A portal needs working navigation, a responsive header, a consistent theme,
+localized messages and useful error pages before you write the first business
+screen. PrimeFaces Admin began as a conversion of an earlier version of
+PrimeTek’s Verona template. The current shell uses PrimeFaces design tokens,
+standard Faces links and native HTML disclosure groups.
+
+The project keeps recurring behavior in a shared JAR and puts decisions about
+pages, branding and access in your application. You can start with a dashboard,
+a search screen or a single form. Add pages with ordinary Facelets and CDI.
+There is no page registry, required database or mandatory identity provider.
+
+## Where to start
+
+| Goal | Start here |
+| --- | --- |
+| Explore themes, layouts and authentication | Run the [demo](#run-the-demo) on port 8083. |
+| Start a real application | [Generate a separate project](#generate-an-application) on port 8082. |
+| Change the defaults for future projects | Edit the [starter](primefaces-admin-starter/README.md), reinstall the archetype and generate a fresh project. |
+| Change behavior shared by existing applications | Edit [core](primefaces-admin-core/README.md), reinstall it and rebuild the consuming applications. |
+
+## Install from source
+
+Use **JDK 21 or 25** and Git. The repository includes Maven Wrapper 3.9.11.
+The examples use a POSIX shell. On Windows, use `mvnw.cmd` and adapt the shell
+variables and line continuations. A running Docker or Podman environment is
+needed for local Keycloak. The guest, form and Basic examples run without it.
+
+```sh
+git clone https://github.com/tmulle/primefaces-admin-template.git
+cd primefaces-admin-template
+ADMIN_HOME="$(pwd)"
+./mvnw clean install
+```
+
+Already cloned the project? Run the last two commands from its root. Keep the
+same terminal for the examples below, or set `ADMIN_HOME` to the absolute path
+of your checkout in each new terminal.
+
+The build tests all five modules, installs the artifacts in your local Maven
+repository and registers the archetype in your local catalog. **Run this once
+before generation.** The examples use local snapshots. A teammate or CI runner
+building a generated portal also needs access to the shared core snapshot.
+
+## What each module does
+
+| Module | What it supplies | How it relates to your application |
+| --- | --- | --- |
+| [primefaces-admin-core](primefaces-admin-core/README.md) | Responsive layout CSS and JavaScript, design tokens, Faces components, notifications, localization, preferences and session handling | A dependency shared by the starter, demo and generated applications. |
+| [primefaces-admin-starter](primefaces-admin-starter/README.md) | A small runnable guest portal with a home page, page template, account menu, preferences, error views and development guides | The maintained source that the archetype copies and customizes. |
+| [primefaces-admin-archetype](primefaces-admin-archetype/README.md) | Maven generation rules, authentication setup, theme installation and generation tests | Runs when you create a project. The generated app builds independently of the generator. |
+| [primefaces-admin-themes](primefaces-admin-themes/README.md) | Ocean and Security, two complete examples of PrimeFaces 17 themes | Optional resource JAR. You can also copy a single theme during generation. |
+| [primefaces-admin-demo](primefaces-admin-demo/README.md) | A service request dashboard, data table, board, forms, role checks, session details and full theme configurator | A separate reference application that uses core and themes. Its example pages stay out of the starter. |
+
+## Run the demo
+
+```sh
+cd "$ADMIN_HOME/primefaces-admin-demo"
+./mvnw quarkus:dev
+```
+
+Open the [demo dashboard](http://localhost:8083/index.xhtml). Try these workflows.
+
+1. Open **Preferences** and switch between Glass, Ocean and Security. Preview
+   horizontal, static, overlay and popup navigation. Cancel a change, then save
+   another and reload the page.
+2. In **Examples**, filter and edit a request in the data table. Try leaving an
+   edited form before saving, then move a request on the board.
+3. Open **Notifications** to try localized toast messages, validation and
+   messages that survive a redirect. Preview the themed error pages.
+4. Change language and time zone. Compare the regional date, number and
+   currency examples. The browser supplies the initial time zone with UTC as fallback.
+5. Stop the dev server with Ctrl+C and restart with one of the profiles below.
+   Sign in through the avatar and open **My profile** to inspect roles,
+   authentication mode and session deadlines.
+
+| Demo mode | Run from `primefaces-admin-demo` |
+| --- | --- |
+| Guest | `./mvnw quarkus:dev` |
+| Form login | `./mvnw -Pform quarkus:dev` |
+| HTTP Basic | `./mvnw -Pbasic quarkus:dev` |
+| OpenID Connect with Keycloak | `./mvnw -Poidc quarkus:dev` |
+
+The profiles let one demo exercise several configurations. In a generated
+project, you choose the authentication mechanism during generation and run
+`./mvnw quarkus:dev` directly.
+
+To inspect the bare starter, run `./mvnw quarkus:dev` from
+`$ADMIN_HOME/primefaces-admin-starter` and open [the starter](http://localhost:8082/index.xhtml).
+Stop it before starting a generated application on the same port.
+
+## Generate an application
+
+### Create a guest portal
+
+From the same terminal, move to a directory outside the checkout. Pick a
+directory where `customer-portal` does not already exist. The wrapper from the
+checkout runs Maven, and the new project gets its own wrapper.
+
+```sh
+cd "$ADMIN_HOME/.."
+"$ADMIN_HOME/mvnw" -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
+  -DarchetypeCatalog=local \
+  -DarchetypeGroupId=io.github.mullet \
+  -DarchetypeArtifactId=primefaces-admin-archetype \
+  -DarchetypeVersion=17.0.0-M2-SNAPSHOT \
+  -DgroupId=org.example \
+  -DartifactId=customer-portal \
+  -Dversion=1.0.0-SNAPSHOT \
+  -Dpackage=org.example.portal \
+  -DapplicationName="Customer Portal"
+
+cd customer-portal
+./mvnw clean verify
+./mvnw quarkus:dev
+```
+
+Open [Customer Portal](http://localhost:8082/index.xhtml). The home page has
+development-only **Next steps** links. Open the avatar menu to try preferences.
+The default portal has no sample users or sign-in provider. Profile and
+administration routes remain protected.
+
+### Create a form-based portal with Ocean
+
+This second example creates `service-desk` alongside `customer-portal`.
+Stop the first server before starting the second. The generator copies the
+complete Ocean stylesheet, so the new application can use it without the themes JAR.
+
+```sh
+cd "$ADMIN_HOME/.."
+"$ADMIN_HOME/mvnw" -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
+  -DarchetypeCatalog=local \
+  -DarchetypeGroupId=io.github.mullet \
+  -DarchetypeArtifactId=primefaces-admin-archetype \
+  -DarchetypeVersion=17.0.0-M2-SNAPSHOT \
+  -DgroupId=org.example \
+  -DartifactId=service-desk \
+  -Dversion=1.0.0-SNAPSHOT \
+  -Dpackage=org.example.desk \
+  -DapplicationName="Service Desk" \
+  -Dauth=form \
+  -Dtheme=ocean \
+  -DthemeFile="$ADMIN_HOME/primefaces-admin-themes/src/main/resources/META-INF/resources/primefaces-ocean/theme.css"
+
+cd service-desk
+./mvnw quarkus:dev
+```
+
+Open [Service Desk](http://localhost:8082/index.xhtml), select **Sign in**
+from the avatar menu and sign in as `jordan` with `both-demo`. Try the
+Administration link, sign out, then compare access as `alex`.
+
+### Generation options
+
+Keep `archetypeGroupId`, `archetypeArtifactId` and `archetypeVersion` as shown
+above. They identify the generator. The remaining properties belong to your new application.
+
+| Maven argument | Default or example | Purpose |
+| --- | --- | --- |
+| `-DgroupId` | `org.example` | Your Maven group. |
+| `-DartifactId` | `customer-portal` | Artifact name and new directory. |
+| `-Dversion` | `1.0.0-SNAPSHOT` | Your application version, independent of the shared JAR. |
+| `-Dpackage` | Defaults to `groupId` | Base Java package. Specify a valid package if the group contains hyphens. |
+| `-DapplicationName` | Defaults to `artifactId` | Display name. Quote names containing spaces. |
+| `-Dauth` | `none` | `none`, `guest`, `form`, `basic` or `oidc`. |
+| `-DidentityStore` | `auto` | Selects the compatible local identity store. Explicit values are `none` and `properties`. |
+| `-Dtheme` | `aura` | Built-in preset or the lowercase name of a custom theme. |
+| `-DthemeFile` | `none` | Absolute path to a complete, self-contained custom `theme.css`. |
+
+See the [archetype reference](primefaces-admin-archetype/README.md) for validation
+rules and installation instructions for just the core and generator.
+
+## Choose authentication
+
+Authentication determines how a user signs in. The identity store determines
+where credentials and roles come from. Leave `identityStore=auto` unless you
+need to specify the pairing explicitly. The generator rejects incompatible pairs.
+
+| `auth` | Resolved `identityStore` | What to expect |
+| --- | --- | --- |
+| `none` or `guest` | `none` | Public landing page. No login mechanism or sample credentials. |
+| `form` | `properties` | Themed sign-in page and cookie-based sign-out. |
+| `basic` | `properties` | Browser authentication prompt. Use a new private browser session to switch users. |
+| `oidc` | `none` | The external provider manages accounts. Local development starts Keycloak with a sample realm. |
+
+To generate a Basic or OIDC application, add `-Dauth=basic` or `-Dauth=oidc` to
+the guest command and choose a fresh artifact ID. Run dev mode from the generated
+project root so Quarkus can find the development configuration.
+
+### Development accounts
+
+The demo and generated sign-in examples use these public test accounts.
+The last two columns refer to the demo's additional role checks.
+
+| Username | Password | Roles | Administration | Either role | Both roles |
+| --- | --- | --- | --- | --- | --- |
+| `alex` | `user-demo` | `user` | Denied | Allowed | Denied |
+| `samanta` | `admin-demo` | `admin` | Allowed | Allowed | Denied |
+| `jordan` | `both-demo` | `user`, `admin` | Allowed | Allowed | Allowed |
+
+**Keep these accounts in development.** Generated form and Basic projects load
+sample users from `config/application.properties` in dev mode. The packaged
+provider has no sample accounts. Configure a real identity store before deployment.
+
+Generated OIDC projects use `dev/portal-realm.json` locally. If you change the
+HTTP port, update the registered redirect URLs too. For deployment, configure
+`OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` and check how your
+provider supplies roles. See [starter security](primefaces-admin-starter/SECURITY.md)
+and [demo authentication walkthroughs](primefaces-admin-demo/SECURITY.md).
+
+## Make the application your own
+
+Paths below are relative to the **generated project**. The Faces web root is
+`src/main/resources/META-INF/resources/`.
+
+| Change | Start here |
+| --- | --- |
+| Application name, logo icon, favicon, layout and feature switches | `src/main/resources/application.properties` |
+| Default theme and servlet configuration | `src/main/resources/META-INF/web.xml` |
+| Landing page and blank page | `index.xhtml` and `empty.xhtml` in the web root |
+| Page composition, branding and navigation | `template/template.xhtml`, `template/topbar.xhtml`, `template/menu.xhtml` and `template/footer.xhtml` in the web root |
+| Styles, images and scripts | `resources/admin/` in the web root. Create asset directories as needed. |
+| Account name, title and avatar | `portal/PortalUser.java` under your chosen Java package |
+| Text and validation | `messages.properties` and `ValidationMessages.properties` under `src/main/resources/`, with `_es` examples |
+| Application-specific code | `src/main/java/` under the package you supplied during generation |
+
+### Add a first page
+
+1. Copy `empty.xhtml` to `customers.xhtml` in the web root. Keep the template
+   reference and change the title and content.
+2. Add `customers=Customers` to `messages.properties` and
+   `customers=Clientes` to `messages_es.properties`.
+3. Inside the `nav` element in `template/menu.xhtml`, add the following link.
+
+```xml
+<h:link id="customers" outcome="/customers">
+    <i class="pi pi-users" aria-hidden="true"/>#{msg.customers}
+</h:link>
+```
+
+Open [the new page](http://localhost:8082/customers.xhtml). Use `details` and
+`summary` to group links. The shell identifies the active page and its ancestors
+from the URL. If access is restricted, enforce authorization on the destination
+as well as controlling menu visibility. See the [developer cookbook](primefaces-admin-starter/docs/cookbook.md).
+
+## Customize the layout
+
+### Themes and branding
+
+Choose `aura`, `glass`, `lara`, `material`, `metal` or `nora` with `-Dtheme`.
+For a custom theme, supply a unique name and an absolute `-DthemeFile` path.
+The generator installs the stylesheet as `primefaces-<name>/theme.css` in the
+web root and updates `primefaces.THEME` and `app.theme.presets`.
+
+Start with a complete theme from the matching PrimeFaces release. A configurator
+export contains individual settings and needs to be merged into a complete theme.
+For an existing application, see [installing and branding themes](primefaces-admin-starter/docs/themes.md)
+and [using the optional themes JAR](primefaces-admin-themes/README.md).
+
+Use `application.css` for application-wide adjustments. For example, uncomment
+one of the four rules in [the starter stylesheet](primefaces-admin-starter/src/main/resources/META-INF/resources/resources/admin/application.css)
+to hide the active bar, make it thicker, move it to the bottom or use the green palette.
+
+```css
+:root {
+    --app-menu-indicator: none;
+}
+```
+
+This hides the colored bar while preserving the active background, text weight
+and current-page announcement. Put the token in a custom theme instead if it
+should apply only to that theme.
+
+### Preferences and sessions
+
+The starter exposes language, date and time, navigation and appearance.
+The demo also enables the full theme configurator. Use `app.features.*` in
+`application.properties` to choose which sections your application offers.
+
+Users preview changes before saving. **Save** commits the draft. **Cancel**
+restores the previous settings. The header's light/dark button is temporary.
+By default the browser can restore saved preferences across sign-outs.
+Implement `UserPreferencesStore` to supply per-user storage through a CDI bean.
+The [architecture guide](primefaces-admin-starter/ARCHITECTURE.md) covers
+storage, localization, notifications, idle warnings and unsaved form changes.
+
+## Build and test
+
+From the generated project's root, stop dev mode and run a packaged build.
+
+```sh
+./mvnw clean verify
+java -jar target/quarkus-app/quarkus-run.jar
+```
+
+Keep the entire `target/quarkus-app/` directory together. The packaged app
+omits the development guides and preview routes. Review the generated
+`SECURITY.md` before deploying a portal with sign-in.
+
+For repository contributors, run `./mvnw clean install` from `$ADMIN_HOME`.
+The [GitHub workflow](.github/workflows/build.yml) builds on JDK 21 and 25 and
+verifies all four generated authentication variants. For local browser checks
+on macOS or Linux, install Node.js, Python 3.9+, Chrome and a Docker-compatible
+container engine. Stop dev servers using this checkout before the suite cleans
+the build directories.
+
+```sh
+cd "$ADMIN_HOME"
+npm install --prefix primefaces-admin-archetype --no-save --no-package-lock playwright
+python3 primefaces-admin-archetype/scripts/verify.py
+```
+
+### Regenerate the screenshots
+
+Use Node.js 20 or newer and Google Chrome. From the repository root, build the shared modules and start the demo with the form profile and default sample accounts.
+
+```sh
+./mvnw clean install
+cd primefaces-admin-demo
+./mvnw -Pform quarkus:dev
+```
+
+In a second terminal at the repository root, install Playwright locally and run the capture script.
+
+```sh
+npm install --prefix . --no-save --no-package-lock playwright
+node scripts/screenshots.cjs
+```
+
+For a different local port, set `BASE_URL=http://127.0.0.1:8084` when running the script. To use Playwright's bundled browser instead of Chrome, run `npx playwright install chromium` and then `CHROME_CHANNEL=chromium node scripts/screenshots.cjs`.
+
+The [script](scripts/screenshots.cjs) signs in as Jordan in a fresh browser context, switches themes and menus through Preferences, and advances the browser clock to show the idle warning. It uses English (US), the New York time zone and viewports of 1440 × 1024 and 390 × 844. Dates and countdowns can vary between runs.
+
+After all captures succeed, the script replaces the PNGs in [docs/screenshots](docs/screenshots). Review the gallery before committing. The screenshots and Playwright tooling stay outside generated applications.
+
+### Troubleshooting and upgrades
+
+| Symptom | What to check |
+| --- | --- |
+| Maven cannot find the archetype or shared core | Install the source checkout with the same Maven settings and local repository used for generation. Check `17.0.0-M2-SNAPSHOT`. |
+| A generated app reports an existing Maven project | Run generation outside the checkout in a directory without a `pom.xml`. Choose an unused artifact ID. |
+| Port 8082 is busy | Stop the starter or another generated app, or run `./mvnw quarkus:dev -Dquarkus.http.port=8090`. Update OIDC redirects if needed. |
+| Changes to core or themes are missing | Reinstall the changed JAR and restart the consuming app. Check saved preferences if a theme selection persists. |
+| A generated project still has older pages | Generation is a one-time copy. Generate a fresh comparison project and merge template changes into your application. |
+
+See the [release checks and upgrade guide](primefaces-admin-archetype/RELEASE.md)
+and [changelog](primefaces-admin-archetype/CHANGELOG.md) before upgrading or distributing a portal.
+
+## License
+
+Copyright (c) 2026 PrimeFaces Admin contributors.
+
+The [MIT License](LICENSE) covers PrimeFaces Admin's original code. Generated
+projects include the license, attribution and [third-party notices](THIRD-PARTY-NOTICES.md).
+The Maven Wrapper, dependencies and optional themes retain their own notices.

@@ -1,0 +1,7 @@
+/target/
+/node_modules/
+/.idea/
+/.vscode/
+*.iml
+.DS_Store
+__pycache__/

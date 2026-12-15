@@ -1,0 +1,7 @@
+<ui:composition xmlns:a="jakarta.faces.composite/admin" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
+    <a:pageHeader title="#{msg.requests}">
+        <p:button value="#{msg.table}" icon="pi pi-table" outcome="/examples/datatable" styleClass="p-button-outlined"/>
+        <p:button value="#{msg.board}" icon="pi pi-th-large" outcome="/examples/board" styleClass="p-button-outlined"/>
+        <p:button value="#{msg.newRequest}" icon="pi pi-plus" outcome="/examples/new-request"/>
+    </a:pageHeader>
+</ui:composition>

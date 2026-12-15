@@ -1,0 +1,17 @@
+/* Application styles load after the shared layout on regular and error pages.
+   Keep full PrimeFaces themes in their own resource libraries. See docs/themes.md. */
+
+/* Active navigation indicator. Uncomment one :root rule at a time.
+   Remove the override to restore the theme default. */
+
+/* Hide the bar while retaining the active background and text weight. */
+/* :root { --app-menu-indicator: none; } */
+
+/* Use a thicker bar in the theme's primary color. */
+/* :root { --app-menu-indicator: inset .4rem 0 var(--p-primary-color); } */
+
+/* Move the indicator to the bottom edge. */
+/* :root { --app-menu-indicator: inset 0 -.2rem var(--p-primary-color); } */
+
+/* Use the theme's green palette. */
+/* :root { --app-menu-indicator: inset .2rem 0 var(--p-green-500); } */
