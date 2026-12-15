@@ -13,10 +13,11 @@ to MIT. Keep the original attribution if you change the terms for your code.
 
 ## Install from source
 
-Use JDK 21 or newer. From the `primefaces-admin-template` checkout, run
+For your first application, follow the [five-step quick start](../README.md#generate-an-application).
+With JDK 21 or 25, you can also install both modules in one command from the checkout root.
 
 ```sh
-./primefaces-admin-starter/mvnw -f pom.xml \
+./mvnw -f pom.xml \
   -pl :primefaces-admin-core,:primefaces-admin-archetype clean install
 ```
 
@@ -29,12 +30,13 @@ only requires the core artifact.
 
 ## Generate an application
 
-Choose a directory outside any Maven project. Pick an unused artifact ID.
-Run Maven from that directory, or replace `mvn` with the absolute path to
-the starter's `mvnw` script.
+Start in the checkout root. The following commands move to its parent directory
+and generate a sibling application. The parent must have no `pom.xml` or
+existing `service-desk` directory.
 
 ```sh
-mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
+cd ..
+./primefaces-admin-template/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate \
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
