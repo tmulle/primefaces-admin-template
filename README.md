@@ -111,7 +111,7 @@ your-workspace/
 If you already cloned the repository, open a terminal in its root and go to step 2.
 
 ```sh
-git clone https://github.com/tmulle/primefaces-admin-template.git
+git clone --branch Quarkus4 https://github.com/tmulle/primefaces-admin-template.git
 cd primefaces-admin-template
 ```
 
@@ -156,7 +156,7 @@ cd ../PrimeFacesAdminDemo
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
-  -DarchetypeVersion=17.0.0-M2-SNAPSHOT \
+  -DarchetypeVersion=17.0.0-M2-Q4-SNAPSHOT \
   -DgroupId=org.example \
   -DartifactId=customer-portal \
   -Dversion=1.0.0-SNAPSHOT \
@@ -198,7 +198,7 @@ cd ../PrimeFacesAdminDemo
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
-  -DarchetypeVersion=17.0.0-M2-SNAPSHOT \
+  -DarchetypeVersion=17.0.0-M2-Q4-SNAPSHOT \
   -DgroupId=org.example \
   -DartifactId=service-desk \
   -Dversion=1.0.0-SNAPSHOT \
@@ -216,10 +216,38 @@ Open [Service Desk](http://localhost:8082/index.xhtml), select **Sign in**
 from the avatar menu and sign in as `jordan` with `both-demo`. Try the
 Administration link, sign out, then compare access as `alex`.
 
+## Using both Quarkus versions
+
+Install each generation once in the same local Maven repository. With two
+checkouts, run the following command from each root. With one clean checkout,
+run it on `main`, switch to `Quarkus4` and repeat. A full reactor install
+also includes the optional themes JAR and both example applications.
+
+```sh
+./mvnw -pl :primefaces-admin-core,:primefaces-admin-archetype clean install
+```
+
+| Branch | Runtime | `-DarchetypeVersion` and matching Admin artifacts |
+| --- | --- | --- |
+| `main` | Quarkus 3 | `17.0.0-M2-Q3-SNAPSHOT` |
+| `Quarkus4` | Quarkus 4 | `17.0.0-M2-Q4-SNAPSHOT` |
+
+The local catalog may list only the last installed M2 variant. Both JARs
+remain available by their full coordinates. Use either wrapper in step 4.
+Set the exact `-DarchetypeVersion` from the
+table and choose distinct artifact IDs such as `portal-q3` and `portal-q4`.
+No branch switch or reinstall is needed between generations. Each generated
+POM pins its matching Quarkus platform and Admin core. Keep `-Dversion`
+independent for your application's own releases. To run both apps at once,
+pass `-Dquarkus.http.port=8090` to the second dev server.
+
+[Check both local installs](primefaces-admin-archetype/RELEASE.md#verify-both-installed-generations)
+with two generated applications.
+
 ## Generation options
 
-Keep `archetypeGroupId`, `archetypeArtifactId` and `archetypeVersion` as shown
-above. They identify the generator. The remaining properties belong to your new application.
+Keep `archetypeGroupId` and `archetypeArtifactId` as shown above. Select
+`archetypeVersion` from the table. The remaining properties belong to your new application.
 
 | Maven argument | Default or example | Purpose |
 | --- | --- | --- |
@@ -503,7 +531,7 @@ After all captures succeed, the script replaces the PNGs in [docs/screenshots](d
 
 | Symptom | What to check |
 | --- | --- |
-| Maven cannot find the archetype or shared core | Install the source checkout with the same Maven settings and local repository used for generation. Check `17.0.0-M2-SNAPSHOT`. |
+| Maven cannot find the archetype or shared core | Install the source checkout with the same Maven settings and local repository used for generation. Check `17.0.0-M2-Q4-SNAPSHOT`. |
 | A generated app reports an existing Maven project | Run generation outside the checkout in a directory without a `pom.xml`. Choose an unused artifact ID. |
 | Port 8082 is busy | Stop the starter or another generated app, or run `./mvnw quarkus:dev -Dquarkus.http.port=8090`. Update OIDC redirects if needed. |
 | Changes to core or themes are missing | Reinstall the changed JAR and restart the consuming app. Check saved preferences if a theme selection persists. |

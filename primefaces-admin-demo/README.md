@@ -1,5 +1,9 @@
 # PrimeFaces Admin Demo
 
+This checkout targets Quarkus 4 with Admin version `17.0.0-M2-Q4-SNAPSHOT`.
+See [using both Quarkus versions](../README.md#using-both-quarkus-versions)
+for side-by-side installation and generation.
+
 Reference application preserving the dashboard, CRUD, localization examples and custom theme switcher. For new applications use the [clean starter](../primefaces-admin-starter/README.md).
 
 Both applications use the same [PrimeFaces Admin Core](../primefaces-admin-core/README.md)

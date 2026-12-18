@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Qualify all Admin modules with Q3 or Q4 so both archetypes and their
+  dependencies can coexist. Generated applications retain their own versions.
+
 - Share the About page, runtime information and signed-in profile through core.
 - Separate guest browser preferences from signed-in storage. Persist the
   quick appearance switch independently of editor drafts.

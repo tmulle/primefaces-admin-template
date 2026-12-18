@@ -1,5 +1,9 @@
 # PrimeFaces Admin themes
 
+This checkout targets Quarkus 4 with Admin version `17.0.0-M2-Q4-SNAPSHOT`.
+See [using both Quarkus versions](../README.md#using-both-quarkus-versions)
+for side-by-side installation and generation.
+
 This optional resource JAR provides two complete PrimeFaces 17.0.0-M2 themes.
 The [demo](../primefaces-admin-demo/README.md) uses the JAR. The starter
 and shared core have no dependency on it.
@@ -27,7 +31,7 @@ Add the dependency to the application's POM.
 <dependency>
     <groupId>io.github.mullet</groupId>
     <artifactId>primefaces-admin-themes</artifactId>
-    <version>17.0.0-M2-SNAPSHOT</version>
+    <version>17.0.0-M2-Q4-SNAPSHOT</version>
 </dependency>
 ```
 

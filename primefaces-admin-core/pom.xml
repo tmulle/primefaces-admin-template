@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.mullet</groupId>
     <artifactId>primefaces-admin-core</artifactId>
-    <version>17.0.0-M2-SNAPSHOT</version>
+    <version>17.0.0-M2-Q4-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>PrimeFaces Admin Core</name>
     <description>Shared Faces components, preferences, session management and layout assets</description>

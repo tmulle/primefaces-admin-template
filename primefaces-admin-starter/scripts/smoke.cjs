@@ -18,6 +18,11 @@ const { chromium } = require('playwright');
         await page.waitForLoadState('networkidle');
         await page.click('#m_about');
         await page.waitForURL('**/about.xhtml');
+        if (process.env.EXPECTED_ADMIN_VERSION) {
+            assert.equal(await page.innerText('#coreVersion'), process.env.EXPECTED_ADMIN_VERSION);
+            assert.equal(await page.innerText('#quarkusVersion'), process.env.EXPECTED_QUARKUS_VERSION);
+            assert.equal(await page.innerText('#applicationVersion'), process.env.EXPECTED_APP_VERSION);
+        }
         for (const id of ['javaRuntime', 'operatingSystem']) {
             assert.ok((await page.innerText('#' + id)).trim(), id);
         }

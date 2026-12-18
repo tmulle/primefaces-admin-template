@@ -1,5 +1,9 @@
 # PrimeFaces Admin Core
 
+This checkout targets Quarkus 4 with Admin version `17.0.0-M2-Q4-SNAPSHOT`.
+See [using both Quarkus versions](../README.md#using-both-quarkus-versions)
+for side-by-side installation and generation.
+
 A library shared by the starter and demo. Applications supply their own
 templates, messages, menus, authentication configuration and pages.
 Core contains no demo accounts or authentication provider installation.
