@@ -39,7 +39,9 @@ In dev mode, open [the rendered reference](http://localhost:8082/guides/ARCHITEC
 
 [Brand the portal](docs/themes.md#brand-the-portal) with a logo, favicon, styles and scripts.
 
-The home page shows documentation links only during development. Replace the
+In dev mode, open **Next steps → Configure the app** on the home page for
+the property reference and configuration examples. Packaged applications
+omit these developer links. Replace the
 welcome content when your first page is ready.
 
 ## Run and test

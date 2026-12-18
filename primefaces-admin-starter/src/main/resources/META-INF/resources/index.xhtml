@@ -25,7 +25,21 @@
             <section id="next-steps" aria-labelledby="steps-title" class="mt-4">
                 <h2 id="steps-title" class="text-xl mb-3">#{msg.stepsTitle}</h2>
                 <div class="grid">
-                    <div class="col-12 md:col-4">
+                    <div class="col-12 md:col-6 xl:col-3">
+                        <article class="card flex flex-column gap-2 h-full">
+                            <h3 class="text-lg m-0"><i class="pi pi-sliders-h text-primary mr-2" aria-hidden="true"/>#{msg.stepsConfig}</h3>
+                            <p class="m-0 line-height-3">#{msg.stepsConfigHelp}</p>
+                            <a class="mt-auto pt-2 text-primary underline" href="#{request.contextPath}/guides/ARCHITECTURE.md#settings"
+                               target="_blank" rel="noopener noreferrer">
+                                <i class="pi pi-book mr-1" aria-hidden="true"/><code>ARCHITECTURE.md</code>
+                            </a>
+                            <a class="text-primary font-semibold" href="#{request.contextPath}/guides/ARCHITECTURE.md#configuration-examples"
+                               target="_blank" rel="noopener noreferrer">
+                                #{msg.stepsConfigExamples} <i class="pi pi-external-link text-xs" aria-hidden="true"/>
+                            </a>
+                        </article>
+                    </div>
+                    <div class="col-12 md:col-6 xl:col-3">
                         <article class="card flex flex-column gap-2 h-full">
                             <h3 class="text-lg m-0"><i class="pi pi-file-edit text-primary mr-2" aria-hidden="true"/>#{msg.stepsPage}</h3>
                             <p class="m-0 line-height-3">#{msg.stepsPageHelp}</p>
@@ -38,7 +52,7 @@
                             </a>
                         </article>
                     </div>
-                    <div class="col-12 md:col-4">
+                    <div class="col-12 md:col-6 xl:col-3">
                         <article class="card flex flex-column gap-2 h-full">
                             <h3 class="text-lg m-0"><i class="pi pi-palette text-primary mr-2" aria-hidden="true"/>#{msg.stepsTheme}</h3>
                             <p class="m-0 line-height-3">#{msg.stepsThemeHelp}</p>
@@ -51,7 +65,7 @@
                             </a>
                         </article>
                     </div>
-                    <div class="col-12 md:col-4">
+                    <div class="col-12 md:col-6 xl:col-3">
                         <article class="card flex flex-column gap-2 h-full">
                             <h3 class="text-lg m-0"><i class="pi pi-lock text-primary mr-2" aria-hidden="true"/>#{msg.stepsAuth}</h3>
                             <p class="m-0 line-height-3">#{msg.stepsAuthHelp}</p>

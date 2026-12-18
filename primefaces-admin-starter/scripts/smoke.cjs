@@ -66,6 +66,8 @@ const { chromium } = require('playwright');
             assert.equal(await steps.locator('h2').innerText(), 'Next steps');
             assert.equal(await steps.locator('a[href^="https://"]').count(), 3);
             for (const [guide, section] of [
+                ['ARCHITECTURE.md', 'settings'],
+                ['Configuration examples', 'configuration-examples'],
                 ['docs/cookbook.md', 'add-a-page'],
                 ['docs/themes.md', 'install-your-own-theme'],
                 ['SECURITY.md', auth === 'none' ? 'choose-an-identity-store' : 'development-accounts']
@@ -73,7 +75,10 @@ const { chromium } = require('playwright');
                 const opened = page.waitForEvent('popup');
                 await steps.getByRole('link', { name: guide, exact: true }).click();
                 const tab = await opened;
-                await tab.locator('h2#' + section).waitFor();
+                await tab.getByRole('heading').and(tab.locator('#' + section)).waitFor();
+                if (section === 'settings') {
+                    await tab.getByText('app.layout.menu-mode', { exact: true }).first().waitFor();
+                }
                 assert.equal(new URL(tab.url()).hash, '#' + section);
                 if (guide === 'docs/cookbook.md') {
                     await tab.locator('a[href="../ARCHITECTURE.md#notifications"]').click();
@@ -86,6 +91,7 @@ const { chromium } = require('playwright');
         } else {
             assert.equal(await steps.count(), 0);
             assert.equal((await page.request.get('/guides/SECURITY.md')).status(), 404);
+            assert.equal((await page.request.get('/guides/ARCHITECTURE.md')).status(), 404);
             await page.click('#layout-config-button');
         }
         await page.locator('#preferences').waitFor();
