@@ -30,11 +30,11 @@
   ],
   "users": [
     {
-      "username": "samanta",
+      "username": "samantha",
       "enabled": true,
-      "firstName": "Samanta",
+      "firstName": "Samantha",
       "lastName": "Rivera",
-      "email": "samanta@example.invalid",
+      "email": "samantha@example.invalid",
       "emailVerified": true,
       "realmRoles": [
         "admin"

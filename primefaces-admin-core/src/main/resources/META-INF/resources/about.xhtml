@@ -1,0 +1,123 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:a="jakarta.faces.composite/admin"
+                template="/template/template.xhtml">
+    <ui:define name="title">#{msg.about} · #{app.name}</ui:define>
+    <ui:define name="content">
+        <a:pageHeader title="#{msg.about}"/>
+        <section class="card flex flex-wrap align-items-center gap-3 mb-3">
+            <i class="pi #{app.logo} text-primary text-4xl" aria-hidden="true"/>
+            <div class="flex-1">
+                <h3 class="m-0 text-2xl"><h:outputText value="#{app.name}"/></h3>
+                <p class="mt-1 mb-0 text-color-secondary">#{msg.aboutVersion} <h:outputText id="applicationVersion" value="#{app.version}"/></p>
+            </div>
+        </section>
+        <div class="grid">
+            <div class="col-12 lg:col-7">
+                <section class="card h-full">
+                    <h3 class="flex align-items-center gap-2 mt-0">
+                        <i class="pi pi-server text-primary" aria-hidden="true"/>#{msg.aboutPlatform}
+                    </h3>
+                    <dl class="m-0">
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3">
+                            <dt class="text-color-secondary">Quarkus</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="quarkusVersion" value="#{empty platformInfo.quarkusVersion ? msg.aboutUnknown : platformInfo.quarkusVersion}"/></dd>
+                        </div>
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                            <dt class="text-color-secondary">PrimeFaces</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="primeFacesVersion" value="#{empty platformInfo.primeFacesVersion ? msg.aboutUnknown : platformInfo.primeFacesVersion}"/></dd>
+                        </div>
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                            <dt class="text-color-secondary">PrimeFaces Admin Core</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="coreVersion" value="#{empty platformInfo.coreVersion ? msg.aboutUnknown : platformInfo.coreVersion}"/></dd>
+                        </div>
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                            <dt class="text-color-secondary">Java</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="javaVersion" value="#{platformInfo.javaVersion}"/></dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+            <div class="col-12 lg:col-5">
+                <section class="card h-full">
+                    <h3 class="flex align-items-center gap-2 mt-0">
+                        <i class="pi pi-globe text-primary" aria-hidden="true"/>#{msg.aboutRegion}
+                    </h3>
+                    <h:panelGroup layout="block" id="regionalSettings" styleClass="saved-region">
+                        <dl class="m-0">
+                            <div class="flex flex-wrap justify-content-between gap-2 py-3">
+                                <dt class="text-color-secondary">#{msg.language}</dt>
+                                <dd class="m-0 font-semibold">#{i18n.locale.getDisplayName(i18n.locale)}</dd>
+                            </div>
+                            <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                                <dt class="text-color-secondary">#{msg.dtZone}</dt>
+                                <dd class="m-0 font-semibold">#{dateTimePreferences.zoneId}</dd>
+                            </div>
+                            <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                                <dt class="text-color-secondary">#{msg.dtHeading}</dt>
+                                <dd class="m-0 text-right">
+                                    <h:outputText id="dateTimeExample" styleClass="block font-semibold"
+                                                  value="#{dateTimePreferences.format(runtimeInfo.sampleTime)}"/>
+                                    <small class="text-color-secondary">#{msg[dateTimePreferences.formatLabelKey]}</small>
+                                </dd>
+                            </div>
+                            <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                                <dt class="text-color-secondary">#{msg.aboutNumberFormat}</dt>
+                                <dd class="m-0 font-semibold">
+                                    <h:outputText id="numberExample" value="#{1234567.89}">
+                                        <f:convertNumber type="number" locale="#{i18n.locale}" groupingUsed="true"/>
+                                    </h:outputText>
+                                </dd>
+                            </div>
+                            <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                                <dt class="text-color-secondary">#{msg.aboutCurrencyFormat}</dt>
+                                <dd class="m-0 font-semibold">
+                                    <h:outputText id="currencyExample" value="#{1234567.89}">
+                                        <f:convertNumber type="currency" locale="#{i18n.locale}" groupingUsed="true"/>
+                                    </h:outputText>
+                                </dd>
+                            </div>
+                        </dl>
+                    </h:panelGroup>
+                </section>
+            </div>
+            <div class="col-12 lg:col-7">
+                <section class="card h-full">
+                    <h3 class="flex align-items-center gap-2 mt-0">
+                        <i class="pi pi-desktop text-primary" aria-hidden="true"/>#{msg.aboutRuntime}
+                    </h3>
+                    <dl class="m-0">
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3">
+                            <dt class="text-color-secondary">#{msg.aboutJavaRuntime}</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="javaRuntime" value="#{runtimeInfo.javaRuntime}"/></dd>
+                        </div>
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                            <dt class="text-color-secondary">#{msg.aboutOperatingSystem}</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="operatingSystem" value="#{runtimeInfo.operatingSystem}"/></dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+            <div class="col-12 lg:col-5">
+                <section class="card h-full">
+                    <h3 class="flex align-items-center gap-2 mt-0">
+                        <i class="pi pi-chart-pie text-primary" aria-hidden="true"/>#{msg.aboutHeap}
+                    </h3>
+                    <dl class="m-0">
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3">
+                            <dt class="text-color-secondary">#{msg.aboutHeapUsed}</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="heapUsed" value="#{runtimeInfo.heapUsed}"/></dd>
+                        </div>
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                            <dt class="text-color-secondary">#{msg.aboutHeapAvailable}</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="heapAvailable" value="#{runtimeInfo.heapAvailable}"/></dd>
+                        </div>
+                        <div class="flex flex-wrap justify-content-between gap-2 py-3 border-top-1 surface-border">
+                            <dt class="text-color-secondary">#{msg.aboutHeapMaximum}</dt>
+                            <dd class="m-0 font-semibold"><h:outputText id="heapMaximum" value="#{runtimeInfo.heapMaximum}"/></dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

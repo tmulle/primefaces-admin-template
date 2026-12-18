@@ -41,7 +41,13 @@ the page, so finish unrelated edits first. In a Facelet, declare
 </h:outputText>
 ```
 
-Timestamps use the browser time zone and fall back to UTC. Currency formatting
+The browser zone is the default, with UTC as fallback. Users can override
+the zone independently of the formats. For ISO output, save **ISO 8601** in
+both format selectors and check **About → Regional settings**. The
+[timestamp guide](../ARCHITECTURE.md#displaying-timestamps) covers offsets,
+explicit source zones for `LocalDateTime` and the `admin.timestamp` converter.
+
+Currency formatting
 preserves the amount. To show a localized error, use
 `Notifications.builder().error().summary("failure").send();`.
 See [the builder guide](../ARCHITECTURE.md#notifications) for redirects,

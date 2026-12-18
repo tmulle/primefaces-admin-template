@@ -9,6 +9,23 @@ const { chromium } = require('playwright');
         page.setDefaultTimeout(7000);
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
+        // Slow initialization to expose any frame painted with the wrong navigation geometry.
+        await page.route('**/*layout.js*', async route => {
+            await new Promise(resolve => setTimeout(resolve, 300));
+            await route.continue();
+        });
+        await page.addInitScript(() => {
+            window.navigationFrames = new Set();
+            function measure() {
+                if (document.querySelector('.layout-content')) {
+                    const positions = ['.brand', '.brand span', '.layout-content']
+                        .map(selector => Math.round(document.querySelector(selector).getBoundingClientRect().left));
+                    window.navigationFrames.add(positions.join(','));
+                }
+                if (!document.querySelector('[data-nav-ready]')) requestAnimationFrame(measure);
+            }
+            requestAnimationFrame(measure);
+        });
         await page.goto('/index.xhtml');
         await page.waitForLoadState('networkidle');
         const nav = page.locator('#portal-navigation');
@@ -23,8 +40,13 @@ const { chromium } = require('playwright');
             await page.click('.pref-save');
             await page.waitForSelector('#preferences', {state: 'hidden'});
             await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
+            await page.reload({waitUntil: 'networkidle'});
+            const frames = await page.evaluate(() => [...window.navigationFrames]);
+            assert.equal(frames.length, 1, mode + ' shifted during startup: ' + frames.join(' -> '));
             if (mode === 'popup' || mode === 'overlay') await trigger.click();
             await nav.waitFor();
+            assert.equal(await nav.locator('hr.menu-divider').isVisible(), mode !== 'horizontal');
+            assert.ok(await nav.locator('hr.menu-divider + #m_about:last-child').isVisible());
             if (!(await page.locator('#m_table').isVisible())) await examples.press('Enter');
             await page.locator('#m_table').waitFor();
             const gap = await page.locator('#m_table').evaluate(item =>

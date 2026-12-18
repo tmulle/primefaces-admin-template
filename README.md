@@ -2,12 +2,12 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Build a Jakarta Faces portal on **Quarkus 3.40.1.2** and **PrimeFaces 17.0.0-M2**.
+Build a Jakarta Faces portal on **Quarkus 4.0.2.1** and **PrimeFaces 17.0.0-M2**.
 Start with a public site or choose form login, HTTP Basic or OpenID Connect.
 The generated application has its own Maven build, Java package, Facelets pages,
 navigation, configuration and tests.
 
-[![Demo dashboard with horizontal navigation in the Security light theme](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
+[![Demo dashboard with horizontal navigation in the Quarkus light theme](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
 
 [Quick start](#generate-an-application) · [Screenshots](#screenshots) · [Demo profiles](#run-the-demo) · [Choose authentication](#choose-authentication) · [Customize the layout](#customize-the-layout) · [Build and test](#build-and-test)
 
@@ -23,7 +23,7 @@ Expand a section and select any image to see it at full size. These examples use
 | **Aura**<br>[![Aura dashboard in light mode](docs/screenshots/themes/aura-light.png)](docs/screenshots/themes/aura-light.png) | **Aura**<br>[![Aura dashboard in dark mode](docs/screenshots/themes/aura-dark.png)](docs/screenshots/themes/aura-dark.png) |
 | **Glass**<br>[![Glass dashboard in light mode](docs/screenshots/themes/glass-light.png)](docs/screenshots/themes/glass-light.png) | **Glass**<br>[![Glass dashboard in dark mode](docs/screenshots/themes/glass-dark.png)](docs/screenshots/themes/glass-dark.png) |
 | **Ocean**<br>[![Ocean dashboard in light mode](docs/screenshots/themes/ocean-light.png)](docs/screenshots/themes/ocean-light.png) | **Ocean**<br>[![Ocean dashboard in dark mode](docs/screenshots/themes/ocean-dark.png)](docs/screenshots/themes/ocean-dark.png) |
-| **Security**<br>[![Security dashboard in light mode](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png) | **Security**<br>[![Security dashboard in dark mode](docs/screenshots/themes/security-dark.png)](docs/screenshots/themes/security-dark.png) |
+| **Quarkus**<br>[![Quarkus dashboard in light mode](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png) | **Quarkus**<br>[![Quarkus dashboard in dark mode](docs/screenshots/themes/quarkus-dark.png)](docs/screenshots/themes/quarkus-dark.png) |
 
 </details>
 
@@ -265,7 +265,7 @@ The last two columns refer to the demo's additional role checks.
 | Username | Password | Roles | Administration | Either role | Both roles |
 | --- | --- | --- | --- | --- | --- |
 | `alex` | `user-demo` | `user` | Denied | Allowed | Denied |
-| `samanta` | `admin-demo` | `admin` | Allowed | Allowed | Denied |
+| `samantha` | `admin-demo` | `admin` | Allowed | Allowed | Denied |
 | `jordan` | `both-demo` | `user`, `admin` | Allowed | Allowed | Allowed |
 
 **Keep these accounts in development.** Generated form and Basic projects load
@@ -285,7 +285,7 @@ and [demo authentication walkthroughs](primefaces-admin-demo/SECURITY.md).
 | [primefaces-admin-core](primefaces-admin-core/README.md) | Responsive layout CSS and JavaScript, design tokens, Faces components, notifications, localization, preferences and session handling | A dependency shared by the starter, demo and generated applications. |
 | [primefaces-admin-starter](primefaces-admin-starter/README.md) | A small runnable guest portal with a home page, page template, account menu, preferences, error views and development guides | The maintained source that the archetype copies and customizes. |
 | [primefaces-admin-archetype](primefaces-admin-archetype/README.md) | Maven generation rules, authentication setup, theme installation and generation tests | Runs when you create a project. The generated app builds independently of the generator. |
-| [primefaces-admin-themes](primefaces-admin-themes/README.md) | Ocean and Security, two complete examples of PrimeFaces 17 themes | Optional resource JAR. You can also copy a single theme during generation. |
+| [primefaces-admin-themes](primefaces-admin-themes/README.md) | Ocean and Quarkus, two complete examples of PrimeFaces 17 themes | Optional resource JAR. You can also copy a single theme during generation. |
 | [primefaces-admin-demo](primefaces-admin-demo/README.md) | A service request dashboard, data table, board, forms, role checks, session details and full theme configurator | A separate reference application that uses core and themes. Its example pages stay out of the starter. |
 
 ## Run the demo
@@ -312,6 +312,12 @@ The dashboard is public in every mode. Use the avatar menu to test sign-in.
 | FORM | `./mvnw -Pform quarkus:dev` | Select sign-in to open the themed login page. Sign out from the avatar menu. |
 | OIDC | `./mvnw -Poidc quarkus:dev` | Start Docker or Podman first. Quarkus starts Keycloak and imports the demo realm. Sign-in redirects to Keycloak. |
 
+**OIDC in development (Quarkus 4 and 3.40.1.2).** If Docker and Podman are unavailable
+and no external issuer is configured, Quarkus can start its lightweight OIDC provider.
+A login screen with `alice`, `bob` and **Custom user** identifies this provider.
+It does not import the Keycloak realm or its demo accounts. To test the supplied users,
+roles and Keycloak sign-out, stop dev mode, start Docker or Podman, then restart dev mode.
+
 Try `jordan` with `both-demo` for both roles, or compare the
 [development accounts](#development-accounts). Open **My profile** to check
 the active mode, roles and session deadlines.
@@ -323,7 +329,7 @@ See the [demo security guide](primefaces-admin-demo/SECURITY.md) for browser che
 
 ### Explore the demo
 
-1. Open **Preferences** and switch between Glass, Ocean and Security. Preview
+1. Open **Preferences** and switch between Glass, Ocean and Quarkus. Preview
    horizontal, static, overlay and popup navigation. Cancel a change, then save
    another and reload the page.
 2. In **Examples**, filter and edit a request in the data table. Try leaving an
@@ -381,6 +387,14 @@ For a custom theme, supply a unique name and an absolute `-DthemeFile` path.
 The generator installs the stylesheet as `primefaces-<name>/theme.css` in the
 web root and updates `primefaces.THEME` and `app.theme.presets`.
 
+For the optional Quarkus theme, add these arguments to the [generation command](#generate-an-application)
+from `PrimeFacesAdminDemo`. The generator copies the full Lara-based theme, including its grid and glow.
+
+```sh
+-Dtheme=quarkus \
+  -DthemeFile="$(pwd)/../primefaces-admin-template/primefaces-admin-themes/src/main/resources/META-INF/resources/primefaces-quarkus/theme.css"
+```
+
 Start with a complete theme from the matching PrimeFaces release. A configurator
 export contains individual settings and needs to be merged into a complete theme.
 For an existing application, see [installing and branding themes](primefaces-admin-starter/docs/themes.md)
@@ -406,10 +420,34 @@ The starter exposes language, date and time, navigation and appearance.
 The demo also enables the full theme configurator. Use `app.features.*` in
 `application.properties` to choose which sections your application offers.
 
+Open **About → Regional settings** for date, time, number and currency examples.
+Choose **ISO 8601** for both date and time to display timestamps such as
+`2026-12-18T03:13:04Z`. Either field can also use ISO independently.
+Choosing UTC alone preserves the locale's formatting. After Save, the About
+card labels a pair of ISO formats **ISO 8601** in any zone. It shows
+**Locale default** for untouched regional settings and **Custom** for other
+[combinations](primefaces-admin-starter/ARCHITECTURE.md#reading-the-regional-summary).
+Choose **Custom** in either date or time preferences for patterns such as
+`yyyy-MM-dd` and `HH:mm:ss`. See the [formatting guide](primefaces-admin-starter/ARCHITECTURE.md#displaying-timestamps)
+for component overrides and when to use a standard Faces converter.
+
+PrimeFaces AJAX refreshes the Java-formatted time sample when settings change.
+The sample stays still between edits. The idle warning counts down live.
 Users preview changes before saving. **Save** commits the draft. **Cancel**
-restores the previous settings. The header's light/dark button is temporary.
-By default the browser can restore saved preferences across sign-outs.
-Implement `UserPreferencesStore` to supply per-user storage through a CDI bean.
+restores the previous settings. The header’s light/dark switch saves immediately, even
+while another preference is being previewed.
+
+| Visitor | Where saved preferences live |
+| --- | --- |
+| Guest | This application's browser local storage. Signing out restores these choices. |
+| Signed in | A server-side store keyed by the authenticated principal. Each account starts with application and browser defaults. |
+
+The default store keeps up to 1,000 accounts in memory per application instance.
+It expires entries after seven days without a store read or write and resets on restart.
+For durable or multi-instance deployments, provide a CDI implementation of
+`UserPreferencesStore`. [Storage and configuration](primefaces-admin-starter/ARCHITECTURE.md#storage)
+explains how to replace it and use `<a:themeToggle/>` on another page.
+
 The [architecture guide](primefaces-admin-starter/ARCHITECTURE.md) covers
 storage, localization, notifications, idle warnings and unsaved form changes.
 

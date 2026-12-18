@@ -8,6 +8,11 @@ import java.util.Optional;
  * Return only after the write succeeds so a failed save leaves the active session intact.
  */
 public interface UserPreferencesStore {
+    /** A diagnostic label for applications that expose the active provider. */
+    default String getProviderName() {
+        return getClass().getSimpleName();
+    }
+
     Optional<UserPreferences> load(String principal);
 
     void save(String principal, UserPreferences preferences);

@@ -1,21 +1,3 @@
-/* The demo supplies a second logo for Security. */
-:root[data-preset="security"] {
-    .layout-wrapper .topbar .brand i {
-        display: inline-grid;
-        place-items: center;
-        width: 36px;
-        height: 36px;
-        border-radius: 11px;
-        background: var(--app-brand-gradient);
-        color: var(--p-surface-0);
-        font-size: 1.15rem;
-        box-shadow: var(--p-card-shadow);
-    }
-}
-
-.brand .security-mark,
-:root[data-preset="security"] .layout-wrapper .topbar .brand .app-logo { display: none; }
-
 /* Active navigation indicator. Uncomment one :root rule at a time.
    Remove the override to restore the theme default. */
 

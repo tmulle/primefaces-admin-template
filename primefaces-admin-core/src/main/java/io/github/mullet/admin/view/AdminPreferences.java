@@ -2,6 +2,7 @@ package io.github.mullet.admin.view;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.io.StringReader;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -9,9 +10,9 @@ import java.util.Set;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.json.Json;
 import lombok.Getter;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
@@ -21,6 +22,8 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 public class AdminPreferences implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
+
+    private static final int MAX_THEME_LENGTH = 16384;
 
     @ConfigProperty(name = "app.layout.menu-mode", defaultValue = "horizontal")
     String menuMode;
@@ -35,7 +38,7 @@ public class AdminPreferences implements Serializable {
     @Inject
     SecurityIdentity identity;
     @Inject
-    Instance<UserPreferencesStore> stores;
+    UserPreferencesStore store;
 
     @Getter
     private UserPreferences saved;
@@ -50,17 +53,21 @@ public class AdminPreferences implements Serializable {
     private UserPreferences defaults() {
         return UserPreferences.builder()
                 .languageTag(i18n.getBrowserLocale().toLanguageTag())
-                .dateTime(clock.getSettings())
+                .dateTime(clock.defaultSettings())
                 .menuMode(menuMode)
                 .preset("").theme("{}").build();
     }
 
     private String principal() {
-        return identity.isAnonymous() || stores.isUnsatisfied() ? null : identity.getPrincipal().getName();
+        return identity.isAnonymous() ? null : Objects.requireNonNull(identity.getPrincipal().getName(), "Missing principal name");
     }
 
     public boolean isBrowserStore() {
-        return principal() == null;
+        return identity.isAnonymous();
+    }
+
+    public String getProviderName() {
+        return store.getProviderName();
     }
 
     public boolean isReady() {
@@ -72,7 +79,7 @@ public class AdminPreferences implements Serializable {
         String account = principal();
         clock.restore(zone, null);
         if (!isReady()) {
-            UserPreferences candidate = account == null ? local : stores.get().load(account).orElse(null);
+            UserPreferences candidate = account == null ? local : store.load(account).orElse(null);
             clock.reset();
             publish(candidate == null ? defaults() : normalize(candidate));
             owner = account;
@@ -86,9 +93,23 @@ public class AdminPreferences implements Serializable {
         }
         UserPreferences next = normalize(value);
         if (owner != null) {
-            stores.get().save(owner, next);
+            store.save(owner, next);
         }
         publish(next);
+    }
+
+    /** Merge only the quick switch into the committed theme. The Faces view may have an unrelated draft. */
+    synchronized void switchScheme(String scheme) {
+        if (!"light".equals(scheme) && !"dark".equals(scheme)) {
+            throw new IllegalArgumentException("Expected light or dark");
+        }
+        try (var reader = Json.createReader(new StringReader(saved.getTheme()))) {
+            String theme = Json.createObjectBuilder(reader.readObject()).add("scheme", scheme).build().toString();
+            if (theme.length() > MAX_THEME_LENGTH) {
+                throw new IllegalArgumentException("Theme exceeds the preference size limit");
+            }
+            commit(saved.toBuilder().theme(theme).build());
+        }
     }
 
     private void publish(UserPreferences value) {
@@ -102,13 +123,13 @@ public class AdminPreferences implements Serializable {
     private UserPreferences normalize(UserPreferences value) {
         UserPreferences fallback = defaults();
         var options = new DateTimeSettings();
-        options.restore(clock.getBrowserZone(), value.getDateTime());
+        options.restore(clock.getBrowserZone(), value.getDateTime() == null ? fallback.getDateTime() : value.getDateTime());
         String language = i18n.getLanguages().containsValue(value.getLanguageTag())
                 ? value.getLanguageTag() : fallback.getLanguageTag();
         return UserPreferences.builder().languageTag(language).dateTime(options.getSettings())
                 .menuMode(choice(value.getMenuMode(), fallback.getMenuMode(), "horizontal", "static", "overlay", "popup"))
                 .preset(value.getPreset() != null && presets.contains(value.getPreset()) ? value.getPreset() : "")
-                .theme(value.getTheme() != null && value.getTheme().length() <= 16384 ? value.getTheme() : "{}")
+                .theme(value.getTheme() != null && value.getTheme().length() <= MAX_THEME_LENGTH ? value.getTheme() : "{}")
                 .build();
     }
 

@@ -28,7 +28,7 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
             console.log('Public portal and protected routes passed.');
             return;
         }
-        for (const [username, password, status] of [['alex', 'user-demo', 403], ['samanta', 'admin-demo', 200], ['jordan', 'both-demo', 200]]) {
+        for (const [username, password, status] of [['alex', 'user-demo', 403], ['samantha', 'admin-demo', 200], ['jordan', 'both-demo', 200]]) {
             const page = await browser.newPage({ baseURL, locale: 'en-US',
                 timezoneId: 'America/New_York',
                 httpCredentials: mode === 'basic' ? { username, password, origin: new URL(baseURL).origin } : undefined });
@@ -57,7 +57,7 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
             assert.equal(await badge.getAttribute('data-mode'), mode);
             assert.equal((await badge.innerText()).trim().toLowerCase(), mode);
             assert.deepEqual((await page.locator('#identity-panel dd').allTextContents()),
-                [username, username, username, String(status === 200), 'true']);
+                [username, username, username, status === 200 ? 'Yes' : 'No', 'InMemoryUserPreferencesStore', 'Yes']);
             assert.match(await page.locator('#profile-roles').innerText(), status === 200 ? /admin/ : /user/);
             assert.equal(await page.locator('#session-panel dl time[data-zone]').count(), 2);
             const deadlines = page.locator('#profile-deadlines');
@@ -111,7 +111,7 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
                 assert.ok((await page.locator('.profile-summary').innerText()).includes(username + '@example.invalid'));
             }
             assert.deepEqual(await page.locator('#access-panel dd').allInnerTexts(),
-                ['Allowed', 'Allowed', status === 200 ? 'Allowed' : 'Denied', username === 'samanta' ? 'Denied' : 'Allowed',
+                ['Allowed', 'Allowed', status === 200 ? 'Allowed' : 'Denied', username === 'samantha' ? 'Denied' : 'Allowed',
                  'Allowed', username === 'jordan' ? 'Allowed' : 'Denied']);
             await page.setViewportSize({ width: 360, height: 800 });
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth
@@ -122,7 +122,7 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
                 const response = await page.goto('/admin/index.' + ext);
                 assert.equal(response.status(), status);
                 const restricted = await page.goto('/examples/restricted.' + ext);
-                assert.equal(restricted.status(), username === 'samanta' ? 403 : 200);
+                assert.equal(restricted.status(), username === 'samantha' ? 403 : 200);
                 const either = await page.goto('/examples/either-role.' + ext);
                 assert.equal(either.status(), 200);
                 const both = await page.goto('/examples/both-roles.' + ext);

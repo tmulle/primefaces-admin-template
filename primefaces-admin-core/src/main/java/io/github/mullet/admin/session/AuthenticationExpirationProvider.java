@@ -9,13 +9,15 @@ import org.eclipse.microprofile.jwt.JsonWebToken;
 
 import io.github.mullet.admin.session.SessionExpiration.Kind;
 
-import io.quarkus.arc.DefaultBean;
 import io.quarkus.security.identity.SecurityIdentity;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.inject.Reserve;
 import jakarta.inject.Inject;
 
 /** Read only the authenticated principal and public configuration. No credential leaves Quarkus. */
-@DefaultBean
+@Priority(0)
+@Reserve
 @RequestScoped
 public class AuthenticationExpirationProvider implements SessionExpirationProvider {
     @Inject

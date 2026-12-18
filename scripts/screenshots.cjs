@@ -71,13 +71,13 @@ async function capture(browser, staging) {
     await page.click('form[action*="j_security_check"] button');
     await page.waitForURL('**/profile.xhtml');
     await visit('index');
-    await page.locator('#regional-formats').waitFor();
+    await page.locator('.request-stage-icon').first().waitFor();
 
-    // Security Light is also the README hero. Reuse the file in the theme gallery.
-    for (const theme of ['security', 'aura', 'glass', 'ocean']) {
+    // Quarkus Light is also the README hero. Reuse the file in the theme gallery.
+    for (const theme of ['quarkus', 'aura', 'glass', 'ocean']) {
         for (const scheme of ['light', 'dark']) {
             await configure(theme, scheme);
-            await shot(theme === 'security' && scheme === 'light' ? 'dashboard' : 'themes/' + theme + '-' + scheme);
+            await shot(theme === 'quarkus' && scheme === 'light' ? 'dashboard' : 'themes/' + theme + '-' + scheme);
         }
     }
 
@@ -96,7 +96,7 @@ async function capture(browser, staging) {
     }
 
     await visit('index');
-    await configure('security');
+    await configure('quarkus');
     await page.click('#layout-config-button');
     await page.locator('#preferences').evaluate(panel => panel.scrollTop = 0);
     await shot('features/preferences');

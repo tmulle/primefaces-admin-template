@@ -44,6 +44,10 @@ const { chromium } = require('playwright');
         const fallback = await browser.newPage({ baseURL, locale: 'es-ES', javaScriptEnabled: false });
         await fallback.goto('/index.xhtml');
         assert.equal(await fallback.title(), 'Inicio');
+        await visit('/about.xhtml');
+        assert.equal(await page.innerText('#numberExample'), '1.234.567,89');
+        assert.match(await page.innerText('#currencyExample'), /^1\.234\.567,89\s+€$/);
+        assert.match(await page.innerText('#regionalSettings'), /Formato numérico/);
         assert.deepEqual(errors, []);
         console.log('Language selection, browser detection and localized errors passed.');
     } finally {

@@ -51,7 +51,8 @@ assert.equal(new URL(baseURL).hostname, '127.0.0.1');
         assert.deepEqual(await selection(), initial);
         if (scenario === 'disabled') {
             assert.equal(await page.locator('#layout-config-button, #preferences, .account-preferences').count(), 0);
-            await page.click('#scheme-toggle');
+            await page.click('.scheme-toggle');
+            await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
         } else {
             for (const width of [1440, 768, 375]) {
                 await page.setViewportSize({ width, height: 840 });

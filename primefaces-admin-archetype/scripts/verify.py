@@ -161,18 +161,25 @@ def verify(work):
     generate(work, 'partial-theme', '-Dtheme=partial',
              '-DthemeFile=' + str(ROOT / 'primefaces-admin-starter' / WEB / 'resources/admin/application.css'),
              failure='complete PrimeFaces 17 theme')
-    for mode, theme in [('guest', 'aura'), ('form', 'ocean'), ('basic', 'security'), ('oidc', 'glass')]:
+    for mode, theme in [('guest', 'aura'), ('form', 'ocean'), ('basic', 'quarkus'), ('oidc', 'glass')]:
         print('Generating', mode, theme, flush=True)
         options = [] if mode == 'guest' else ['-Dauth=' + mode, '-Dtheme=' + theme]
-        if theme in ('ocean', 'security'):
+        if theme in ('ocean', 'quarkus'):
             options.append('-DthemeFile=' + str(THEMES / ('primefaces-' + theme) / 'theme.css'))
         app = generate(work, mode + '-portal', *options)
+        if theme in ('ocean', 'quarkus'):
+            resource = Path('primefaces-' + theme) / 'theme.css'
+            if (app / WEB / resource).read_bytes() != (THEMES / resource).read_bytes():
+                raise RuntimeError(f'Incorrect custom theme copy: {theme}')
+            if 'primefaces-admin-themes' in (app / 'pom.xml').read_text():
+                raise RuntimeError('A copied theme must work without the themes JAR')
         run(app, './mvnw', '-B', 'clean', 'verify')
         inspect_artifact(app)
         if mode == 'oidc':
             prod_port = register_callback(app)
         with server(app, dev=True) as env:
             env['EXPECTED_THEME'] = theme
+            run(app, 'node', SCRIPTS / 'appearance.cjs', env=env)
             run(app, 'node', SCRIPTS / 'security.cjs', mode, env=env)
             for test in ['smoke', 'locales'] + (['preferences', 'date-time'] if mode == 'guest' else []):
                 run(app, 'node', f'scripts/{test}.cjs', env=env)
@@ -190,7 +197,8 @@ def verify(work):
     inspect_artifact(ROOT / 'primefaces-admin-demo')
     inspect_artifact(ROOT / 'primefaces-admin-starter')
     with server(demo, dev=True, demo=True) as env:
-        for test in ['smoke', 'navigation', 'idle', 'changes', 'notifications']:
+        run(demo, 'node', SCRIPTS / 'appearance.cjs', 'demo', env=env)
+        for test in ['smoke', 'navigation', 'date-time', 'idle', 'changes', 'notifications']:
             run(demo, 'node', f'scripts/{test}.cjs', env=env)
     print('Release checks passed', flush=True)
 

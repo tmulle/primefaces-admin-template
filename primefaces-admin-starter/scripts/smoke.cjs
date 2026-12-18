@@ -16,6 +16,20 @@ const { chromium } = require('playwright');
         };
         await visit('/index.xhtml');
         await page.waitForLoadState('networkidle');
+        await page.click('#m_about');
+        await page.waitForURL('**/about.xhtml');
+        for (const id of ['javaRuntime', 'operatingSystem']) {
+            assert.ok((await page.innerText('#' + id)).trim(), id);
+        }
+        for (const id of ['heapUsed', 'heapAvailable', 'heapMaximum']) {
+            assert.match(await page.innerText('#' + id), /^\d.*B$/, id);
+        }
+        assert.equal(await page.innerText('#applicationVersion'), await page.innerText('.footer span:last-child'));
+        for (const id of ['quarkusVersion', 'primeFacesVersion', 'coreVersion', 'javaVersion']) {
+            assert.match(await page.innerText('#' + id), /^\d/, id);
+        }
+        await visit('/index.xhtml');
+        await page.waitForLoadState('networkidle');
         const themeLibrary = () => page.locator('link[href*="theme.css"][href*="ln=primefaces-"]')
             .evaluate(link => new URL(link.href).searchParams.get('ln'));
         const configured = await themeLibrary();
@@ -25,12 +39,16 @@ const { chromium } = require('playwright');
         await page.context().addCookies([{ url: page.url(), name: 'primefaces.theme', value: foreign }]);
         await page.reload({ waitUntil: 'networkidle' });
         assert.equal(await themeLibrary(), configured);
-        const toggle = page.locator('#scheme-toggle');
+        const toggle = page.locator('.scheme-toggle');
         const target = await toggle.getAttribute('data-target');
         await toggle.click();
+        await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
         assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), target);
         assert.notEqual(await toggle.getAttribute('data-target'), target);
         await page.reload({waitUntil:'networkidle'});
+        assert.equal(await page.evaluate(() => document.documentElement.style.colorScheme), target);
+        await toggle.click();
+        await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
         assert.equal(await toggle.getAttribute('data-target'), target);
         if (process.env.EXPECTED_APP_NAME) {
             assert.equal(await page.locator('.brand span').innerText(), process.env.EXPECTED_APP_NAME);

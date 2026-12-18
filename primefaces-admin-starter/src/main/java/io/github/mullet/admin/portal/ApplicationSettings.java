@@ -56,6 +56,10 @@ public class ApplicationSettings {
     @ConfigProperty(name = "app.features.notifications")
     boolean notifications;
 
+    /** Display label only. Quarkus enforces the configured authentication mechanism. */
+    @ConfigProperty(name = "app.auth.mode", defaultValue = "guest")
+    String authMode;
+
     @ConfigProperty(name = "app.features.profile")
     boolean profile;
 

@@ -1,5 +1,5 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-                xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
+                xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" xmlns:a="jakarta.faces.composite/admin">
     <header class="topbar p-backdrop-navigation">
         <div class="topbar-main">
             <button type="button" id="menu-button" aria-controls="portal-navigation" aria-expanded="false" aria-label="#{msg.toggleMenu}">
@@ -19,10 +19,7 @@
             <ui:param name="avatarUrl" value="#{currentUser.avatarUrl}"/>
 
             <h:form id="account" styleClass="account">
-                <button type="button" id="scheme-toggle" aria-label="#{msg.switchDark}"
-                        data-light="#{msg.switchLight}" data-dark="#{msg.switchDark}">
-                    <i class="pi pi-moon" aria-hidden="true"/>
-                </button>
+                <a:themeToggle/>
                 <span class="user-info">
                     <h:outputText value="#{displayName}" styleClass="username"/>
                     <h:outputText value="#{jobTitle}" styleClass="userrole"/>
@@ -35,7 +32,7 @@
                     </ui:fragment>
                 </button>
 
-                <nav id="topbar-menu" class="p-backdrop-overlay" aria-label="#{msg.userOptions}">
+                <nav id="topbar-menu" hidden="hidden" class="p-backdrop-overlay" aria-label="#{msg.userOptions}">
                     <p:inputText type="search" id="search" placeholder="#{msg.searchMenu}" ariaLabel="#{msg.searchUser}"
                                  styleClass="w-full mb-2" autocomplete="off"/>
                     <h:link outcome="/profile" rendered="#{not guest and app.profile}">

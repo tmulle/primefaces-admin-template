@@ -9,6 +9,13 @@ Customize `portal/PortalUser.java` for account presentation. The base
 Date and time edits preview immediately in the current view. Save commits
 them and Cancel restores the previous values.
 
+The protected `profile.xhtml` page uses the shared Facelets template
+`/WEB-INF/admin/profile.xhtml`. It shows the signed-in user's roles, security
+identity, session deadlines and selected OIDC claims when available. The timers
+use the existing session clock so viewing the countdown does not renew the session.
+To add an application-specific card, define `profileExtra` inside `ui:decorate`.
+The demo uses that slot for its page access examples.
+
 
 The web root is `src/main/resources/META-INF/resources`. The main template
 includes navigation, account menu, preferences and global feedback.
@@ -21,7 +28,7 @@ last. See [themes](docs/themes.md) and the [cookbook](docs/cookbook.md).
 Edit `template/menu.xhtml` in the application. Use `h:link` with a Faces outcome for
 each page. A top-level group uses `details`, with a `summary` for its name and a
 `div` with class `flyout` around its links. Give groups unique IDs so inline
-navigation can restore expanded sections in the current tab. Use a `ui:fragment`
+navigation can restore expanded sections in a guest tab. Use a `ui:fragment`
 to conditionally render a group and protect each destination on the server.
 
 The shell matches the current URL path to a navigation link and marks its
@@ -112,21 +119,72 @@ discards the draft. Save commits the full snapshot.
 
 ### Storage
 
-`UserPreferences` is immutable and independent of `CurrentUser`. The session
-holds the committed values. By default local storage restores the last saved
-snapshot for the application on this browser, including across sign-outs.
-If storage is blocked, the session still works. The clock uses the same
-validated representation as `DateTimeSettings.getSettings()`. The preset and
-PrimeFaces theme token JSON are separate fields.
+The session holds an immutable `UserPreferences` snapshot. The signed-in principal
+comes from Quarkus `SecurityIdentity`. Authentication providers verify users and
+roles. A separate `UserPreferencesStore` saves their settings.
 
-To use file storage, JPA or a service, implement `UserPreferencesStore` in
-one CDI bean. Implement `load(String principal)` with an Optional result and
-`save(String principal, UserPreferences value)` with an atomic write. The
-portal derives the key from Quarkus SecurityIdentity. Include tenant context
-in the implementation if names can repeat. An authenticated account with
-a store starts from the store or application defaults. Guests retain browser
-storage. Throw on write failure to keep the previous snapshot active.
-No database or security provider is needed for the browser path.
+* **Guests** share the application's `localStorage` entry in the current browser
+  profile. The key includes the context path and application name. When storage
+  is blocked, settings last for the current server session. Expanded menu groups
+  use guest-only `sessionStorage` for the tab.
+* **Signed-in users** load their own saved settings or start with the browser's
+  negotiated language, detected time zone and application defaults. Signing in
+  does not import the guest's choices. No account identifier or authenticated
+  preference snapshot is written to Web Storage. Normal session and authentication
+  cookies still apply.
+* **Sign-out** restores the guest settings. BASIC browsers may reuse cached
+  credentials until the browser session ends.
+
+The default `InMemoryUserPreferencesStore` runs in one JVM. These optional
+`application.properties` values show the defaults.
+
+```properties
+app.preferences.max-entries=1000
+app.preferences.expire-after-access=P7D
+```
+
+Both limits must be positive. The store evicts the least recently accessed account
+at capacity and removes expired entries on the next read or write. The duration
+runs from the last store load or save, independently of session activity. Active
+sessions keep their current snapshot. Restarting the application clears the store.
+
+For durable or shared storage, implement
+`io.github.mullet.admin.view.UserPreferencesStore` in one `@ApplicationScoped`
+CDI bean. Quarkus replaces the default store automatically. No provider
+setting or changes to `CurrentUser` are required.
+
+1. Return an `Optional<UserPreferences>` from `load(String principal)`. An empty
+   result selects defaults. Include the tenant or issuer in the key if names can repeat.
+2. Implement `save(String principal, UserPreferences preferences)` with an atomic
+   write. Throw on failure so the session keeps its previous settings.
+3. Store the language tag, menu mode, date/time settings string, preset and theme
+   JSON together. The clock uses `DateTimeSettings.getSettings()`. The theme
+   includes the color scheme and PrimeFaces token overrides.
+
+### Quick light and dark switch
+
+Declare `xmlns:a="jakarta.faces.composite/admin"` on a page using the main
+template. Place `<a:themeToggle/>` anywhere in the page, including outside a form.
+Multiple switches share the same state. The template's feedback form handles
+the request even when the sidebar is disabled.
+
+The switch saves only Light or Dark immediately. Cancel discards other draft
+changes and keeps the switch selection. To follow the device again, choose
+System in appearance preferences and save.
+
+### Applying appearance before the first paint
+
+Keep the shared `/template/appearance.xhtml` include in the `last` facet of
+`h:head` in both the page and error templates. PrimeFaces has written the
+theme stylesheet link at that point. The synchronous scripts restore the
+application's appearance before the body renders. With the theme editor
+enabled, PrimeFaces applies the saved tokens. A fixed preset only needs
+the CSS color scheme. The quick switch updates the saved scheme.
+
+When moving the controls to a settings page, keep the head include and
+the preference synchronization commands in the layout. Disable the sidebar
+with `app.layout.configurator-enabled=false`. Keep the relevant preference
+features enabled so the application can still apply saved choices.
 
 The PF 17 M2 adapter in `resources/admin/js/preferences.js` stages the
 configurator's native save operations and switches preset stylesheets in
@@ -136,28 +194,132 @@ against a development server to check editing, storage and cancellation.
 
 ## Displaying timestamps
 
+Use the standard Faces converter for input conversion, date-only values or a
+fixed server-rendered format. For example, a birthday stored as `LocalDate`
+should keep the same date wherever the user is located.
+
 ```xml
-<a:timestamp value="#{order.createdAt}"/>
-<a:timestamp value="#{audit.recordedAt}" timeZone="UTC" showSeconds="true" showTimeZone="true"/>
-<a:timestamp value="#{event.startsAt}" type="date" dateStyle="long" showTimeZone="false"/>
+<h:outputText value="#{customer.birthday}">
+    <f:convertDateTime type="localDate" pattern="dd MMM yyyy" locale="#{i18n.locale}"/>
+</h:outputText>
 ```
 
-Use an Instant for timestamps. The initial server render uses UTC until
-the browser reports its zone. A custom IANA zone accounts for daylight
-saving at the instant being displayed. Date style accepts default, short,
-medium, long or full. The default uses the locale's medium date and short
-time. Type accepts date, time or both. Explicit component attributes take
-precedence over the session. Calendar-only values such as birthdays should
-remain LocalDate values and use a date converter without time zone shifts.
+For a `java.util.Date`, use `type="both"` and
+`timeZone="#{dateTimePreferences.timeZone}"` to share the saved zone.
+The [Faces converter](https://jakarta.ee/specifications/faces/3.0/jakarta-faces-3.0.pdf#page=290)
+applies its settings when Faces processes the component.
 
-Inject `DateTimePreferences` into a CDI bean to call `format(instant)` or
-`getZoneId()`. For a Faces converter that takes java.util.TimeZone, use
-`timeZone="#{dateTimePreferences.timeZone}"`. Plain converters only apply
-their specified options when rendered. Use the timestamp component for
-immediate updates. Java and browser locale data can differ in punctuation.
+Use `<a:timestamp>` to render a semantic HTML `time` element. Java formats
+the timestamp on the initial request and on PrimeFaces AJAX updates. The
+browser reports its time zone during preference synchronization. UTC is the
+fallback. The preview takes a fresh sample when you edit a setting and stays
+still between edits. Pattern edits wait 250 ms after typing before validation.
 
-Run `node scripts/date-time.cjs` against the development server to exercise
-the editor, persistence and reset with Playwright.
+Use `Instant`, `OffsetDateTime`, `ZonedDateTime`, `Calendar`, `java.util.Date`
+or `java.sql.Timestamp` directly. For a `LocalDateTime`, supply the original
+`sourceZone` as a zone ID. The separate `timeZone` controls display. When
+clocks change, a local time can occur twice or never occur. The converter
+rejects both cases so the application can resolve them explicitly using an
+offset or instant. Use standard Faces converters for input, date-only values,
+time-only values and local appointments that should stay at the same wall time.
+
+The composite uses the output-only `admin.timestamp` converter. To reuse it
+on an existing output component, pass the same options as Faces attributes.
+Give the output an ID and the `dt-stamp` class to include it in AJAX previews.
+
+```xml
+<h:outputText id="created" styleClass="dt-stamp" value="#{order.createdAt}">
+    <f:converter converterId="admin.timestamp"/>
+    <f:attribute name="sourceZone" value="America/New_York"/>
+</h:outputText>
+```
+
+```xml
+<a:timestamp value="#{order.createdAt}"/>
+<a:timestamp value="#{audit.recordedAt}" timeZone="UTC"
+             datePattern="yyyy-MM-dd" timePattern="HH:mm:ss" showTimeZone="true"/>
+<a:timestamp value="#{event.startsAt}" type="date" dateStyle="long" showTimeZone="false"/>
+<a:timestamp value="#{ticket.updatedAt}" timePattern="hh:mm a"/>
+```
+
+Type accepts `date`, `time` or `both`. A component pattern overrides only
+its own field. An explicit `dateStyle` overrides the user's date pattern.
+When both are specified, `datePattern` takes precedence. A custom time
+pattern controls seconds directly, so include `ss` when needed. The separate
+time-zone suffix still follows `showTimeZone`. Standard date styles are
+`default`, `short`, `medium`, `long`, `full` and `iso`. Locale defaults use a medium
+date and short time. Inject `DateTimePreferences` for `format(instant)` and
+`getZoneId()` in Java.
+
+### Reading the regional summary
+
+**About → Regional settings** describes the saved configuration. Preview
+edits leave this summary unchanged until **Save**. **Cancel** discards edits.
+
+| Saved date and time settings | Label |
+| --- | --- |
+| Both formats set to ISO 8601, in any time zone | ISO 8601 |
+| Browser time zone, both locale formats, seconds off and zone label on | Locale default |
+| Any other combination, including just one ISO field | Custom |
+
+The shared Facelet reads `dateTimePreferences.formatLabelKey` and looks up
+the label in the application's message bundle. The number and currency
+examples use the active locale independently of these settings.
+
+### ISO 8601
+
+Choose **ISO 8601** independently in either format menu. Selecting UTC alone
+leaves the locale's date and time conventions intact.
+
+| Selection | Example in UTC |
+|---|---|
+| ISO date with a 12-hour clock and zone label off | `2026-12-18 3:13 AM` |
+| Custom date (`dd/MM/yyyy`) with ISO time | `18/12/2026 03:13:04Z` |
+| Both ISO | `2026-12-18T03:13:04Z` |
+
+ISO time always includes whole seconds and the offset for that instant.
+Zero offset appears as `Z`. The same instant in New York appears as
+`2026-12-17T22:13:04-05:00` with both ISO options. **Show seconds** and
+**Show time zone** are disabled for ISO time. Their previous values apply
+again when you switch back. Display precision leaves the original instant intact.
+
+Use `dateStyle="iso"` for a component-level ISO date. A date-only ISO value
+has no zone suffix. Only the combined ISO preset joins date and time with
+`T`. The stored preference key is `iso` for each selector.
+
+### Custom date and time patterns
+
+Choose **Custom** in either format menu. The live preview accepts this
+case-sensitive subset of Java `DateTimeFormatter` patterns, up to 48 characters
+per field. The same rules apply to component attributes and application defaults.
+
+| Field | Supported tokens | Examples |
+| --- | --- | --- |
+| Date | `yy`, `yyyy`, `M`, `MM`, `MMM`, `MMMM`, `d`, `dd`, `EEE`, `EEEE` | `yyyy-MM-dd`, `EEE, dd MMM yyyy` |
+| Time | `H`, `HH` (24-hour), `h`, `hh` (12-hour), `m`, `mm`, `s`, `ss`, `a` (AM/PM) | `HH:mm:ss`, `h:mm a` |
+
+Both fields allow spaces, periods and hyphens. Dates also allow commas and
+slashes, and times allow colons. Use uppercase `M` for month and lowercase
+`m` for minute. Use `a` with a 12-hour clock. Quoted literals, week years and
+zone tokens are outside the supported set.
+
+**Save** validates and persists both fields with the existing preferences.
+**Cancel** restores the saved display. **Reset** previews browser and locale
+defaults. Existing standard preferences retain their original six-field
+representation. Custom settings append the date and time patterns. Treat
+the full settings string as opaque in a custom store and allow 256 characters.
+
+To set initial formats for visitors without saved preferences, optionally add
+either or both of these lines to `application.properties`.
+
+```properties
+app.preferences.date-pattern=yyyy-MM-dd
+app.preferences.time-pattern=HH:mm:ss
+```
+
+Check the committed example on **About → Regional settings**. Run
+`node scripts/date-time.cjs` against the development server to test
+preview, validation, persistence and cancellation.
 
 ## Validation messages
 
@@ -429,3 +591,15 @@ with request scope. It replaces the default authentication calculation.
 Return an empty optional for unknown expiry. Use `Kind.FIXED` for a deadline
 that cannot move, `Kind.RENEWABLE` for sliding expiry, or `Kind.REFRESH`
 for an optional token refresh. The servlet limit always applies independently.
+
+## Browser responsibilities
+
+PrimeFaces handles partial updates, dialogs and growl rendering. Java validates
+and formats date and time patterns. The profile uses the browser's localized
+clock with seconds for moving session deadlines. The idle warning counts down
+locally and coordinates activity across tabs without polling for each tick.
+
+The other scripts handle layout and appearance, browser preference storage,
+localized browser validation and configurator labels, unsaved edits during
+navigation and toast timing. These behaviors depend on browser events or
+state that survives a page transition.

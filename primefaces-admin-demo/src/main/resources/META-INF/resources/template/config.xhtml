@@ -13,6 +13,13 @@
     <div class="layout-config p-backdrop-overlay" id="preferences" role="region" aria-label="#{msg.preferences}">
         <button type="button" class="layout-config-close pi pi-times" aria-label="#{msg.closePreferences}"></button>
         <h:form id="config-form">
+            <p:outputPanel styleClass="preference-language" rendered="#{app.languagePreferences}">
+                <h:panelGroup layout="block" role="status" styleClass="language-hint text-sm mb-2"
+                              rendered="#{app.languagePreferences and preferencesView.languageTag ne i18n.languageTag}">
+                    <i class="pi pi-info-circle mr-1" aria-hidden="true"/>
+                    <h:outputText value="#{preferencesView.labels.languageApplyHint}"/>
+                </h:panelGroup>
+            </p:outputPanel>
             <a:preferenceFields id="personal" language="#{app.languagePreferences}" dateTime="#{app.dateTimePreferences}"/>
             <p:outputPanel styleClass="layout-options">
                 <ui:fragment rendered="#{app.appearancePreferences and not app.themePreferences}">

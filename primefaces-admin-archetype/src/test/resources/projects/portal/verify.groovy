@@ -27,6 +27,11 @@ assert new File(app, '.mvn/wrapper/maven-wrapper.properties').isFile()
 assert new File(app, 'mvnw.cmd').isFile()
 assert File.separator != '/' || new File(app, 'mvnw').canExecute()
 assert content('README.md').contains('## Next steps')
+assert content('README.md').contains('ARCHITECTURE.md#reading-the-regional-summary')
+assert content('ARCHITECTURE.md').contains('### Reading the regional summary')
+['messages.properties', 'messages_es.properties'].each { bundle ->
+    assert content('src/main/resources/' + bundle).contains('dtIso=ISO 8601')
+}
 assert content('README.md').contains('docs/themes.md#install-your-own-theme')
 assert content('docs/themes.md').contains('## Install your own theme')
 assert content('SECURITY.md').contains('## Choose an identity store')

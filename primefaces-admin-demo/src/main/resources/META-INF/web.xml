@@ -43,7 +43,7 @@
     </context-param>
     <context-param>
         <param-name>primefaces.THEME</param-name>
-        <param-value>aura</param-value>
+        <param-value>#{app.themePreferences and adminPreferences.ready and not empty adminPreferences.saved.preset ? adminPreferences.saved.preset : 'aura'}</param-value>
     </context-param>
     <!-- The editor manages saved preferences. Ignore the global primefaces.theme cookie. -->
     <context-param>

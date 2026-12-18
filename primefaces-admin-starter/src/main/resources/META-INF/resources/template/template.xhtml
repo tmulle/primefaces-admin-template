@@ -9,6 +9,9 @@
 <f:view locale="#{i18n.locale}">
 <f:event type="preRenderView" listener="#{sessionClock.beforeRender}"/>
 <h:head>
+    <f:facet name="last">
+        <ui:include src="/template/appearance.xhtml"/>
+    </f:facet>
     <link rel="icon" href="#{request.contextPath}/#{app.favicon}"/>
     <f:facet name="first">
         <meta name="theme-color"/>
@@ -18,7 +21,6 @@
     <title><ui:insert name="title">#{app.name}</ui:insert></title>
     <h:outputScript library="primefaces" name="jquery/jquery.js" target="head"/>
     <h:outputScript library="primefaces" name="core.js" target="head"/>
-    <h:outputScript library="primefaces" name="theme.js" rendered="#{app.themePreferences}" target="head"/>
     <h:outputScript library="primefaces" name="#{primeFacesLocale.script}" rendered="#{not empty primeFacesLocale.script}" target="head"/>
     <ui:insert name="head"/>
 </h:head>
@@ -42,6 +44,8 @@
                       xmlns:pt="jakarta.faces.passthrough"
                       pt:data-settings="#{preferencesView.time.settings}"
                       pt:data-language="#{preferencesView.languageTag}"
+                      pt:data-zone="#{preferencesView.displayTime.zoneId}"
+                      pt:data-clock="#{preferencesView.displayTime.clock}"
                       pt:data-browser="#{dateTimePreferences.browserZone}"
                       pt:data-initialized="#{adminPreferences.ready}"
                       pt:data-local="#{adminPreferences.browserStore}"
@@ -49,15 +53,18 @@
                       pt:data-menu="#{adminPreferences.menuMode}"
                       pt:data-presets="#{adminPreferences.presetNames}"
                       pt:data-preset="#{adminPreferences.saved.preset}"
-                      pt:data-appearance="#{app.appearancePreferences}"
                       pt:data-theme="#{adminPreferences.saved.theme}"/>
-        <p:remoteCommand name="syncAdminPreferences" process="@this" ignoreAutoUpdate="true"
-                         action="#{preferencesView.synchronize}" update="clockState @(.preference-language) @(.dt-editor) @(.layout-options) @(.preference-actions) @(.pref-theme)"
+        <p:remoteCommand name="syncAdminPreferences" global="false" process="@this" ignoreAutoUpdate="true"
+                         onerror="document.getElementById('requestFailure').hidden=false"
+                         action="#{preferencesView.synchronize}" update="clockState @(.dt-stamp) @(.saved-region) @(.preference-language) @(.dt-editor) @(.layout-options) @(.preference-actions) @(.pref-theme)"
                          oncomplete="if (!args.validationFailed) AdminEditor.loaded()"/>
+        <p:remoteCommand name="switchAdminScheme" process="@this" action="#{preferencesView.switchScheme}"
+                         update="clockState" ignoreAutoUpdate="true"
+                         oncomplete="AdminEditor.schemeSaved(args)" onerror="AdminEditor.schemeSaved()"/>
         <p:remoteCommand name="saveAdminPreferences" process="@this" action="#{preferencesView.save}"
-                         update="clockState" oncomplete="AdminEditor.saved(args)"/>
+                         update="clockState @(.dt-stamp) @(.dt-preview) @(.saved-region)" oncomplete="AdminEditor.saved(args)"/>
         <p:remoteCommand name="cancelAdminPreferences" process="@this" ignoreAutoUpdate="true"
-                         action="#{preferencesView.cancel}" update="clockState @(.preference-language) @(.dt-editor) @(.layout-options) @(.preference-actions) @(.pref-theme)"
+                         action="#{preferencesView.cancel}" update="clockState @(.dt-stamp) @(.preference-language) @(.dt-editor) @(.layout-options) @(.preference-actions) @(.pref-theme)"
                          oncomplete="AdminEditor.cancelled()"/>
         <ui:fragment rendered="#{toastSettings.enabled}">
             <div id="toast-options" hidden="hidden" data-position="#{toastSettings.position}"
@@ -118,7 +125,6 @@
     <div hidden="hidden" id="requestFailure" role="alert" class="fixed bottom-0 left-0 card m-3 z-5">
         #{msg.failure} <button type="button" onclick="this.parentElement.hidden=true">#{msg.cancel}</button>
     </div>
-    <h:outputScript library="admin" name="js/date-time.js" target="body"/>
     <h:outputScript library="admin" name="js/preferences.js" target="body"/>
     <h:outputScript library="admin" name="js/locale.js" target="body"/>
     <h:outputScript library="admin" name="js/toasts.js" target="body"/>

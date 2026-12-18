@@ -8,7 +8,7 @@
     <version>17.0.0-M2-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>PrimeFaces Admin Themes</name>
-    <description>Ocean and Security theme resource libraries for PrimeFaces 17</description>
+    <description>Ocean and Quarkus theme resource libraries for PrimeFaces 17</description>
     <licenses>
         <license>
             <name>MIT License</name>

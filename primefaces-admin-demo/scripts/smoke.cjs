@@ -15,12 +15,16 @@ const { chromium } = require('playwright');
         };
         await visit('/index.xhtml');
         await page.waitForLoadState('networkidle');
-        const toggle = page.locator('#scheme-toggle');
+        const toggle = page.locator('.scheme-toggle');
         const target = await toggle.getAttribute('data-target');
         await toggle.click();
+        await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
         assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), target);
         assert.notEqual(await toggle.getAttribute('data-target'), target);
         await page.reload({waitUntil:'networkidle'});
+        assert.equal(await page.evaluate(() => document.documentElement.style.colorScheme), target);
+        await toggle.click();
+        await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
         assert.equal(await toggle.getAttribute('data-target'), target);
         const open = () => page.click('#layout-config-button');
         const idle = () => page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
@@ -56,22 +60,30 @@ const { chromium } = require('playwright');
             await checkPreset(preset);
         }
         await page.click('[data-tc-surface=stone]');
-        for (const value of ['security', 'ocean']) {
+        for (const value of ['quarkus', 'ocean']) {
             await page.click('[data-tc-preset=' + value + ']');
             await checkPreset(value);
             for (const scheme of ['dark', 'light']) {
                 await page.click('[data-tc-scheme=' + scheme + ']');
-                const expected = value === 'security'
-                    ? ['rgb(248, 249, 250)', 'rgb(18, 18, 18)']
+                const expected = value === 'quarkus'
+                    ? ['rgb(248, 250, 252)', 'rgb(2, 6, 23)']
                     : ['rgb(237, 247, 248)', 'rgb(7, 30, 37)'];
-                await page.waitForFunction(color => {
+                await page.waitForFunction(([theme, color]) => {
                     const style = getComputedStyle(document.body);
-                    return style.backgroundImage === 'none' && style.backgroundColor === color;
-                }, expected[scheme === 'light' ? 0 : 1]);
+                    const background = theme === 'quarkus' ? style.backgroundImage.includes('radial-gradient')
+                        : style.backgroundImage === 'none';
+                    return background && style.backgroundColor === color;
+                }, [value, expected[scheme === 'light' ? 0 : 1]]);
+                if (value === 'quarkus') {
+                    const fills = await page.locator('.request-stage-icon').evaluateAll(icons =>
+                        icons.map(icon => getComputedStyle(icon).backgroundColor));
+                    assert.equal(new Set(fills).size, 3);
+                    for (const fill of fills) assert.match(fill, /0[.]12/);
+                }
             }
             const before = await appearance();
             await page.click('[data-tc-primary][title=purple]');
-            await page.click('[data-tc-surface=slate]');
+            await page.click('[data-tc-surface=stone]');
             await page.waitForFunction(([primary, surface]) =>
                 getComputedStyle(document.documentElement).getPropertyValue('--p-primary-color') !== primary
                 && getComputedStyle(document.body).backgroundColor !== surface, before);
@@ -106,14 +118,30 @@ const { chromium } = require('playwright');
         assert.deepEqual(await appearance(), saved);
         await visit('/index.xhtml');
         await open();
-        await page.click('[data-tc-preset=security]');
+        await page.click('[data-tc-preset=ocean]');
+        await page.click('[data-tc-scheme=light]');
+        await finish('save');
+        await toggle.click();
+        await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
+        await visit('/about.xhtml');
+        for (const id of ['javaRuntime', 'operatingSystem']) {
+            assert.ok((await page.innerText('#' + id)).trim(), id);
+        }
+        for (const id of ['heapUsed', 'heapAvailable', 'heapMaximum']) {
+            assert.match(await page.innerText('#' + id), /^\d.*B$/, id);
+        }
+        await page.waitForLoadState('networkidle');
+        assert.equal(await toggle.getAttribute('data-target'), 'light');
+        assert.equal(await page.evaluate(() => document.documentElement.style.colorScheme), 'dark');
+        await open();
+        await page.click('[data-tc-preset=quarkus]');
         await page.click('[data-tc-scheme=light]');
         await finish('save');
         await page.reload();
         await page.waitForLoadState('networkidle');
-        await checkPreset('security');
+        await checkPreset('quarkus');
         await visit('/errors/403.xhtml');
-        await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(248, 249, 250)');
+        await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(248, 250, 252)');
         await visit('/examples/datatable.xhtml');
         const rows = page.locator('tbody tr[data-ri]');
         await page.getByPlaceholder('Search requests').fill('lobby');
@@ -131,7 +159,7 @@ const { chromium } = require('playwright');
         await page.getByText('Request deleted', { exact: true }).filter({ visible: true }).first().waitFor();
         await page.getByPlaceholder('Search requests').fill('Edited display');
         await page.getByText('No matching requests.').waitFor();
-        for (const [user, pass, status] of [['alex', 'user-demo', 403], ['samanta', 'admin-demo', 200]]) {
+        for (const [user, pass, status] of [['alex', 'user-demo', 403], ['samantha', 'admin-demo', 200]]) {
             await visit('/login.xhtml');
             assert.match(await page.locator('[aria-labelledby="demo-accounts"]').innerText(), /both-demo/);
             await page.fill('#j_username', user);

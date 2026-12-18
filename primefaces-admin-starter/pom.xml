@@ -17,9 +17,9 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <omnifaces-quarkus.version>5.5.8</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>4.17.0-M2</primefaces-quarkus.version>
-        <quarkus.version>3.40.1.2</quarkus.version>
+        <omnifaces-quarkus.version>6.5.5.9</omnifaces-quarkus.version>
+        <primefaces-quarkus.version>5.17.0-M2</primefaces-quarkus.version>
+        <quarkus.version>4.0.2.1</quarkus.version>
         <lombok.version>1.18.48</lombok.version>
         <commonmark.version>0.24.0</commonmark.version>
     </properties>
@@ -89,6 +89,10 @@
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.aayushatharva.brotli4j</groupId>
+            <artifactId>brotli4j</artifactId>
         </dependency>
         <dependency>
             <groupId>org.mvnpm</groupId>

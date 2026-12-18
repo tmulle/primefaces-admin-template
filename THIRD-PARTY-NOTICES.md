@@ -5,16 +5,15 @@ their own licenses. Review the dependencies and assets in your distribution.
 
 ## Optional themes
 
-Ocean and Security adapt the [PrimeFaces Aura theme](https://github.com/primefaces/primefaces).
-Security also adapts the [Quarkus Faces Security stylesheet](https://github.com/melloware/quarkus-faces-security).
+Ocean adapts the [PrimeFaces Aura theme](https://github.com/primefaces/primefaces).
+The Quarkus theme adapts PrimeFaces Lara and takes visual inspiration from [Quarkus Faces](https://github.com/melloware/quarkus-faces).
 Keep the copyright and MIT notices embedded in any theme you copy.
 The generated starter uses a built-in preset unless a custom stylesheet is supplied.
 
 ```text
 MIT License
 
-Copyright (c) 2009-2026 PrimeFaces (Aura)
-Copyright (c) 2026 Melloware (Quarkus Faces Security)
+Copyright (c) 2009-2026 PrimeFaces (Aura and Lara)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

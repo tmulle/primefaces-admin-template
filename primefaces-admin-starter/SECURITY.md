@@ -40,6 +40,7 @@ The account menu reads two optional settings from `application.properties`.
 
 | Setting | Purpose |
 | --- | --- |
+| `app.auth.mode` | Profile badge label (`guest`, `form`, `basic` or `oidc`). The archetype sets this automatically. It does not enable authentication. |
 | `app.auth.login-page` | Faces outcome for sign-in. Defaults to `/login` for form authentication. Use a protected page such as `/profile` to trigger a browser or provider challenge. |
 | `app.auth.logout-path` | Local endpoint such as `/auth/logout` that completes provider logout after the Faces session ends. Leave unset for built-in form logout. |
 
@@ -61,6 +62,7 @@ Supply the two environment variables with local test passwords.
 %dev.quarkus.security.users.embedded.roles.reader=user
 %dev.quarkus.security.users.embedded.users.manager=${MANAGER_PASSWORD}
 %dev.quarkus.security.users.embedded.roles.manager=admin
+%dev.app.auth.mode=form
 %dev.quarkus.http.auth.form.enabled=true
 %dev.quarkus.http.auth.form.login-page=/login.xhtml
 %dev.quarkus.http.auth.form.error-page=/login.xhtml?failed=true
@@ -80,6 +82,7 @@ Use the same local identity store and replace the form settings with these
 two entries.
 
 ```properties
+%dev.app.auth.mode=basic
 %dev.quarkus.http.auth.basic=true
 %dev.app.auth.login-page=/profile
 ```
@@ -101,6 +104,7 @@ app.auth.logout-path=/auth/logout
 quarkus.http.auth.permission.logout.paths=/auth/logout
 quarkus.http.auth.permission.logout.policy=authenticated
 quarkus.oidc.auth-server-url=${OIDC_ISSUER}
+app.auth.mode=oidc
 quarkus.oidc.application-type=web-app
 quarkus.oidc.client-id=${OIDC_CLIENT_ID}
 quarkus.oidc.credentials.secret=${OIDC_CLIENT_SECRET}
@@ -173,3 +177,12 @@ For example, if the ID token contains the desired application roles in
 `groups`, use `quarkus.oidc.roles.source=idtoken` and
 `quarkus.oidc.roles.role-claim-path=groups`. Verify role names and logout
 redirects against the registered application before deployment.
+
+## Preferences across sign-in and sign-out
+
+The identity provider authenticates the user. A separate preference store
+holds the signed-in user's settings. After logout the guest's browser
+preferences apply again. HTTP Basic credentials can remain cached by the
+browser. Use a fresh browser context to test a different Basic user.
+See [preference storage](ARCHITECTURE.md#storage) for provider selection,
+expiration and capacity.
