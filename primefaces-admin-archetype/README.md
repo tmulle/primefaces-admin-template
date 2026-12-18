@@ -76,6 +76,10 @@ The [formatting guide](../primefaces-admin-starter/ARCHITECTURE.md#displaying-ti
 ships in the generated application as `ARCHITECTURE.md`. These preferences
 work in every authentication mode.
 
+The [application property reference](../primefaces-admin-starter/ARCHITECTURE.md#settings)
+ships in every generated project. It explains the runtime settings written by
+the archetype and the optional values supplied by the shared core.
+
 ## Select authentication
 
 Guest access is the default. To add sign-in, change the `-Dauth` argument

@@ -45,30 +45,37 @@ keyboard activation. Escape dismisses an open flyout or drawer.
 
 ## Configuration
 
-Edit `src/main/resources/application.properties`. Development overrides
-begin with `%dev.`. The application-scoped `ApplicationSettings` bean is
-available in Facelets as `app`.
+Start with the [starter property reference](../primefaces-admin-starter/ARCHITECTURE.md#settings)
+for all shared `app.*` keys, units and examples. The demo makes these changes
+in `src/main/resources/application.properties`. Values prefixed with `%dev.`
+apply only in development.
 
-| Key | Packaged default | Purpose |
+| Property | Demo value | Effect |
 | --- | --- | --- |
-| app.name | PrimeFaces Admin Demo | Topbar, dashboard, footer and error titles |
-| app.version | Quarkus application version | Footer |
-| app.logo | pi-th-large | PrimeIcons class for the regular brand |
-| app.favicon | favicon.svg | Path relative to the web root |
-| app.layout.menu-mode | horizontal | horizontal, static, popup or overlay |
-| app.theme.presets | aura,lara,nora,material,metal,glass,ocean,quarkus | Available theme libraries |
-| app.layout.configurator-enabled | true | Gear and account preferences link |
-| app.features.examples | false | Sample dashboard, table, wizard, board and admin test page |
-| app.features.error-previews | false | Direct error preview URLs inside Examples |
-| app.features.profile | true | Authenticated profile page |
-| app.features.messages | false | Account messages |
-| app.features.notifications | true | Account notifications |
+| `app.name` | `PrimeFaces Admin Demo` | Display name for the example application. |
+| `app.features.theme-preferences` | `true` | Show the full configurator instead of the simple scheme picker. |
+| `app.theme.presets` | `aura,lara,nora,material,metal,glass,ocean,quarkus` | Include Ocean and Quarkus from the optional themes JAR. |
+| `app.features.examples` | `false`, `true` in dev | Demo only. Enable the sample dashboard, example routes and sample feed data. The starter omits these pages. |
+| `app.features.messages` | `false`, `true` in dev | Show the signed-in messages section in development. |
+| `app.features.notifications` | `true` | Enable the account notification section. The sample feed needs examples enabled. |
 
-Development enables examples, previews and messages. `AccountFeed` supplies
-sample entries only with examples enabled. Replace its methods with a lookup
-for the current principal. Use a fresh guest browser profile to check
-application defaults without saved preferences.
-The layout JS retains PrimeFaces' jQuery integration for menus and AJAX events.
+The [authentication profiles](README.md#test-sign-in-and-role-based-access)
+load `config/application-form.properties`, `config/application-basic.properties`
+or `config/application-oidc.properties`. These set `app.auth.mode` and
+the relevant [login and logout settings](../primefaces-admin-starter/ARCHITECTURE.md#authentication-links).
+Only the demo form profile defines the following development password keys.
+The embedded realm and the demo login hints both read these values. Keep
+production credentials out of this file.
+
+| Demo form key | Development account |
+| --- | --- |
+| `app.demo.login.alex` | Alex, user role |
+| `app.demo.login.samantha` | Samantha, admin role |
+| `app.demo.login.jordan` | Jordan, user and admin roles |
+
+See the [demo security guide](SECURITY.md) for the sample accounts and
+provider setup. Use a fresh browser context to check defaults without saved
+guest settings.
 
 ## Building pages
 

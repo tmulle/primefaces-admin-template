@@ -33,6 +33,10 @@ Start with `src/main/resources/META-INF/resources/index.xhtml` and
 5. [Display timestamps](ARCHITECTURE.md#displaying-timestamps) and check the [saved regional settings](ARCHITECTURE.md#reading-the-regional-summary) on About.
 6. [Verify deployment](SECURITY.md#verify-the-deployment) before going live.
 
+[Browse the application properties](ARCHITECTURE.md#settings) for all
+`app.*` keys, defaults, valid values and configuration examples.
+In dev mode, open [the rendered reference](http://localhost:8082/guides/ARCHITECTURE.md#settings).
+
 [Brand the portal](docs/themes.md#brand-the-portal) with a logo, favicon, styles and scripts.
 
 The home page shows documentation links only during development. Replace the
