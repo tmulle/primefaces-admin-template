@@ -15,7 +15,11 @@ roles and Keycloak sign-out, stop dev mode, start Docker or Podman, then restart
 Use JDK 21 or newer. Run `./mvnw clean verify` and then `./mvnw quarkus:dev`.
 On Windows, use `mvnw.cmd`. Open [Home](http://localhost:8082/index.xhtml).
 
-The shared PrimeFaces Admin Core JAR must be available in your Maven repository.
+This project targets Quarkus 3. Install or publish the matching
+`io.github.mullet:primefaces-admin-core:17.0.0-M2-Q3-SNAPSHOT` for new machines
+and CI. Keep any optional Admin themes dependency at that same version.
+Your application's own version can change independently. Check **About**
+to see the running Quarkus, Admin core and application versions.
 The application owns its menus, page templates, translations and security configuration.
 Start with `src/main/resources/META-INF/resources/index.xhtml` and
 `src/main/resources/application.properties`.

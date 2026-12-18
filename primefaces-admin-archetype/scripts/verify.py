@@ -1,4 +1,5 @@
 """Build the reactor and exercise generated portals in disposable working directories."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -9,7 +10,7 @@ import subprocess
 import tempfile
 import time
 import zipfile
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from http.client import HTTPConnection
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -36,10 +37,10 @@ def run(directory, *args, env=None, failure=None):
         print(result.stdout.strip(), flush=True)
 
 
-def generate(work, name, *options, failure=None):
+def generate(work, name, *options, failure=None, version=VERSION):
     run(work, WRAPPER, '-B', 'org.apache.maven.plugins:maven-archetype-plugin:3.4.1:generate',
         '-DarchetypeCatalog=local', '-DarchetypeGroupId=io.github.mullet',
-        '-DarchetypeArtifactId=primefaces-admin-archetype', f'-DarchetypeVersion={VERSION}',
+        '-DarchetypeArtifactId=primefaces-admin-archetype', f'-DarchetypeVersion={version}',
         '-DgroupId=org.example', f'-DartifactId={name}', '-Dversion=1.0.0',
         '-Dpackage=org.example.portal', *options, failure=failure)
     return work / name
@@ -148,6 +149,34 @@ def inspect_artifact(app):
                         raise RuntimeError(f'Development identity packaged in {jar.name} {name}')
 
 
+def verify_coexistence(work):
+    """Exercise both installed archetypes without installing or publishing any artifact."""
+    prefix, separator, qualifier = VERSION.rpartition('-Q')
+    if not separator or qualifier.split('-')[0] not in ('3', '4'):
+        raise ValueError(f'Expected a Q3 or Q4 Admin version, got {VERSION}')
+    apps = []
+    for major in ('3', '4'):
+        version = f"{prefix}-Q{major}{qualifier[1:]}"
+        app = generate(work, f'portal-q{major}', version=version)
+        pom = ElementTree.parse(app / 'pom.xml')
+        runtime = pom.findtext('{*}properties/{*}quarkus.version', '')
+        core = pom.findtext("{*}dependencies/{*}dependency[{*}artifactId='primefaces-admin-core']/{*}version")
+        if core != version or not runtime.startswith(major + '.') or pom.findtext('{*}version') != '1.0.0':
+            raise RuntimeError(f'Unexpected versions in {app.name}: core={core}, Quarkus={runtime}')
+        run(app, './mvnw', '-B', 'clean', 'verify')
+        apps.append((app, version, runtime))
+        print(f'Built {app.name} with {version} and Quarkus {runtime}', flush=True)
+
+    # Keep both servers alive through both browser checks to catch cross-version conflicts.
+    with ExitStack() as servers:
+        environments = [servers.enter_context(server(app)) for app, _, _ in apps]
+        for (app, version, runtime), env in zip(apps, environments):
+            env.update(EXPECTED_ADMIN_VERSION=version, EXPECTED_QUARKUS_VERSION=runtime,
+                       EXPECTED_APP_VERSION='1.0.0')
+            run(app, 'node', 'scripts/smoke.cjs', env=env)
+            print(f'{app.name} runtime versions verified at {env["BASE_URL"]}', flush=True)
+
+
 def verify(work):
     print('Building the five modules and testing archetype generation', flush=True)
     run(ROOT, WRAPPER, '-B', '-f', 'pom.xml', 'clean', 'install')
@@ -204,8 +233,15 @@ def verify(work):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--coexistence', action='store_true',
+                        help='Test both locally installed Q3 and Q4 archetypes without reinstalling')
+    args = parser.parse_args()
     if os.name != 'posix':
         raise SystemExit('Run this local browser suite on macOS or Linux.')
     run(SCRIPTS.parent, 'node', '-e', "require('playwright')")
     with tempfile.TemporaryDirectory(prefix='admin-verify-') as temp:
-        verify(Path(temp))
+        if args.coexistence:
+            verify_coexistence(Path(temp))
+        else:
+            verify(Path(temp))

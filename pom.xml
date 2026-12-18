@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.mullet</groupId>
     <artifactId>primefaces-admin-build</artifactId>
-    <version>17.0.0-M2-SNAPSHOT</version>
+    <version>17.0.0-M2-Q3-SNAPSHOT</version>
     <packaging>pom</packaging>
     <licenses>
         <license>

@@ -12,12 +12,29 @@
 | Quarkiverse OmniFaces | 5.5.8 |
 | Maven Archetype Plugin | 3.4.1 |
 
-The starter and demo are example applications. The shared JAR, optional
-themes JAR and archetype use the same snapshot version. Generated projects
+All five modules and the reactor use `17.0.0-M2-Q3-SNAPSHOT` on `main`. Generated projects
 own their application version. Check the core dependency in a generated POM
 after any version change. For a new PrimeFaces milestone, compare token
 coverage in both custom themes and retest the configurator's Save and Cancel
 behavior before updating the compatibility table.
+
+## Verify both installed generations
+
+Follow the [side-by-side installation steps](../README.md#using-both-quarkus-versions).
+From either checkout root, with the browser prerequisites below, run
+
+```sh
+python3 primefaces-admin-archetype/scripts/verify.py --coexistence
+```
+
+This check skips installation. It generates two temporary guest apps, verifies
+their POMs, builds them, starts both on separate loopback ports and checks the
+running versions in Chrome. It stops both processes on exit.
+
+For applications built with the earlier unqualified M2 snapshot, update the
+core and optional themes versions together to match your Quarkus generation.
+Keep your application version. Compare platform and extension dependencies
+with a freshly generated project before moving between Quarkus generations.
 
 ## Run the release checks
 
@@ -82,7 +99,7 @@ show the complete wiring. Keep your own fixed theme in `web.xml`.
 
 For an M1 portal, install the M2 reactor first. Update the application's
 `primefaces-quarkus.version` to `4.17.0-M2` and the core and optional themes
-dependencies to `17.0.0-M2-SNAPSHOT`. Compare the license files and packaging
+dependencies to `17.0.0-M2-Q3-SNAPSHOT`. Compare the license files and packaging
 settings with a newly generated portal before distributing your build.
 
 For portals generated with the former `admin:menu` tag, upgrade the templates

@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.mullet</groupId>
     <artifactId>primefaces-admin-starter</artifactId>
-    <version>17.0.0-M2</version>
+    <version>17.0.0-M2-Q3-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>PrimeFaces Admin</name>
     <description>PrimeFaces Admin starter for Quarkus</description>
@@ -38,7 +38,7 @@
         <dependency>
             <groupId>io.github.mullet</groupId>
             <artifactId>primefaces-admin-core</artifactId>
-            <version>17.0.0-M2-SNAPSHOT</version>
+            <version>17.0.0-M2-Q3-SNAPSHOT</version>
         </dependency>
         <!-- Render the local developer guides without a CDN or external service. -->
         <dependency>

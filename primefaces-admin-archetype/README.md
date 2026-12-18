@@ -1,7 +1,7 @@
 # PrimeFaces Admin Maven archetype
 
 Generate a guest-first Quarkus application that depends on
-`io.github.mullet:primefaces-admin-core:17.0.0-M2-SNAPSHOT`. The generated
+`io.github.mullet:primefaces-admin-core:17.0.0-M2-Q3-SNAPSHOT`. The generated
 project owns its POM, Java package, templates, menus, message bundles,
 application configuration, tests, Dockerfiles, documentation and wrapper.
 Guest projects contain no sample accounts. The other modes include development identities.
@@ -12,6 +12,12 @@ at its root and packages them under `META-INF`. The application POM defaults
 to MIT. Keep the original attribution if you change the terms for your code.
 
 ## Install from source
+
+This guide uses the version for the current branch. To keep Quarkus 3 and 4
+installed together, follow the [two-version guide](../README.md#using-both-quarkus-versions).
+Maven may list only the last installed M2 variant in the local catalog.
+Pass the exact `-DarchetypeVersion` to select either installed variant.
+
 
 For your first application, follow the [five-step quick start](../README.md#generate-an-application).
 With JDK 21 or 25, you can also install both modules in one command from the checkout root.
@@ -43,7 +49,7 @@ cd ../PrimeFacesAdminDemo
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
-  -DarchetypeVersion=17.0.0-M2-SNAPSHOT \
+  -DarchetypeVersion=17.0.0-M2-Q3-SNAPSHOT \
   -DgroupId=org.example \
   -DartifactId=service-desk \
   -Dversion=1.0.0-SNAPSHOT \

@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.mullet</groupId>
     <artifactId>primefaces-admin-themes</artifactId>
-    <version>17.0.0-M2-SNAPSHOT</version>
+    <version>17.0.0-M2-Q3-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>PrimeFaces Admin Themes</name>
     <description>Ocean and Quarkus theme resource libraries for PrimeFaces 17</description>
