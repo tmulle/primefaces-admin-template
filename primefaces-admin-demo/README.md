@@ -21,6 +21,10 @@ Use JDK 21 or newer and the included Maven wrapper. Run `./mvnw quarkus:dev` and
 [the dashboard](http://localhost:8083/index.xhtml). To run the packaged app,
 use `./mvnw clean verify` followed by `java -jar target/quarkus-app/quarkus-run.jar`.
 
+See [demo settings and profile overrides](ARCHITECTURE.md#configuration)
+and the [complete starter property reference](../primefaces-admin-starter/ARCHITECTURE.md#settings)
+before changing `application.properties`.
+
 ## Test sign-in and role-based access
 
 Choose one command from this directory. Each named Maven profile adds the

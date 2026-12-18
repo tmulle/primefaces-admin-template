@@ -1,5 +1,11 @@
 # Developer cookbook
 
+## Configure your portal
+
+Open [the application property reference](../ARCHITECTURE.md#settings) before
+editing `src/main/resources/application.properties`. The [examples](../ARCHITECTURE.md#configuration-examples)
+show how to simplify the sidebar and test the idle warning in dev mode.
+
 ## Add a page
 
 Use `src/main/resources/META-INF/resources` as the web root. Copy

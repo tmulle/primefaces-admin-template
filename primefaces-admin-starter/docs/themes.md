@@ -32,8 +32,9 @@ styling. Leave it untouched when installing a theme.
 ## Verify the result
 
 The default color scheme follows the system. In Preferences, choose Light or
-Dark and save to keep that choice. The header toggle affects only the current
-page. Set `app.features.appearance-preferences=false` to hide the simple picker.
+Dark and save to keep that choice. The header toggle saves the scheme immediately for the current
+visitor, even when other edits are pending. See the
+[preference switches](../ARCHITECTURE.md#preference-controls-and-themes). Set `app.features.appearance-preferences=false` to hide the simple picker.
 
 To offer the full theme configurator instead, set `app.features.theme-preferences=true`. The header and
 menu follow the active theme. Save keeps the selection and Cancel

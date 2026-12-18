@@ -49,27 +49,164 @@ keyboard activation. Escape dismisses an open flyout or drawer.
 
 ## Settings
 
-Edit `src/main/resources/application.properties`. ApplicationSettings is
-available as `app`. AdminPreferences holds committed preferences.
-See [Editing preferences](#editing-preferences) for storage and custom pages.
+Edit `src/main/resources/application.properties` in your application. The
+tables cover the starter, generated applications and defaults supplied by
+the shared core. In dev mode, open
+[the local guide](http://localhost:8082/guides/ARCHITECTURE.md#settings)
+on the starter's default port. The packaged application omits the guide.
 
-| Property | Default | Purpose |
+- [Branding and navigation](#branding-and-navigation)
+- [Preference controls and themes](#preference-controls-and-themes)
+- [Account and error pages](#account-and-error-pages)
+- [Authentication links](#authentication-links)
+- [Regional defaults and storage](#regional-defaults-and-storage)
+- [Toast messages](#toast-messages)
+- [Session warnings](#session-warnings)
+- [Configuration examples](#configuration-examples)
+
+**Reading the defaults.** The starter supplies the values below in its
+properties file unless a row says *core* or *optional*. Keep the supplied
+keys when customizing the file. Several CDI injection points require them.
+For an optional setting, omit the key to use its fallback. Boolean switches
+accept `true` or `false`. A prefix such as `%dev.` overrides a value only
+for that Quarkus profile.
+
+Facelets use the CDI bean `ApplicationSettings` under the name `app`.
+For example, `#{app.languagePreferences}` reads
+`app.features.language-preferences`. Other beans read the settings for
+authentication, saved preferences, Growl and session timing. Only the keys
+in these tables are application properties. Maven generation arguments
+such as `-Dtheme` and `-Dauth` choose files and initial settings at generation
+time. Quarkus configuration uses its own `quarkus.*` namespace.
+
+### Branding and navigation
+
+| Property | Starter value | Effect |
 | --- | --- | --- |
-| app.name | PrimeFaces Admin | Application name |
-| app.version | Quarkus version of the app | Footer |
-| app.logo | pi-th-large | PrimeIcons class |
-| app.favicon | favicon.svg | Path relative to the web root |
-| app.layout.menu-mode | horizontal | horizontal, static, overlay or popup |
-| app.layout.configurator-enabled | true | Preferences panel and links |
-| app.features.error-previews | dev only | Direct error page previews |
-| app.features.profile | true | Authenticated profile |
-| app.features.messages | false | Optional account messages |
-| app.features.notifications | false | Optional account notifications |
+| `app.name` | `PrimeFaces Admin` | Display name in the shell and page titles. The archetype writes the chosen application name here. |
+| `app.version` | `${quarkus.application.version}` | Application version shown in the footer and About. Normally follows your project's Maven version. Quarkus and core runtime versions are listed separately. |
+| `app.logo` | `pi-th-large` | PrimeIcons class for the brand icon. The template adds `pi`. For an image, change the markup using the [branding guide](docs/themes.md#brand-the-portal). |
+| `app.favicon` | `favicon.svg` | Path relative to the web root, for example `images/portal.svg`. Omit the leading slash. |
+| `app.layout.menu-mode` | `horizontal` | Initial navigation for visitors without a saved layout. Choose `horizontal`, `static`, `overlay` or `popup`. Small screens use a drawer. |
+| `app.layout.configurator-enabled` | `true` | Master switch for the preferences sidebar, gear and account link. The sidebar also hides when all five preference sections are off. A separate preferences page and header toggle can still operate. |
 
-AccountFeed returns empty lists until you implement a per-user lookup.
-Quarkus authenticates protected URLs before AdminAccessFilter checks admin
-roles. ServerErrorFilter handles uncommitted failures. Session warnings use
-the timeout in web.xml. The identity provider controls its own session.
+### Preference controls and themes
+
+These switches control which sections appear in the supplied editor.
+Hiding a control leaves existing saved choices intact. Test initial values
+in a fresh guest browser context or with a new account.
+
+| Property | Starter value | Effect |
+| --- | --- | --- |
+| `app.features.language-preferences` | `true` | Offer the supported Faces locales. Saving a language change reloads the page. See [locale selection](#locale-selection-and-message-lookup). |
+| `app.features.date-time-preferences` | `true` | Offer the browser zone, UTC or a chosen zone, date and time formats, seconds and the zone label. Preview edits before saving. |
+| `app.features.navigation-preferences` | `true` | Allow visitors to preview and save a menu layout. The initial value comes from `app.layout.menu-mode`. |
+| `app.features.appearance-preferences` | `true` | Show the simple System, Light and Dark picker when the full theme configurator is off. The header quick switch saves independently. |
+| `app.features.theme-preferences` | `false` | Show the full PrimeFaces theme configurator with its own color scheme control. It takes precedence over the simple picker. |
+| `app.theme.presets` | `aura,lara,nora,material,metal,glass` | Comma-separated theme identifiers offered by the configurator. A generated custom theme is appended. Each theme must be available as a Faces resource. |
+
+The startup theme is set by `primefaces.THEME` in
+`src/main/resources/META-INF/web.xml`. Changing the list alone neither
+installs a theme nor selects it at startup. See [theme installation](docs/themes.md)
+and [moving the editor to a page](#editing-preferences).
+
+### Account and error pages
+
+| Property | Starter value | Effect |
+| --- | --- | --- |
+| `app.features.profile` | `true` | Show profile links for signed-in users. When disabled, the application filter redirects profile requests reaching it to the home page. Quarkus can still challenge a guest first. |
+| `app.features.messages` | `false` | Show the signed-in account's messages section. Implement `AccountFeed` to supply entries. |
+| `app.features.notifications` | `false` | Show the signed-in account's notifications section. The starter feed is empty. Growl messages use separate settings below. |
+| `app.features.error-previews` | `false`, `true` in dev | Allow direct requests to example error pages. With previews disabled, direct requests return 404 and actual container errors still render the themed pages. |
+
+### Authentication links
+
+The guest starter omits these keys. The archetype adds the appropriate
+settings when you choose authentication. Changing a label or hiding a link
+does not secure a route. Configure the provider, URL policies and role checks
+as described in [the security guide](SECURITY.md).
+
+| Property | Starter value | Effect |
+| --- | --- | --- |
+| `app.auth.mode` | `guest` (application fallback) | Mode label for the profile badge. Values are `guest`, `form`, `basic` and `oidc`. The generator maps `-Dauth=none` and `-Dauth=guest` to guest access. |
+| `app.auth.login-page` | Optional | Faces navigation outcome for Sign in. Form login defaults to `/login`. Basic and OIDC use the protected `/profile` outcome to trigger a challenge. Guests see no link when there is no outcome. |
+| `app.auth.logout-path` | Optional | Context-relative provider endpoint starting with `/`. OIDC uses `/auth/logout`. Keep the Quarkus logout path and HTTP permission paths aligned. Form uses built-in logout. Basic credentials remain under browser control. |
+
+### Regional defaults and storage
+
+| Property | Starter value | Effect |
+| --- | --- | --- |
+| `app.preferences.date-pattern` | Optional, locale date | Initial custom date pattern, for example `yyyy-MM-dd`. Omit it to use the locale's medium date. |
+| `app.preferences.time-pattern` | Optional, locale time | Initial custom time pattern, for example `HH:mm:ss`. Omit it to use the locale's short time. Custom patterns specify their own seconds. |
+| `app.preferences.max-entries` | `1000` (core) | Positive integer limit for signed-in users in the default in-memory store, per application instance. The least recently accessed entry is evicted when capacity is exceeded. |
+| `app.preferences.expire-after-access` | `P7D` (core) | Positive duration since the last store load or save. The default is seven days. Expired entries are removed during store operations. This timer is independent of login expiry. |
+
+Set either pattern or both. Each accepts up to 48 characters from the
+[supported pattern set](#custom-date-and-time-patterns). Invalid configured
+patterns fail initialization. Select ISO 8601 in the editor for an offset
+timestamp. The pattern keys take patterns rather than preset names.
+
+These defaults apply before a visitor has saved settings. Guests save in
+browser storage. The built-in signed-in store loses entries on restart.
+A replacement `UserPreferencesStore` controls its own retention policy.
+See [storage](#storage) for the extension point.
+
+### Toast messages
+
+| Property | Starter value | Effect |
+| --- | --- | --- |
+| `app.toasts.enabled` | `true` | Render the global Growl. Turning it off leaves inline Faces validation available. |
+| `app.toasts.position` | `top-right` | Choose `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` or `bottom-right`. |
+| `app.toasts.show-detail` | `true` | Include message detail alongside the summary when supplied. |
+| `app.toasts.prevent-duplicates` | `true` | Suppress matching queued notifications for the same client ID, severity, summary and detail. The notification builder can allow repeats. |
+| `app.toasts.success-life` | `3000` | Success confirmation, three seconds. |
+| `app.toasts.info-life` | `5000` | Informational message, five seconds. |
+| `app.toasts.warn-life` | `8000` | Warning message, eight seconds. |
+| `app.toasts.error-life` | `0` | Error message, stays visible until dismissed. |
+| `app.toasts.fatal-life` | `0` | Fatal message, stays visible until dismissed. |
+
+Lifetimes are integer **milliseconds**. Use zero for manual dismissal.
+Hover or keyboard focus pauses the timer. See [notifications](#notifications)
+for the Java API and redirected messages.
+
+### Session warnings
+
+These settings control the signed-in browser experience. Servlet session
+and identity provider timeouts are configured separately. The earliest
+applicable deadline drives the warning. See [session expiration providers](#session-expiration-providers)
+for form cookies, Basic and OIDC refresh behavior.
+
+| Property | Starter value | Effect |
+| --- | --- | --- |
+| `app.session.idle-enabled` | `true` | Track user inactivity. Disabling this leaves server expiration warnings available. |
+| `app.session.idle-timeout` | `15M` | Total inactivity duration, including the warning period. Use a duration such as `30M` or `PT1H`. When enabled, this must exceed the warning duration. |
+| `app.session.expiration-enabled` | `true` | Include servlet and authentication deadlines in the browser warnings. Disabling this leaves idle tracking available and does not change server enforcement. |
+| `app.session.warning-duration` | `1M` | Lead time before expiry, at least one whole second. Defaults warn after 14 minutes of inactivity. Generated OIDC configuration also uses this for the token refresh skew. |
+| `app.session.auto-logout` | `true` | Submit the logout action at idle expiry when available. Set to `false` for a warning only. HTTP Basic always uses warning-only behavior. |
+| `app.session.sync-tabs` | `true` | Share activity and logout events across tabs in the same session using `BroadcastChannel` where available. Otherwise each tab tracks activity independently. |
+| `app.session.oidc-expiration-claim` | Optional | Name of a top-level numeric ID token claim containing the absolute session deadline in Unix epoch seconds. Set only when your issuer supplies a reliable boundary. This takes precedence over an optional refresh opportunity. |
+
+### Configuration examples
+
+For a portal with a static initial layout and a simpler preferences panel,
+change these entries in `application.properties`. Use a fresh guest context
+to see the initial layout.
+
+```properties
+app.layout.menu-mode=static
+app.features.navigation-preferences=false
+app.features.theme-preferences=false
+app.features.appearance-preferences=false
+```
+
+To exercise the idle dialog locally with an authenticated user, add the
+following profile overrides. After 45 seconds without activity, the warning
+starts its 15-second countdown unless another deadline intervenes.
+
+```properties
+%dev.app.session.idle-timeout=60S
+%dev.app.session.warning-duration=15S
+```
 
 ## Reuse
 
@@ -83,14 +220,8 @@ The starter can use a fixed theme and a standalone settings page. The sidebar
 uses the same fields and actions. Each switch controls the corresponding
 sidebar section.
 
-| Property | Default | Section |
-| --- | --- | --- |
-| app.features.language-preferences | true | Language |
-| app.features.date-time-preferences | true | Date and time |
-| app.features.navigation-preferences | true | Menu layout |
-| app.theme.presets | aura,lara,nora,material,metal,glass | Available theme libraries |
-| app.features.appearance-preferences | true | System, Light and Dark when the full configurator is off |
-| app.features.theme-preferences | false | PrimeFaces configurator and registered themes |
+See [preference controls and themes](#preference-controls-and-themes)
+for the switches and defaults.
 
 The sidebar hides automatically when all preference sections are off. To hide the entire sidebar and its links, set
 `app.layout.configurator-enabled=false`. Create a regular Facelets view

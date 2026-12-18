@@ -7,6 +7,10 @@ The profile and administration routes remain protected even without a provider.
 
 ## Choose an identity store
 
+See [authentication links](ARCHITECTURE.md#authentication-links) and
+[session warnings](ARCHITECTURE.md#session-warnings) for the `app.*` settings
+that work alongside the Quarkus security configuration.
+
 An identity store supplies user accounts, credential verification data and
 roles. The login mechanism determines how a user authenticates. Choose them
 separately when using [form login](#form-login) or [HTTP Basic](#http-basic).
@@ -36,7 +40,7 @@ your provider's role names and protect business methods with `@RolesAllowed`
 where appropriate. Hiding a link or disabling the profile feature alone
 does not establish an access policy.
 
-The account menu reads two optional settings from `application.properties`.
+The profile badge and account menu use these settings from `application.properties`.
 
 | Setting | Purpose |
 | --- | --- |

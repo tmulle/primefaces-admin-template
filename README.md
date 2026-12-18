@@ -444,6 +444,11 @@ should apply only to that theme.
 
 ### Preferences and sessions
 
+Use the [complete `app.*` property reference](primefaces-admin-starter/ARCHITECTURE.md#settings)
+for defaults, accepted values, units, authentication-specific keys and examples.
+The [demo overrides](primefaces-admin-demo/ARCHITECTURE.md#configuration) cover
+the example pages and development accounts.
+
 The starter exposes language, date and time, navigation and appearance.
 The demo also enables the full theme configurator. Use `app.features.*` in
 `application.properties` to choose which sections your application offers.

@@ -28,6 +28,10 @@ the welcome card. The web root is `src/main/resources/META-INF/resources`.
 - [Theme installation](docs/themes.md) covers installing a complete PrimeFaces theme and [branding your portal](docs/themes.md#brand-the-portal).
 - [Configuration and source layout](ARCHITECTURE.md) covers the main extension points.
 
+The [application property reference](ARCHITECTURE.md#settings) covers all
+`app.*` settings, including optional core defaults and authentication-specific
+keys. Start with [configuration examples](ARCHITECTURE.md#configuration-examples).
+
 The sidebar offers color scheme, language, date/time and navigation. To enable the optional
 PrimeFaces configurator, set `app.features.theme-preferences=true`.
 See [Editing preferences](ARCHITECTURE.md#editing-preferences) to replace

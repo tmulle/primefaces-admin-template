@@ -32,6 +32,9 @@ under the admin library, and CDI services under io.github.mullet.admin.
 See the [starter architecture](../primefaces-admin-starter/ARCHITECTURE.md)
 and [demo security examples](../primefaces-admin-demo/SECURITY.md).
 
+See the [application property reference](../primefaces-admin-starter/ARCHITECTURE.md#settings)
+for settings read by the core, including defaults supplied through CDI.
+
 The shared About page reads committed date and time preferences from the
 session. The view-scoped editor owns the draft. The
 [timestamp converter](../primefaces-admin-starter/ARCHITECTURE.md#displaying-timestamps)
