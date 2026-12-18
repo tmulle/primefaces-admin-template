@@ -15,21 +15,39 @@ const { chromium } = require('playwright');
             assert.doesNotMatch(await page.locator('body').innerText(), /\?\?\?/);
         };
         await visit('/index.xhtml');
-        const formats = page.locator('#regional-formats');
-        const values = formats.locator('dd');
-        assert.equal(await values.nth(1).innerText(), '12,345.67');
-        assert.equal(await values.nth(2).innerText(), '$12,345.67');
+        assert.equal(await page.locator('#regional-formats').count(), 0);
         await page.click('#layout-config-button');
         await page.click('[id$=":language_label"]');
         await page.click('li[data-label="Español (España)"]');
         await page.locator('.pref-save').getByText('Guardar', { exact: true }).waitFor();
         assert.equal(await page.locator('html').getAttribute('lang'), 'en-US');
+        assert.match(await page.locator('.language-hint').innerText(), /Guardar/);
         await page.click('.pref-save');
         await page.waitForSelector('html[lang=es-ES]');
         await page.waitForFunction(() => Boolean(window.PrimeFaces?.locales?.es));
-        await page.waitForSelector('time[data-zone="America/New_York"]');
-        assert.equal(await values.nth(1).innerText(), '12.345,67');
-        assert.match(await values.nth(2).innerText(), /^12\.345,67\s+€$/);
+        const checkDashboard = async () => {
+            assert.equal(await page.title(), 'Panel principal');
+            assert.equal(await page.locator('main h2').first().innerText(), 'Solicitudes de servicio');
+            for (const [selector, label] of [
+                ['#m_dashboard', 'Panel principal'], ['#m_components > summary', 'Ejemplos'],
+                ['#m_notices', 'Notificaciones'], ['#m_table', 'Tabla de datos'],
+                ['#m_board', 'Tablero de solicitudes'], ['#m_new', 'Nueva solicitud'],
+                ['#m_errors > summary', 'Páginas de error'], ['#m_about', 'Acerca de']
+            ]) {
+                assert.equal((await page.locator(selector).textContent()).trim(), label);
+            }
+            assert.deepEqual(await page.locator('.request-stage-icon + span').allTextContents(),
+                ['Nueva', 'En curso', 'Resuelta']);
+        };
+        await checkDashboard();
+        await visit('/examples/board.xhtml');
+        assert.equal(await page.title(), 'Tablero de solicitudes');
+        assert.deepEqual(await page.locator('#board h4').evaluateAll(headings =>
+            headings.map(h => h.firstChild.textContent.trim())), ['Nueva', 'En curso', 'Resuelta']);
+        await visit('/examples/datatable.xhtml');
+        assert.equal(await page.title(), 'Solicitudes de servicio');
+        await visit('/index.xhtml');
+        await checkDashboard();
         await page.click('#layout-config-button');
         await page.locator('.p-themeconfigurator').getByText('Esquema de color', { exact: false }).first().waitFor();
         const checkError = async (path, heading, status) => {
@@ -73,7 +91,18 @@ const { chromium } = require('playwright');
         await page.fill('#j_password', 'user-demo');
         await page.click('form[action*="j_security_check"] button');
         await page.waitForURL('**/profile.xhtml');
+        await page.waitForLoadState('networkidle');
+        // The account owns its language independently of the guest session.
+        if (await page.locator('html').getAttribute('lang') !== 'es-ES') {
+            await page.click('#layout-config-button');
+            await page.click('[id$=":language_label"]');
+            await page.click('li[data-label="Español (España)"]');
+            await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
+            await page.click('.pref-save');
+            await page.waitForSelector('html[lang=es-ES]');
+        }
         assert.equal((await page.locator('#identity-panel .auth-mode').innerText()).trim(), 'Formulario');
+        assert.deepEqual((await page.locator('#identity-panel dd:not(:has(#preferences-provider))').allTextContents()).slice(-2), ['No', 'Sí']);
         assert.equal(await page.locator('#session-panel h3').innerText(), 'Sesión del navegador');
         assert.match(await page.locator('#access-panel').innerText(), /Denegado/);
         await checkError('/admin/index.xhtml', 'Acceso denegado', 403);
@@ -81,7 +110,12 @@ const { chromium } = require('playwright');
         const fallback = await browser.newPage({ baseURL, locale: 'es-ES', javaScriptEnabled: false });
         await fallback.goto('/index.xhtml');
         assert.equal(await fallback.title(), 'Panel principal');
-        assert.match(await fallback.locator('time').innerText(), /UTC/);
+        await fallback.goto('/about.xhtml');
+        assert.match(await fallback.innerText('#dateTimeExample'), /UTC/);
+        await visit('/about.xhtml');
+        assert.equal(await page.innerText('#numberExample'), '1.234.567,89');
+        assert.match(await page.innerText('#currencyExample'), /^1\.234\.567,89\s+€$/);
+        assert.match(await page.innerText('#regionalSettings'), /Formato numérico/);
         assert.deepEqual(errors, []);
         console.log('Language switch, regional formats, UTC fallback, errors, validation and localized toasts passed.');
     } finally {

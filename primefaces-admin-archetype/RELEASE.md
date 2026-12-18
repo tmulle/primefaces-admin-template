@@ -43,7 +43,7 @@ Run it without production credentials or provider overrides in the environment.
 | Form and Basic | Development accounts work. Packaged apps reject those accounts |
 | OIDC | An isolated Keycloak realm handles login, role checks and logout for both dev and packaged apps |
 | Assets | Custom theme files work in generated projects. The demo exercises six built-ins and both JAR themes |
-| User preferences | English and Spanish, dates, time zones, Save, Cancel and the disabled panel |
+| User preferences | English and Spanish, ISO and mixed formats, the saved About label, time zones, Save, Cancel and the disabled panel |
 | Packaged portal | No development credentials in the application JAR, no guides or error preview URLs, safe 404 content, expected headers and HttpOnly session cookie |
 | Responsive navigation | Chrome at 1440, 768 and 375 CSS pixels, keyboard controls and focus return |
 | Demo workflows | Form login, idle warning, unsaved edits, notifications and table editing |
@@ -57,6 +57,28 @@ store, verify identities and role mappings against the intended schema.
 Run the organization's dependency and license checks on the release build.
 
 ## Upgrade an existing application
+
+### Restore appearance before rendering
+
+Update the shared core and the two templates together. In
+`src/main/resources/META-INF/resources/template/template.xhtml` and
+`error.xhtml`, add the following inside `h:head`. If a `last` facet
+already exists, put the include inside it.
+
+```xml
+<f:facet name="last">
+    <ui:include src="/template/appearance.xhtml"/>
+</f:facet>
+```
+
+Remove the old `h:outputScript` for `primefaces:theme.js` from both templates.
+Remove the `saved-appearance` group and its `preferences.js` script from
+the error template only. Keep the main template's `preferences.js` and
+synchronization commands even if the editor lives on a settings page.
+The [starter templates](../primefaces-admin-starter/src/main/resources/META-INF/resources/template)
+show the complete wiring. Keep your own fixed theme in `web.xml`.
+
+### Earlier releases
 
 For an M1 portal, install the M2 reactor first. Update the application's
 `primefaces-quarkus.version` to `4.17.0-M2` and the core and optional themes

@@ -1,30 +1,4 @@
-/*
-Faces Security theme adapted from https://github.com/melloware/quarkus-faces-security
-src/main/resources/META-INF/resources/resources/demo/css/app.css
-
-MIT License
-
-Copyright (c) 2026 Melloware
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-*/
-/* Security · based on PrimeFaces Aura 17.0.0-M2
+/* Quarkus · based on PrimeFaces Lara 17.0.0-M2
 
 The MIT License
 
@@ -51,7 +25,7 @@ THE SOFTWARE.
 @layer primefaces.tokens,primefaces.vendor,primefaces.components,primefaces.behaviors;
 @layer primefaces.tokens {
 :root {
-    color-scheme: light dark;
+    color-scheme:light dark;
 }
 :root {
     --p-border-radius-none: 0;
@@ -305,51 +279,51 @@ THE SOFTWARE.
 }
 :root {
     --p-typography-line-height: 1.5;
-    --p-typography-font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    --p-typography-font-family: inherit;
     --p-typography-font-weight: normal;
     --p-typography-font-size: .875rem;
     --p-transition-duration: .2s;
-    --p-focus-ring-width: 1px;
-    --p-focus-ring-style: solid;
-    --p-focus-ring-offset: 2px;
-    --p-focus-ring-shadow: none;
+    --p-focus-ring-width: 0px;
+    --p-focus-ring-style: none;
+    --p-focus-ring-color: transparent;
+    --p-focus-ring-offset: 0;
     --p-disabled-opacity: .6;
-    --p-primary-base: light-dark(#2196f3, #90caf9);
+    --p-primary-base: var(--p-blue-500);
     --p-form-field-padding-x: .625rem;
-    --p-form-field-padding-y: .375rem;
+    --p-form-field-padding-y: .5rem;
     --p-form-field-sm-padding-x: .5rem;
-    --p-form-field-sm-padding-y: .25rem;
+    --p-form-field-sm-padding-y: .375rem;
     --p-form-field-lg-padding-x: .75rem;
-    --p-form-field-lg-padding-y: .5rem;
+    --p-form-field-lg-padding-y: .625rem;
     --p-form-field-filled-border-opacity: 100%;
     --p-form-field-filled-indicator-width: 0px;
     --p-form-field-filled-focus-indicator-width: 0px;
-    --p-form-field-shadow: 0 0 #0000, 0 0 #0000, 0 1px 2px 0 rgba(18, 18, 23, .05);
-    --p-list-padding: .25rem .25rem;
-    --p-list-gap: 2px;
-    --p-list-header-padding: .5rem .875rem .125rem .875rem;
-    --p-list-option-padding: .25rem .625rem;
-    --p-list-option-transition-duration: 0s;
-    --p-list-option-group-padding: .25rem .625rem;
+    --p-form-field-shadow: none;
+    --p-list-padding: .5rem 0;
+    --p-list-gap: 0;
+    --p-list-header-padding: .5rem .875rem 0 .875rem;
+    --p-list-option-padding: .5rem .875rem;
+    --p-list-option-border-radius: 0;
+    --p-list-option-group-padding: .5rem .875rem;
     --p-list-option-group-font-weight: 600;
     --p-list-option-group-background: transparent;
     --p-mask-transition-duration: .3s;
     --p-mask-background: light-dark(rgba(0,0,0,.4), rgba(0,0,0,.6));
-    --p-navigation-list-padding: .25rem .25rem;
-    --p-navigation-list-gap: 2px;
-    --p-navigation-item-padding: .25rem .625rem;
+    --p-navigation-list-padding: .5rem 0;
+    --p-navigation-list-gap: 0;
+    --p-navigation-item-padding: .5rem .875rem;
+    --p-navigation-item-border-radius: 0;
     --p-navigation-item-gap: .5rem;
-    --p-navigation-item-transition-duration: 0s;
-    --p-navigation-submenu-label-padding: .25rem .625rem;
+    --p-navigation-submenu-label-padding: .5rem .875rem;
     --p-navigation-submenu-label-font-weight: 600;
     --p-navigation-submenu-label-background: transparent;
-    --p-overlay-select-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1);
-    --p-overlay-popover-padding: .625rem;
-    --p-overlay-popover-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1);
-    --p-overlay-modal-padding: 1.125rem;
-    --p-overlay-modal-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
-    --p-overlay-navigation-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1);
-    --p-surface-0: #fff;
+    --p-overlay-select-shadow: 0 2px 12px 0 rgba(0, 0, 0, .1);
+    --p-overlay-popover-padding: .875rem;
+    --p-overlay-popover-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    --p-overlay-modal-padding: 1.25rem;
+    --p-overlay-modal-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+    --p-overlay-navigation-shadow: 0 2px 12px 0 rgba(0, 0, 0, .1);
+    --p-surface-0: #ffffff;
     --p-transition-easing: cubic-bezier(.4, 0, .2, 1);
     --p-transition-easing-enter: cubic-bezier(0, 0, .2, 1);
     --p-transition-easing-exit: cubic-bezier(.4, 0, 1, 1);
@@ -357,14 +331,14 @@ THE SOFTWARE.
     --p-overlay-leave-duration: .1s;
     --p-scrollbar-width: thin;
     --p-scrollbar-track-color: transparent;
-    --p-document-background: var(--brand-ground);
+    --p-document-background: transparent;
     --p-overlay-backdrop-filter: none;
-    --p-navigation-backdrop-filter: saturate(180%) blur(12px);
+    --p-navigation-backdrop-filter: none;
     --p-button-backdrop-filter: none;
     --p-mask-backdrop-filter: none;
 }
 :root,[data-p-scope] {
-    --p-focus-ring-color: var(--p-primary-color);
+    --p-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-primary-200), color-mix(in srgb, var(--p-primary-color), transparent 80%));
     --p-icon-size: calc(var(--p-typography-font-size) * 8 / 7);
     --p-primary-50: color-mix(in oklch, var(--p-primary-base), white 92%);
     --p-primary-100: color-mix(in oklch, var(--p-primary-base), white 84%);
@@ -377,10 +351,10 @@ THE SOFTWARE.
     --p-primary-800: color-mix(in oklch, var(--p-primary-base), black 50%);
     --p-primary-900: color-mix(in oklch, var(--p-primary-base), black 62%);
     --p-primary-950: color-mix(in oklch, var(--p-primary-base), black 76%);
-    --p-primary-color: var(--p-primary-base);
-    --p-primary-contrast-color: var(--brand-contrast);
-    --p-primary-hover-color: color-mix(in srgb, var(--p-primary-base), black 10%);
-    --p-primary-active-color: color-mix(in srgb, var(--p-primary-base), black 20%);
+    --p-primary-color: light-dark(var(--p-primary-500), var(--p-primary-400));
+    --p-primary-contrast-color: light-dark(oklch(from var(--p-primary-color) clamp(.21, (.75 - l) * 1000, 1) 0 0), oklch(from var(--p-primary-color) clamp(.21, (.6 - l) * 1000, 1) 0 0));
+    --p-primary-hover-color: light-dark(var(--p-primary-600), var(--p-primary-300));
+    --p-primary-active-color: light-dark(var(--p-primary-700), var(--p-primary-200));
     --p-form-field-font-weight: var(--p-typography-font-weight);
     --p-form-field-font-size: var(--p-typography-font-size);
     --p-form-field-sm-font-size: calc(var(--p-typography-font-size) * 6 / 7);
@@ -392,17 +366,17 @@ THE SOFTWARE.
     --p-form-field-focus-ring-offset: var(--p-focus-ring-offset);
     --p-form-field-focus-ring-shadow: var(--p-focus-ring-shadow);
     --p-form-field-transition-duration: var(--p-transition-duration);
-    --p-form-field-background: var(--p-content-background);
+    --p-form-field-background: light-dark(var(--p-surface-0), var(--p-surface-950));
     --p-form-field-disabled-background: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-form-field-filled-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-form-field-filled-hover-background: light-dark(var(--p-surface-50), var(--p-surface-800));
-    --p-form-field-filled-focus-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-form-field-filled-focus-background: light-dark(var(--p-surface-0), var(--p-surface-950));
     --p-form-field-filled-bottom-border-radius: var(--p-form-field-border-radius);
-    --p-form-field-border-color: var(--p-content-border-color);
-    --p-form-field-hover-border-color: light-dark(var(--p-surface-400), var(--p-surface-500));
+    --p-form-field-border-color: light-dark(var(--p-surface-300), var(--p-surface-600));
+    --p-form-field-hover-border-color: var(--p-primary-color);
     --p-form-field-focus-border-color: var(--p-primary-color);
     --p-form-field-invalid-border-color: light-dark(var(--p-red-400), var(--p-red-300));
-    --p-form-field-color: var(--p-text-color);
+    --p-form-field-color: light-dark(var(--p-surface-700), var(--p-surface-0));
     --p-form-field-disabled-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-form-field-placeholder-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-form-field-invalid-placeholder-color: light-dark(var(--p-red-600), var(--p-red-400));
@@ -410,10 +384,10 @@ THE SOFTWARE.
     --p-form-field-float-label-focus-color: light-dark(var(--p-primary-600), var(--p-primary-color));
     --p-form-field-float-label-active-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-form-field-float-label-invalid-color: var(--p-form-field-invalid-placeholder-color);
-    --p-form-field-icon-color: var(--p-surface-400);
-    --p-list-option-border-radius: var(--p-border-radius-sm);
+    --p-form-field-icon-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-list-option-font-weight: var(--p-typography-font-weight);
     --p-list-option-font-size: var(--p-typography-font-size);
+    --p-list-option-transition-duration: var(--p-transition-duration);
     --p-list-option-focus-background: light-dark(var(--p-surface-100), var(--p-surface-800));
     --p-list-option-striped-background: light-dark(var(--p-surface-50), var(--p-surface-900));
     --p-list-option-selected-background: var(--p-highlight-background);
@@ -426,15 +400,14 @@ THE SOFTWARE.
     --p-list-option-icon-color: light-dark(var(--p-surface-400), var(--p-surface-500));
     --p-list-option-icon-focus-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-list-option-group-font-size: var(--p-typography-font-size);
-    --p-list-option-group-color: var(--p-text-muted-color);
+    --p-list-option-group-color: light-dark(var(--p-text-color), var(--p-text-color));
     --p-content-border-radius: var(--p-border-radius-md);
-    --p-content-background: var(--brand-card);
-    --p-content-hover-background: var(--brand-hover);
-    --p-content-border-color: var(--brand-border);
+    --p-content-background: light-dark(var(--p-surface-0), var(--p-surface-900));
+    --p-content-hover-background: light-dark(var(--p-surface-100), var(--p-surface-800));
+    --p-content-border-color: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-content-color: var(--p-text-color);
-    --p-content-hover-color: var(--p-text-color);
+    --p-content-hover-color: var(--p-text-hover-color);
     --p-mask-color: var(--p-surface-200);
-    --p-navigation-item-border-radius: 10px;
     --p-navigation-item-focus-background: light-dark(var(--p-surface-100), var(--p-surface-800));
     --p-navigation-item-active-background: light-dark(var(--p-surface-100), var(--p-surface-800));
     --p-navigation-item-color: var(--p-text-color);
@@ -446,56 +419,56 @@ THE SOFTWARE.
     --p-navigation-item-icon-active-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-navigation-item-label-font-weight: var(--p-typography-font-weight);
     --p-navigation-item-label-font-size: var(--p-typography-font-size);
+    --p-navigation-item-transition-duration: var(--p-transition-duration);
     --p-navigation-submenu-label-font-size: var(--p-typography-font-size);
-    --p-navigation-submenu-label-color: var(--p-text-muted-color);
+    --p-navigation-submenu-label-color: light-dark(var(--p-text-color), var(--p-text-color));
     --p-navigation-submenu-icon-size: calc(var(--p-icon-size) * 6 / 7);
     --p-navigation-submenu-icon-color: light-dark(var(--p-surface-400), var(--p-surface-500));
     --p-navigation-submenu-icon-focus-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-navigation-submenu-icon-active-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-overlay-select-border-radius: var(--p-border-radius-md);
-    --p-overlay-select-background: var(--p-content-background);
+    --p-overlay-select-background: light-dark(var(--p-surface-0), var(--p-surface-900));
     --p-overlay-select-border-color: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-overlay-select-color: var(--p-text-color);
     --p-overlay-popover-border-radius: var(--p-border-radius-md);
-    --p-overlay-popover-background: var(--p-content-background);
+    --p-overlay-popover-background: light-dark(var(--p-surface-0), var(--p-surface-900));
     --p-overlay-popover-border-color: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-overlay-popover-color: var(--p-text-color);
     --p-overlay-modal-border-radius: var(--p-border-radius-xl);
-    --p-overlay-modal-background: var(--p-content-background);
+    --p-overlay-modal-background: light-dark(var(--p-surface-0), var(--p-surface-900));
     --p-overlay-modal-border-color: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-overlay-modal-color: var(--p-text-color);
-    --p-surface-50: #f8f9fa;
-    --p-surface-100: #f5f5f5;
-    --p-surface-200: #eee;
-    --p-surface-300: #e0e0e0;
-    --p-surface-400: #bdbdbd;
-    --p-surface-500: #9e9e9e;
-    --p-surface-600: #757575;
-    --p-surface-700: #616161;
-    --p-surface-800: #424242;
-    --p-surface-900: #212121;
-    --p-surface-950: #121212;
+    --p-surface-50: var(--p-slate-50);
+    --p-surface-100: var(--p-slate-100);
+    --p-surface-200: var(--p-slate-200);
+    --p-surface-300: var(--p-slate-300);
+    --p-surface-400: var(--p-slate-400);
+    --p-surface-500: var(--p-slate-500);
+    --p-surface-600: var(--p-slate-600);
+    --p-surface-700: var(--p-slate-700);
+    --p-surface-800: var(--p-slate-800);
+    --p-surface-900: var(--p-slate-900);
+    --p-surface-950: var(--p-slate-950);
     --p-highlight-background: light-dark(var(--p-primary-50), color-mix(in srgb, var(--p-primary-400), transparent 84%));
     --p-highlight-focus-background: light-dark(var(--p-primary-100), color-mix(in srgb, var(--p-primary-400), transparent 76%));
     --p-highlight-color: light-dark(var(--p-primary-700), rgba(255,255,255,.87));
     --p-highlight-focus-color: light-dark(var(--p-primary-800), rgba(255,255,255,.87));
-    --p-text-color: var(--brand-text);
-    --p-text-hover-color: var(--brand-text);
-    --p-text-muted-color: var(--brand-muted);
+    --p-text-color: light-dark(var(--p-surface-700), var(--p-surface-0));
+    --p-text-hover-color: light-dark(var(--p-surface-800), var(--p-surface-0));
+    --p-text-muted-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-text-hover-muted-color: light-dark(var(--p-surface-600), var(--p-surface-300));
     --p-scrollbar-thumb-color: light-dark(var(--p-surface-300), var(--p-surface-600));
 }
 :root {
-    --p-accordion-panel-border-width: 0 0 1px 0;
+    --p-accordion-panel-border-width: 0;
     --p-accordion-header-padding: 1rem;
-    --p-accordion-header-font-weight: 600;
+    --p-accordion-header-font-weight: 700;
     --p-accordion-header-border-radius: 0;
-    --p-accordion-header-border-width: 0;
-    --p-accordion-header-focus-ring-offset: -1px;
-    --p-accordion-header-first-border-width: 0;
+    --p-accordion-header-border-width: 0 1px 1px 1px;
+    --p-accordion-header-first-border-width: 1px;
     --p-accordion-header-last-active-bottom-border-radius: 0;
-    --p-accordion-content-border-width: 0;
-    --p-accordion-content-padding: 0 1rem 1rem 1rem;
+    --p-accordion-content-border-width: 0 1px 1px 1px;
+    --p-accordion-content-padding: 1rem;
 }
 :root,[data-p-scope] {
     --p-accordion-transition-duration: var(--p-transition-duration);
@@ -506,14 +479,15 @@ THE SOFTWARE.
     --p-accordion-header-active-hover-color: var(--p-text-color);
     --p-accordion-header-font-size: var(--p-typography-font-size);
     --p-accordion-header-border-color: var(--p-content-border-color);
-    --p-accordion-header-background: var(--p-content-background);
-    --p-accordion-header-hover-background: var(--p-content-background);
-    --p-accordion-header-active-background: var(--p-content-background);
-    --p-accordion-header-active-hover-background: var(--p-content-background);
+    --p-accordion-header-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-accordion-header-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-accordion-header-active-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-accordion-header-active-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
     --p-accordion-header-focus-ring-width: var(--p-focus-ring-width);
     --p-accordion-header-focus-ring-style: var(--p-focus-ring-style);
     --p-accordion-header-focus-ring-color: var(--p-focus-ring-color);
-    --p-accordion-header-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-accordion-header-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-accordion-header-focus-ring-shadow: inset var(--p-focus-ring-shadow);
     --p-accordion-header-toggle-icon-color: var(--p-text-muted-color);
     --p-accordion-header-toggle-icon-hover-color: var(--p-text-color);
     --p-accordion-header-toggle-icon-active-color: var(--p-text-color);
@@ -545,8 +519,8 @@ THE SOFTWARE.
     --p-autocomplete-dropdown-sm-width: 1.75rem;
     --p-autocomplete-dropdown-lg-width: 2.625rem;
     --p-autocomplete-query-font-weight: 700;
-    --p-autocomplete-table-cell-sm-padding: .125rem .313rem;
-    --p-autocomplete-table-cell-lg-padding: .375rem .938rem;
+    --p-autocomplete-table-cell-sm-padding: .25rem .438rem;
+    --p-autocomplete-table-cell-lg-padding: .75rem 1.313rem;
 }
 :root,[data-p-scope] {
     --p-autocomplete-background: var(--p-form-field-background);
@@ -587,24 +561,24 @@ THE SOFTWARE.
     --p-autocomplete-option-group-color: var(--p-list-option-group-color);
     --p-autocomplete-option-group-font-weight: var(--p-list-option-group-font-weight);
     --p-autocomplete-option-group-font-size: var(--p-list-option-group-font-size);
-    --p-autocomplete-dropdown-background: light-dark(var(--p-surface-100), var(--p-surface-800));
-    --p-autocomplete-dropdown-hover-background: light-dark(var(--p-surface-200), var(--p-surface-700));
-    --p-autocomplete-dropdown-active-background: light-dark(var(--p-surface-300), var(--p-surface-600));
-    --p-autocomplete-dropdown-filled-background: var(--p-autocomplete-dropdown-background);
-    --p-autocomplete-dropdown-filled-hover-background: var(--p-autocomplete-dropdown-hover-background);
-    --p-autocomplete-dropdown-filled-active-background: var(--p-autocomplete-dropdown-active-background);
     --p-autocomplete-dropdown-border-color: var(--p-form-field-border-color);
     --p-autocomplete-dropdown-hover-border-color: var(--p-form-field-border-color);
     --p-autocomplete-dropdown-active-border-color: var(--p-form-field-border-color);
+    --p-autocomplete-dropdown-border-radius: var(--p-form-field-border-radius);
+    --p-autocomplete-dropdown-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-autocomplete-dropdown-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-autocomplete-dropdown-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-autocomplete-dropdown-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-autocomplete-dropdown-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
+    --p-autocomplete-dropdown-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-autocomplete-dropdown-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-autocomplete-dropdown-active-background: light-dark(var(--p-surface-200), var(--p-surface-600));
+    --p-autocomplete-dropdown-filled-background: var(--p-autocomplete-dropdown-background);
+    --p-autocomplete-dropdown-filled-hover-background: var(--p-autocomplete-dropdown-hover-background);
+    --p-autocomplete-dropdown-filled-active-background: var(--p-autocomplete-dropdown-active-background);
     --p-autocomplete-dropdown-color: light-dark(var(--p-surface-600), var(--p-surface-300));
     --p-autocomplete-dropdown-hover-color: light-dark(var(--p-surface-700), var(--p-surface-200));
     --p-autocomplete-dropdown-active-color: light-dark(var(--p-surface-800), var(--p-surface-100));
-    --p-autocomplete-dropdown-border-radius: var(--p-form-field-border-radius);
-    --p-autocomplete-dropdown-focus-ring-width: var(--p-focus-ring-width);
-    --p-autocomplete-dropdown-focus-ring-style: var(--p-focus-ring-style);
-    --p-autocomplete-dropdown-focus-ring-color: var(--p-focus-ring-color);
-    --p-autocomplete-dropdown-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-autocomplete-dropdown-focus-ring-shadow: var(--p-focus-ring-shadow);
     --p-autocomplete-chip-border-radius: var(--p-border-radius-sm);
     --p-autocomplete-more-text-color: var(--p-text-muted-color);
     --p-autocomplete-more-text-font-weight: var(--p-autocomplete-option-group-font-weight);
@@ -657,7 +631,7 @@ THE SOFTWARE.
     --p-avatar-dynamic-light-color: var(--p-surface-700);
 }
 :root {
-    --p-badge-padding: 0 .375rem;
+    --p-badge-padding: 0 .5rem;
     --p-badge-font-weight: 700;
     --p-badge-gap: .25rem;
 }
@@ -713,7 +687,7 @@ THE SOFTWARE.
     --p-blockui-content-padding: var(--p-overlay-popover-padding);
 }
 :root {
-    --p-breadcrumb-padding: .875rem;
+    --p-breadcrumb-padding: 1.125rem;
     --p-breadcrumb-gap: .5rem;
     --p-breadcrumb-border-width: 0;
     --p-breadcrumb-border-radius: 0;
@@ -743,9 +717,10 @@ THE SOFTWARE.
     --p-breadcrumb-item-gap: var(--p-navigation-item-gap);
 }
 :root {
-    --p-button-rounded-border-radius: 2rem;
+    --p-button-rounded-border-radius: 1.75rem;
     --p-button-gap: .5rem;
-    --p-button-label-font-weight: 500;
+    --p-button-padding-x: .875rem;
+    --p-button-label-font-weight: 600;
     --p-button-raised-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
     --p-button-shadow: none;
     --p-button-active-offset: 0px;
@@ -753,15 +728,15 @@ THE SOFTWARE.
     --p-button-outlined-label-shadow: none;
     --p-button-outlined-background: transparent;
     --p-button-texture: none;
-    --p-button-badge-size: 1rem;
-    --p-button-primary-focus-ring-shadow: none;
-    --p-button-secondary-focus-ring-shadow: none;
-    --p-button-info-focus-ring-shadow: none;
-    --p-button-success-focus-ring-shadow: none;
-    --p-button-warn-focus-ring-shadow: none;
-    --p-button-help-focus-ring-shadow: none;
-    --p-button-danger-focus-ring-shadow: none;
-    --p-button-contrast-focus-ring-shadow: none;
+    --p-button-badge-size: .875rem;
+    --p-button-primary-focus-ring-color: transparent;
+    --p-button-secondary-focus-ring-color: transparent;
+    --p-button-info-focus-ring-color: transparent;
+    --p-button-success-focus-ring-color: transparent;
+    --p-button-warn-focus-ring-color: transparent;
+    --p-button-help-focus-ring-color: transparent;
+    --p-button-danger-focus-ring-color: transparent;
+    --p-button-contrast-focus-ring-color: transparent;
     --p-button-link-loading-icon-gap: .375rem;
 }
 :root,[data-p-scope] {
@@ -770,15 +745,15 @@ THE SOFTWARE.
     --p-button-sm-font-size: var(--p-form-field-sm-font-size);
     --p-button-sm-padding-x: var(--p-form-field-sm-padding-x);
     --p-button-sm-padding-y: var(--p-form-field-sm-padding-y);
-    --p-button-sm-icon-only-width: calc(var(--p-button-sm-font-size) * var(--p-typography-line-height) + .625rem);
+    --p-button-sm-icon-only-width: calc(var(--p-button-sm-font-size) * var(--p-typography-line-height) + .875rem);
     --p-button-lg-font-size: var(--p-form-field-lg-font-size);
     --p-button-lg-padding-x: var(--p-form-field-lg-padding-x);
     --p-button-lg-padding-y: var(--p-form-field-lg-padding-y);
-    --p-button-lg-icon-only-width: calc(var(--p-button-lg-font-size) * var(--p-typography-line-height) + 1.125rem);
+    --p-button-lg-icon-only-width: calc(var(--p-button-lg-font-size) * var(--p-typography-line-height) + 1.375rem);
     --p-button-active-shadow: var(--p-button-shadow);
-    --p-button-focus-ring-width: var(--p-focus-ring-width);
-    --p-button-focus-ring-style: var(--p-focus-ring-style);
-    --p-button-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-button-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-button-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-button-focus-ring-offset: var(--p-form-field-focus-ring-offset);
     --p-button-transition-duration: var(--p-form-field-transition-duration);
     --p-button-primary-background: var(--p-primary-color);
     --p-button-primary-hover-background: var(--p-primary-hover-color);
@@ -789,7 +764,7 @@ THE SOFTWARE.
     --p-button-primary-color: var(--p-primary-contrast-color);
     --p-button-primary-hover-color: var(--p-primary-contrast-color);
     --p-button-primary-active-color: var(--p-primary-contrast-color);
-    --p-button-primary-focus-ring-color: var(--p-primary-color);
+    --p-button-primary-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-primary-200), color-mix(in srgb, var(--p-primary-color), transparent 80%));
     --p-button-secondary-background: light-dark(var(--p-surface-100), var(--p-surface-800));
     --p-button-secondary-hover-background: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-button-secondary-active-background: light-dark(var(--p-surface-300), var(--p-surface-600));
@@ -799,7 +774,7 @@ THE SOFTWARE.
     --p-button-secondary-color: light-dark(var(--p-surface-600), var(--p-surface-300));
     --p-button-secondary-hover-color: light-dark(var(--p-surface-700), var(--p-surface-200));
     --p-button-secondary-active-color: light-dark(var(--p-surface-800), var(--p-surface-100));
-    --p-button-secondary-focus-ring-color: light-dark(var(--p-surface-600), var(--p-surface-300));
+    --p-button-secondary-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-surface-200), color-mix(in srgb, var(--p-surface-300), transparent 80%));
     --p-button-info-background: light-dark(var(--p-sky-500), var(--p-sky-400));
     --p-button-info-hover-background: light-dark(var(--p-sky-600), var(--p-sky-300));
     --p-button-info-active-background: light-dark(var(--p-sky-700), var(--p-sky-200));
@@ -809,7 +784,7 @@ THE SOFTWARE.
     --p-button-info-color: light-dark(#ffffff, var(--p-sky-950));
     --p-button-info-hover-color: light-dark(#ffffff, var(--p-sky-950));
     --p-button-info-active-color: light-dark(#ffffff, var(--p-sky-950));
-    --p-button-info-focus-ring-color: light-dark(var(--p-sky-500), var(--p-sky-400));
+    --p-button-info-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-sky-200), color-mix(in srgb, var(--p-sky-400), transparent 80%));
     --p-button-success-background: light-dark(var(--p-green-500), var(--p-green-400));
     --p-button-success-hover-background: light-dark(var(--p-green-600), var(--p-green-300));
     --p-button-success-active-background: light-dark(var(--p-green-700), var(--p-green-200));
@@ -819,7 +794,7 @@ THE SOFTWARE.
     --p-button-success-color: light-dark(#ffffff, var(--p-green-950));
     --p-button-success-hover-color: light-dark(#ffffff, var(--p-green-950));
     --p-button-success-active-color: light-dark(#ffffff, var(--p-green-950));
-    --p-button-success-focus-ring-color: light-dark(var(--p-green-500), var(--p-green-400));
+    --p-button-success-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-green-200), color-mix(in srgb, var(--p-green-400), transparent 80%));
     --p-button-warn-background: light-dark(var(--p-orange-500), var(--p-orange-400));
     --p-button-warn-hover-background: light-dark(var(--p-orange-600), var(--p-orange-300));
     --p-button-warn-active-background: light-dark(var(--p-orange-700), var(--p-orange-200));
@@ -829,7 +804,7 @@ THE SOFTWARE.
     --p-button-warn-color: light-dark(#ffffff, var(--p-orange-950));
     --p-button-warn-hover-color: light-dark(#ffffff, var(--p-orange-950));
     --p-button-warn-active-color: light-dark(#ffffff, var(--p-orange-950));
-    --p-button-warn-focus-ring-color: light-dark(var(--p-orange-500), var(--p-orange-400));
+    --p-button-warn-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-orange-200), color-mix(in srgb, var(--p-orange-400), transparent 80%));
     --p-button-help-background: light-dark(var(--p-purple-500), var(--p-purple-400));
     --p-button-help-hover-background: light-dark(var(--p-purple-600), var(--p-purple-300));
     --p-button-help-active-background: light-dark(var(--p-purple-700), var(--p-purple-200));
@@ -839,7 +814,7 @@ THE SOFTWARE.
     --p-button-help-color: light-dark(#ffffff, var(--p-purple-950));
     --p-button-help-hover-color: light-dark(#ffffff, var(--p-purple-950));
     --p-button-help-active-color: light-dark(#ffffff, var(--p-purple-950));
-    --p-button-help-focus-ring-color: light-dark(var(--p-purple-500), var(--p-purple-400));
+    --p-button-help-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-purple-200), color-mix(in srgb, var(--p-purple-400), transparent 80%));
     --p-button-danger-background: light-dark(var(--p-red-500), var(--p-red-400));
     --p-button-danger-hover-background: light-dark(var(--p-red-600), var(--p-red-300));
     --p-button-danger-active-background: light-dark(var(--p-red-700), var(--p-red-200));
@@ -849,7 +824,7 @@ THE SOFTWARE.
     --p-button-danger-color: light-dark(#ffffff, var(--p-red-950));
     --p-button-danger-hover-color: light-dark(#ffffff, var(--p-red-950));
     --p-button-danger-active-color: light-dark(#ffffff, var(--p-red-950));
-    --p-button-danger-focus-ring-color: light-dark(var(--p-red-500), var(--p-red-400));
+    --p-button-danger-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-red-200), color-mix(in srgb, var(--p-red-400), transparent 80%));
     --p-button-contrast-background: light-dark(var(--p-surface-950), var(--p-surface-0));
     --p-button-contrast-hover-background: light-dark(var(--p-surface-900), var(--p-surface-100));
     --p-button-contrast-active-background: light-dark(var(--p-surface-800), var(--p-surface-200));
@@ -859,7 +834,7 @@ THE SOFTWARE.
     --p-button-contrast-color: light-dark(var(--p-surface-0), var(--p-surface-950));
     --p-button-contrast-hover-color: light-dark(var(--p-surface-0), var(--p-surface-950));
     --p-button-contrast-active-color: light-dark(var(--p-surface-0), var(--p-surface-950));
-    --p-button-contrast-focus-ring-color: light-dark(var(--p-surface-950), var(--p-surface-0));
+    --p-button-contrast-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-surface-400), color-mix(in srgb, var(--p-surface-0), transparent 80%));
     --p-button-outlined-primary-hover-background: light-dark(var(--p-primary-50), color-mix(in srgb, var(--p-primary-color), transparent 96%));
     --p-button-outlined-primary-active-background: light-dark(var(--p-primary-100), color-mix(in srgb, var(--p-primary-color), transparent 84%));
     --p-button-outlined-primary-border-color: light-dark(var(--p-primary-200), var(--p-primary-700));
@@ -899,9 +874,9 @@ THE SOFTWARE.
     --p-button-text-primary-hover-background: light-dark(var(--p-primary-50), color-mix(in srgb, var(--p-primary-color), transparent 96%));
     --p-button-text-primary-active-background: light-dark(var(--p-primary-100), color-mix(in srgb, var(--p-primary-color), transparent 84%));
     --p-button-text-primary-color: var(--p-primary-color);
-    --p-button-text-secondary-hover-background: light-dark(var(--p-surface-50), var(--p-surface-800));
-    --p-button-text-secondary-active-background: light-dark(var(--p-surface-100), var(--p-surface-700));
-    --p-button-text-secondary-color: light-dark(var(--p-surface-500), var(--p-surface-400));
+    --p-button-text-secondary-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-button-text-secondary-active-background: light-dark(var(--p-surface-200), var(--p-surface-600));
+    --p-button-text-secondary-color: light-dark(var(--p-surface-600), var(--p-surface-300));
     --p-button-text-success-hover-background: light-dark(var(--p-green-50), color-mix(in srgb, var(--p-green-400), transparent 96%));
     --p-button-text-success-active-background: light-dark(var(--p-green-100), color-mix(in srgb, var(--p-green-400), transparent 84%));
     --p-button-text-success-color: light-dark(var(--p-green-500), var(--p-green-400));
@@ -930,32 +905,32 @@ THE SOFTWARE.
     --p-button-dropdown-icon: var(--p-icon-dropdown);
 }
 :root,[data-p-scope],[data-p-density] {
-    --p-button-padding-x: var(--p-form-field-padding-x);
     --p-button-padding-y: var(--p-form-field-padding-y);
-    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + .9375rem);
+    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + 1.0625rem);
 }
 :root {
-    --p-card-shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 1px 3px rgb(15 23 42 / 8%);
-    --p-card-body-padding: 1.5rem;
-    --p-card-body-gap: .5rem;
+    --p-card-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+    --p-card-body-padding: 1.25rem;
+    --p-card-body-gap: .625rem;
     --p-card-caption-gap: .5rem;
-    --p-card-title-font-weight: 500;
+    --p-card-title-font-weight: 700;
 }
 :root,[data-p-scope] {
     --p-card-background: var(--p-content-background);
-    --p-card-border-radius: 14px;
+    --p-card-border-radius: var(--p-border-radius-lg);
     --p-card-color: var(--p-content-color);
     --p-card-title-font-size: calc(var(--p-typography-font-size) * 9 / 7);
     --p-card-subtitle-color: var(--p-text-muted-color);
-    --p-card-subtitle-font-size: calc(var(--p-typography-font-size) * 8 / 7);
+    --p-card-subtitle-font-size: var(--p-typography-font-size);
     --p-card-subtitle-font-weight: var(--p-typography-font-weight);
 }
 :root {
     --p-carousel-content-gap: .25rem;
-    --p-carousel-indicator-list-padding: 1rem;
+    --p-carousel-indicator-list-padding: .875rem;
     --p-carousel-indicator-list-gap: .5rem;
-    --p-carousel-indicator-width: 1.75rem;
-    --p-carousel-indicator-height: .5rem;
+    --p-carousel-indicator-width: .875rem;
+    --p-carousel-indicator-height: .875rem;
+    --p-carousel-indicator-border-radius: 50%;
 }
 :root,[data-p-scope] {
     --p-carousel-transition-duration: var(--p-transition-duration);
@@ -963,15 +938,14 @@ THE SOFTWARE.
     --p-carousel-next-icon: var(--p-icon-next);
     --p-carousel-prev-vertical-icon: var(--p-icon-up);
     --p-carousel-next-vertical-icon: var(--p-icon-down);
-    --p-carousel-indicator-border-radius: var(--p-content-border-radius);
-    --p-carousel-indicator-background: light-dark(var(--p-surface-200), var(--p-surface-700));
-    --p-carousel-indicator-hover-background: light-dark(var(--p-surface-300), var(--p-surface-600));
-    --p-carousel-indicator-active-background: var(--p-primary-color);
     --p-carousel-indicator-focus-ring-width: var(--p-focus-ring-width);
     --p-carousel-indicator-focus-ring-style: var(--p-focus-ring-style);
     --p-carousel-indicator-focus-ring-color: var(--p-focus-ring-color);
     --p-carousel-indicator-focus-ring-offset: var(--p-focus-ring-offset);
     --p-carousel-indicator-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-carousel-indicator-background: light-dark(var(--p-surface-200), var(--p-surface-700));
+    --p-carousel-indicator-hover-background: light-dark(var(--p-surface-300), var(--p-surface-600));
+    --p-carousel-indicator-active-background: var(--p-primary-color);
 }
 :root {
     --p-cascadeselect-dropdown-width: 2.25rem;
@@ -1042,8 +1016,8 @@ THE SOFTWARE.
 }
 :root,[data-p-scope] {
     --p-checkbox-border-radius: var(--p-border-radius-sm);
-    --p-checkbox-width: calc(var(--p-typography-font-size) * 9 / 7);
-    --p-checkbox-height: calc(var(--p-typography-font-size) * 9 / 7);
+    --p-checkbox-width: calc(var(--p-typography-font-size) * 10 / 7);
+    --p-checkbox-height: calc(var(--p-typography-font-size) * 10 / 7);
     --p-checkbox-background: var(--p-form-field-background);
     --p-checkbox-checked-background: var(--p-primary-color);
     --p-checkbox-checked-hover-background: var(--p-primary-hover-color);
@@ -1051,21 +1025,21 @@ THE SOFTWARE.
     --p-checkbox-filled-background: var(--p-form-field-filled-background);
     --p-checkbox-border-color: var(--p-form-field-border-color);
     --p-checkbox-hover-border-color: var(--p-form-field-hover-border-color);
-    --p-checkbox-focus-border-color: var(--p-form-field-border-color);
+    --p-checkbox-focus-border-color: var(--p-form-field-focus-border-color);
     --p-checkbox-checked-border-color: var(--p-primary-color);
     --p-checkbox-checked-hover-border-color: var(--p-primary-hover-color);
     --p-checkbox-checked-focus-border-color: var(--p-primary-color);
     --p-checkbox-checked-disabled-border-color: var(--p-form-field-border-color);
     --p-checkbox-invalid-border-color: var(--p-form-field-invalid-border-color);
     --p-checkbox-shadow: var(--p-form-field-shadow);
-    --p-checkbox-focus-ring-width: var(--p-focus-ring-width);
-    --p-checkbox-focus-ring-style: var(--p-focus-ring-style);
-    --p-checkbox-focus-ring-color: var(--p-focus-ring-color);
-    --p-checkbox-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-checkbox-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-checkbox-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-checkbox-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-checkbox-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-checkbox-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-checkbox-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
     --p-checkbox-state-layer-size: calc(var(--p-typography-font-size) * 20 / 7);
     --p-checkbox-transition-duration: var(--p-form-field-transition-duration);
-    --p-checkbox-icon-size: calc(var(--p-icon-size) * 6 / 7);
+    --p-checkbox-icon-size: var(--p-icon-size);
     --p-checkbox-icon-color: var(--p-form-field-color);
     --p-checkbox-icon-checked-color: var(--p-primary-contrast-color);
     --p-checkbox-icon-checked-hover-color: var(--p-primary-contrast-color);
@@ -1073,18 +1047,18 @@ THE SOFTWARE.
     --p-checkbox-checked-icon: var(--p-icon-check);
     --p-checkbox-indeterminate-icon: var(--p-icon-indeterminate);
     --p-checkbox-crossed-icon: var(--p-icon-close);
-    --p-checkbox-icon-lg-size: var(--p-icon-size);
+    --p-checkbox-icon-lg-size: calc(var(--p-icon-size) * 9 / 7);
     --p-checkbox-icon-sm-size: calc(var(--p-icon-size) * 5 / 7);
-    --p-checkbox-lg-height: calc(var(--p-typography-font-size) * 10 / 7);
-    --p-checkbox-lg-width: calc(var(--p-typography-font-size) * 10 / 7);
-    --p-checkbox-sm-height: var(--p-typography-font-size);
-    --p-checkbox-sm-width: var(--p-typography-font-size);
+    --p-checkbox-lg-height: calc(var(--p-typography-font-size) * 12 / 7);
+    --p-checkbox-lg-width: calc(var(--p-typography-font-size) * 12 / 7);
+    --p-checkbox-sm-height: calc(var(--p-typography-font-size) * 9 / 7);
+    --p-checkbox-sm-width: calc(var(--p-typography-font-size) * 9 / 7);
 }
 :root {
-    --p-chip-border-radius: 1rem;
-    --p-chip-padding-x: .625rem;
-    --p-chip-padding-y: .375rem;
-    --p-chip-gap: .375rem;
+    --p-chip-border-radius: 16px;
+    --p-chip-padding-x: .75rem;
+    --p-chip-padding-y: .5rem;
+    --p-chip-gap: .5rem;
     --p-chip-image-width: 1.75rem;
     --p-chip-image-height: 1.75rem;
 }
@@ -1096,7 +1070,7 @@ THE SOFTWARE.
     --p-chip-icon-size: var(--p-icon-size);
     --p-chip-icon-color: light-dark(var(--p-surface-800), var(--p-surface-0));
     --p-chip-label-font-weight: var(--p-typography-font-weight);
-    --p-chip-label-font-size: calc(var(--p-typography-font-size) * 6 / 7);
+    --p-chip-label-font-size: var(--p-typography-font-size);
     --p-chip-remove-icon-size: var(--p-icon-size);
     --p-chip-remove-icon: var(--p-icon-clear);
     --p-chip-remove-icon-color: light-dark(var(--p-surface-800), var(--p-surface-0));
@@ -1104,10 +1078,10 @@ THE SOFTWARE.
     --p-chip-remove-icon-focus-ring-style: var(--p-focus-ring-style);
     --p-chip-remove-icon-focus-ring-color: var(--p-focus-ring-color);
     --p-chip-remove-icon-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-chip-remove-icon-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
+    --p-chip-remove-icon-focus-ring-shadow: var(--p-focus-ring-shadow);
 }
 :root {
-    --p-chronoline-event-min-height: 4.5rem;
+    --p-chronoline-event-min-height: 4.375rem;
     --p-chronoline-horizontal-event-content-padding: .875rem 0;
     --p-chronoline-vertical-event-content-padding: 0 .875rem;
     --p-chronoline-event-marker-size: 1rem;
@@ -1115,13 +1089,13 @@ THE SOFTWARE.
     --p-chronoline-event-marker-border-width: 2px;
     --p-chronoline-event-marker-content-border-radius: 50%;
     --p-chronoline-event-marker-content-size: .375rem;
-    --p-chronoline-event-marker-content-inset-shadow: 0px .5px 0px 0px rgba(0, 0, 0, .06), 0px 1px 1px 0px rgba(0, 0, 0, .12);
+    --p-chronoline-event-marker-content-background: transparent;
+    --p-chronoline-event-marker-content-inset-shadow: none;
     --p-chronoline-event-connector-size: 2px;
 }
 :root,[data-p-scope] {
     --p-chronoline-event-marker-background: var(--p-content-background);
-    --p-chronoline-event-marker-border-color: var(--p-content-border-color);
-    --p-chronoline-event-marker-content-background: var(--p-primary-color);
+    --p-chronoline-event-marker-border-color: var(--p-primary-color);
     --p-chronoline-event-connector-color: var(--p-content-border-color);
 }
 :root,[data-p-scope] {
@@ -1143,11 +1117,11 @@ THE SOFTWARE.
 }
 :root,[data-p-scope] {
     --p-colorpicker-preview-border-radius: var(--p-form-field-border-radius);
-    --p-colorpicker-preview-focus-ring-width: var(--p-focus-ring-width);
-    --p-colorpicker-preview-focus-ring-style: var(--p-focus-ring-style);
-    --p-colorpicker-preview-focus-ring-color: var(--p-focus-ring-color);
-    --p-colorpicker-preview-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-colorpicker-preview-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-colorpicker-preview-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-colorpicker-preview-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-colorpicker-preview-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-colorpicker-preview-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-colorpicker-preview-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
     --p-colorpicker-handle-color: var(--p-surface-0);
     --p-colorpicker-overlay-background: var(--p-overlay-popover-background);
     --p-colorpicker-overlay-border-color: var(--p-overlay-popover-border-color);
@@ -1186,7 +1160,7 @@ THE SOFTWARE.
     --p-confirmdialog-content-gap: .875rem;
 }
 :root,[data-p-scope] {
-    --p-confirmdialog-icon-size: calc(var(--p-icon-size) * 12 / 7);
+    --p-confirmdialog-icon-size: calc(var(--p-icon-size) * 2);
     --p-confirmdialog-icon-color: var(--p-overlay-modal-color);
     --p-confirmdialog-message-color: var(--p-content-color);
     --p-confirmdialog-message-font-weight: var(--p-typography-font-weight);
@@ -1195,8 +1169,8 @@ THE SOFTWARE.
 :root {
     --p-confirmpopup-gutter: 10px;
     --p-confirmpopup-arrow-offset: 1.125rem;
-    --p-confirmpopup-content-gap: .5rem;
-    --p-confirmpopup-footer-gap: .375rem;
+    --p-confirmpopup-content-gap: .875rem;
+    --p-confirmpopup-footer-gap: .5rem;
 }
 :root,[data-p-scope] {
     --p-confirmpopup-background: var(--p-overlay-popover-background);
@@ -1220,7 +1194,7 @@ THE SOFTWARE.
     --p-contextmenu-color: var(--p-content-color);
     --p-contextmenu-border-radius: var(--p-content-border-radius);
     --p-contextmenu-shadow: var(--p-overlay-navigation-shadow);
-    --p-contextmenu-transition-duration: var(--p-navigation-item-transition-duration);
+    --p-contextmenu-transition-duration: var(--p-transition-duration);
     --p-contextmenu-list-gap: var(--p-navigation-list-gap);
     --p-contextmenu-item-focus-background: var(--p-navigation-item-focus-background);
     --p-contextmenu-item-active-background: var(--p-navigation-item-active-background);
@@ -1259,29 +1233,26 @@ THE SOFTWARE.
     --p-dashboard-placeholder-border-radius: var(--p-panel-border-radius);
 }
 :root {
-    --p-datatable-transition-duration: 0s;
-    --p-datatable-header-border-width: 0 0 1px 0;
-    --p-datatable-header-padding: .5rem .875rem;
-    --p-datatable-header-sm-padding: .125rem .375rem;
-    --p-datatable-header-lg-padding: .75rem 1.125rem;
+    --p-datatable-header-border-width: 1px 0 1px 0;
+    --p-datatable-header-padding: .625rem .875rem;
+    --p-datatable-header-sm-padding: .375rem .5rem;
+    --p-datatable-header-lg-padding: .875rem 1.125rem;
     --p-datatable-header-cell-gap: .5rem;
-    --p-datatable-header-cell-padding: .5rem .875rem;
-    --p-datatable-header-cell-focus-ring-offset: -1px;
-    --p-datatable-header-cell-sm-padding: .125rem .375rem;
-    --p-datatable-header-cell-lg-padding: .75rem 1.125rem;
-    --p-datatable-column-title-font-weight: 600;
-    --p-datatable-row-focus-ring-offset: -1px;
-    --p-datatable-body-cell-padding: .5rem .875rem;
-    --p-datatable-body-cell-sm-padding: .125rem .375rem;
-    --p-datatable-body-cell-lg-padding: .75rem 1.125rem;
-    --p-datatable-footer-cell-padding: .5rem .875rem;
-    --p-datatable-footer-cell-sm-padding: .125rem .375rem;
-    --p-datatable-footer-cell-lg-padding: .75rem 1.125rem;
-    --p-datatable-column-footer-font-weight: 600;
+    --p-datatable-header-cell-padding: .625rem .875rem;
+    --p-datatable-header-cell-sm-padding: .375rem .5rem;
+    --p-datatable-header-cell-lg-padding: .875rem 1.125rem;
+    --p-datatable-column-title-font-weight: 700;
+    --p-datatable-body-cell-padding: .625rem .875rem;
+    --p-datatable-body-cell-sm-padding: .375rem .5rem;
+    --p-datatable-body-cell-lg-padding: .875rem 1.125rem;
+    --p-datatable-footer-cell-padding: .625rem .875rem;
+    --p-datatable-footer-cell-sm-padding: .375rem .5rem;
+    --p-datatable-footer-cell-lg-padding: .875rem 1.125rem;
+    --p-datatable-column-footer-font-weight: 700;
     --p-datatable-footer-border-width: 0 0 1px 0;
-    --p-datatable-footer-padding: .5rem .875rem;
-    --p-datatable-footer-sm-padding: .125rem .375rem;
-    --p-datatable-footer-lg-padding: .75rem 1.125rem;
+    --p-datatable-footer-padding: .625rem .875rem;
+    --p-datatable-footer-sm-padding: .375rem .5rem;
+    --p-datatable-footer-lg-padding: .875rem 1.125rem;
     --p-datatable-column-resizer-width: .5rem;
     --p-datatable-resize-indicator-width: 1px;
     --p-datatable-row-toggle-button-border-radius: 50%;
@@ -1290,44 +1261,47 @@ THE SOFTWARE.
     --p-datatable-drop-point-offset: 1.5rem;
 }
 :root,[data-p-scope] {
+    --p-datatable-transition-duration: var(--p-transition-duration);
     --p-datatable-border-color: light-dark(var(--p-content-border-color), var(--p-surface-800));
-    --p-datatable-header-background: var(--brand-ground);
+    --p-datatable-header-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-datatable-header-border-color: var(--p-datatable-border-color);
-    --p-datatable-header-color: var(--p-content-color);
-    --p-datatable-header-cell-background: var(--brand-ground);
-    --p-datatable-header-cell-hover-background: var(--p-content-hover-background);
-    --p-datatable-header-cell-selected-background: var(--p-content-background);
+    --p-datatable-header-color: var(--p-text-color);
+    --p-datatable-header-cell-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-datatable-header-cell-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-datatable-header-cell-selected-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-datatable-header-cell-border-color: var(--p-datatable-border-color);
     --p-datatable-header-cell-color: var(--p-text-color);
     --p-datatable-header-cell-hover-color: var(--p-content-hover-color);
-    --p-datatable-header-cell-selected-color: var(--p-content-color);
+    --p-datatable-header-cell-selected-color: var(--p-text-color);
     --p-datatable-header-cell-focus-ring-width: var(--p-focus-ring-width);
     --p-datatable-header-cell-focus-ring-style: var(--p-focus-ring-style);
     --p-datatable-header-cell-focus-ring-color: var(--p-focus-ring-color);
-    --p-datatable-header-cell-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-datatable-header-cell-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-datatable-header-cell-focus-ring-shadow: inset var(--p-focus-ring-shadow);
     --p-datatable-column-title-font-size: var(--p-typography-font-size);
     --p-datatable-row-background: var(--p-content-background);
     --p-datatable-row-hover-background: var(--p-content-hover-background);
     --p-datatable-row-selected-background: var(--p-highlight-background);
-    --p-datatable-row-color: var(--p-text-color);
+    --p-datatable-row-color: var(--p-content-color);
     --p-datatable-row-hover-color: var(--p-content-hover-color);
     --p-datatable-row-selected-color: var(--p-highlight-color);
-    --p-datatable-row-striped-background: light-dark(var(--p-surface-50), var(--p-surface-950));
     --p-datatable-row-focus-ring-width: var(--p-focus-ring-width);
     --p-datatable-row-focus-ring-style: var(--p-focus-ring-style);
     --p-datatable-row-focus-ring-color: var(--p-focus-ring-color);
-    --p-datatable-row-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-datatable-row-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-datatable-row-focus-ring-shadow: inset var(--p-focus-ring-shadow);
+    --p-datatable-row-striped-background: light-dark(var(--p-surface-50), var(--p-surface-950));
     --p-datatable-body-cell-border-color: var(--p-datatable-border-color);
     --p-datatable-body-cell-font-weight: var(--p-typography-font-weight);
     --p-datatable-body-cell-font-size: var(--p-typography-font-size);
     --p-datatable-body-cell-selected-border-color: light-dark(var(--p-primary-100), var(--p-primary-900));
-    --p-datatable-footer-cell-background: var(--p-content-background);
+    --p-datatable-footer-cell-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-datatable-footer-cell-border-color: var(--p-datatable-border-color);
-    --p-datatable-footer-cell-color: var(--p-content-color);
+    --p-datatable-footer-cell-color: var(--p-text-color);
     --p-datatable-column-footer-font-size: var(--p-typography-font-size);
-    --p-datatable-footer-background: var(--p-content-background);
+    --p-datatable-footer-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-datatable-footer-border-color: var(--p-datatable-border-color);
-    --p-datatable-footer-color: var(--p-content-color);
+    --p-datatable-footer-color: var(--p-text-color);
     --p-datatable-drop-point-color: var(--p-primary-color);
     --p-datatable-resize-indicator-color: var(--p-primary-color);
     --p-datatable-sort-icon-color: var(--p-text-muted-color);
@@ -1374,21 +1348,20 @@ THE SOFTWARE.
     --p-datatable-column-reorder-bottom-icon: var(--p-icon-arrow-up);
 }
 :root {
-    --p-dataview-border-color: transparent;
-    --p-dataview-border-width: 0;
-    --p-dataview-border-radius: 0;
+    --p-dataview-border-width: 1px;
+    --p-dataview-border-radius: 4px;
     --p-dataview-padding: 0;
     --p-dataview-content-enter-offset: .5rem;
     --p-dataview-header-border-width: 0 0 1px 0;
-    --p-dataview-header-padding: .625rem .875rem;
-    --p-dataview-header-border-radius: 0;
+    --p-dataview-header-padding: .875rem 1.125rem;
+    --p-dataview-header-border-radius: 5px 5px 0 0;
     --p-dataview-content-border-color: transparent;
     --p-dataview-content-border-width: 0;
     --p-dataview-content-padding: 0;
-    --p-dataview-content-border-radius: 0;
+    --p-dataview-content-border-radius: 5px;
     --p-dataview-footer-border-width: 1px 0 0 0;
-    --p-dataview-footer-padding: .625rem .875rem;
-    --p-dataview-footer-border-radius: 0;
+    --p-dataview-footer-padding: .875rem 1.125rem;
+    --p-dataview-footer-border-radius: 0 0 5px 5px;
     --p-dataview-paginator-top-border-width: 0 0 1px 0;
     --p-dataview-paginator-bottom-border-width: 1px 0 0 0;
     --p-dataview-header-font-weight: 600;
@@ -1398,11 +1371,12 @@ THE SOFTWARE.
     --p-dataview-loader-padding: .625rem .875rem;
 }
 :root,[data-p-scope] {
+    --p-dataview-border-color: var(--p-content-border-color);
     --p-dataview-list-layout-icon: var(--p-icon-list);
     --p-dataview-grid-layout-icon: var(--p-icon-grid);
     --p-dataview-content-enter-duration: var(--p-transition-duration);
-    --p-dataview-header-background: var(--p-content-background);
-    --p-dataview-header-color: var(--p-content-color);
+    --p-dataview-header-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-dataview-header-color: var(--p-text-color);
     --p-dataview-header-border-color: var(--p-content-border-color);
     --p-dataview-content-background: var(--p-content-background);
     --p-dataview-content-color: var(--p-content-color);
@@ -1420,27 +1394,27 @@ THE SOFTWARE.
 }
 :root {
     --p-datepicker-header-background: transparent;
-    --p-datepicker-header-padding: 0 0 .5rem 0;
+    --p-datepicker-header-padding: 0 0 .625rem 0;
     --p-datepicker-title-gap: .5rem;
-    --p-datepicker-title-font-weight: 500;
+    --p-datepicker-title-font-weight: 700;
     --p-datepicker-dropdown-width: 2.25rem;
     --p-datepicker-dropdown-sm-width: 1.75rem;
     --p-datepicker-dropdown-lg-width: 2.625rem;
-    --p-datepicker-select-month-padding: .25rem .5rem;
+    --p-datepicker-select-month-padding: .375rem .5rem;
     --p-datepicker-select-month-font-weight: 500;
-    --p-datepicker-select-year-padding: .25rem .5rem;
+    --p-datepicker-select-year-padding: .375rem .5rem;
     --p-datepicker-select-year-font-weight: 500;
-    --p-datepicker-day-view-margin: .5rem 0 0 0;
-    --p-datepicker-week-day-padding: .25rem;
-    --p-datepicker-week-day-font-weight: 500;
+    --p-datepicker-day-view-margin: .625rem 0 0 0;
+    --p-datepicker-week-day-padding: .375rem;
+    --p-datepicker-week-day-font-weight: 700;
     --p-datepicker-date-border-radius: 50%;
-    --p-datepicker-date-padding: .25rem;
-    --p-datepicker-month-view-margin: .5rem 0 0 0;
-    --p-datepicker-month-padding: .25rem;
-    --p-datepicker-buttonbar-padding: .5rem 0 0 0;
-    --p-datepicker-time-picker-padding: .5rem 0 0 0;
+    --p-datepicker-date-padding: .375rem;
+    --p-datepicker-month-view-margin: .625rem 0 0 0;
+    --p-datepicker-month-padding: .5rem;
+    --p-datepicker-buttonbar-padding: .625rem 0 0 0;
+    --p-datepicker-time-picker-padding: .625rem 0 0 0;
     --p-datepicker-time-picker-gap: .5rem;
-    --p-datepicker-time-picker-button-gap: .125rem;
+    --p-datepicker-time-picker-button-gap: .25rem;
     --p-datepicker-touch-ui-date-padding: 1rem;
     --p-datepicker-time-input-width: 3rem;
 }
@@ -1454,24 +1428,24 @@ THE SOFTWARE.
     --p-datepicker-header-border-color: var(--p-content-border-color);
     --p-datepicker-header-color: var(--p-content-color);
     --p-datepicker-title-font-size: var(--p-typography-font-size);
-    --p-datepicker-dropdown-background: light-dark(var(--p-surface-100), var(--p-surface-800));
-    --p-datepicker-dropdown-hover-background: light-dark(var(--p-surface-200), var(--p-surface-700));
-    --p-datepicker-dropdown-active-background: light-dark(var(--p-surface-300), var(--p-surface-600));
-    --p-datepicker-dropdown-filled-background: var(--p-datepicker-dropdown-background);
-    --p-datepicker-dropdown-filled-hover-background: var(--p-datepicker-dropdown-hover-background);
-    --p-datepicker-dropdown-filled-active-background: var(--p-datepicker-dropdown-active-background);
     --p-datepicker-dropdown-border-color: var(--p-form-field-border-color);
     --p-datepicker-dropdown-hover-border-color: var(--p-form-field-border-color);
     --p-datepicker-dropdown-active-border-color: var(--p-form-field-border-color);
+    --p-datepicker-dropdown-border-radius: var(--p-form-field-border-radius);
+    --p-datepicker-dropdown-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-datepicker-dropdown-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-datepicker-dropdown-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-datepicker-dropdown-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-datepicker-dropdown-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
+    --p-datepicker-dropdown-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-datepicker-dropdown-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-datepicker-dropdown-active-background: light-dark(var(--p-surface-200), var(--p-surface-600));
+    --p-datepicker-dropdown-filled-background: var(--p-datepicker-dropdown-background);
+    --p-datepicker-dropdown-filled-hover-background: var(--p-datepicker-dropdown-hover-background);
+    --p-datepicker-dropdown-filled-active-background: var(--p-datepicker-dropdown-active-background);
     --p-datepicker-dropdown-color: light-dark(var(--p-surface-600), var(--p-surface-300));
     --p-datepicker-dropdown-hover-color: light-dark(var(--p-surface-700), var(--p-surface-200));
     --p-datepicker-dropdown-active-color: light-dark(var(--p-surface-800), var(--p-surface-100));
-    --p-datepicker-dropdown-border-radius: var(--p-form-field-border-radius);
-    --p-datepicker-dropdown-focus-ring-width: var(--p-focus-ring-width);
-    --p-datepicker-dropdown-focus-ring-style: var(--p-focus-ring-style);
-    --p-datepicker-dropdown-focus-ring-color: var(--p-focus-ring-color);
-    --p-datepicker-dropdown-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-datepicker-dropdown-focus-ring-shadow: var(--p-focus-ring-shadow);
     --p-datepicker-select-month-hover-background: var(--p-content-hover-background);
     --p-datepicker-select-month-color: var(--p-content-color);
     --p-datepicker-select-month-hover-color: var(--p-content-hover-color);
@@ -1492,13 +1466,13 @@ THE SOFTWARE.
     --p-datepicker-date-color: var(--p-content-color);
     --p-datepicker-date-hover-color: var(--p-content-hover-color);
     --p-datepicker-date-selected-color: var(--p-primary-contrast-color);
-    --p-datepicker-date-width: calc(var(--p-typography-font-size) * 2);
-    --p-datepicker-date-height: calc(var(--p-typography-font-size) * 2);
-    --p-datepicker-date-focus-ring-width: var(--p-focus-ring-width);
-    --p-datepicker-date-focus-ring-style: var(--p-focus-ring-style);
-    --p-datepicker-date-focus-ring-color: var(--p-focus-ring-color);
-    --p-datepicker-date-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-datepicker-date-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-datepicker-date-width: calc(var(--p-typography-font-size) * 18 / 7);
+    --p-datepicker-date-height: calc(var(--p-typography-font-size) * 18 / 7);
+    --p-datepicker-date-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-datepicker-date-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-datepicker-date-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-datepicker-date-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-datepicker-date-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
     --p-datepicker-month-border-radius: var(--p-content-border-radius);
     --p-datepicker-buttonbar-border-color: var(--p-content-border-color);
     --p-datepicker-time-picker-border-color: var(--p-content-border-color);
@@ -1552,7 +1526,7 @@ THE SOFTWARE.
 :root {
     --p-dialog-header-gap: .5rem;
     --p-dialog-title-font-weight: 600;
-    --p-dialog-footer-gap: .375rem;
+    --p-dialog-footer-gap: .5rem;
 }
 :root,[data-p-scope] {
     --p-dialog-background: var(--p-overlay-modal-background);
@@ -1577,12 +1551,12 @@ THE SOFTWARE.
     --p-dialog-footer-padding: 0 var(--p-overlay-modal-padding) var(--p-overlay-modal-padding) var(--p-overlay-modal-padding);
 }
 :root {
-    --p-divider-horizontal-margin: .875rem 0;
-    --p-divider-horizontal-padding: 0 .875rem;
-    --p-divider-horizontal-content-padding: 0 .375rem;
-    --p-divider-vertical-margin: 0 .875rem;
-    --p-divider-vertical-padding: .375rem 0;
-    --p-divider-vertical-content-padding: .375rem 0;
+    --p-divider-horizontal-margin: 1.125rem 0;
+    --p-divider-horizontal-padding: 0 1.125rem;
+    --p-divider-horizontal-content-padding: 0 .625rem;
+    --p-divider-vertical-margin: 0 1.125rem;
+    --p-divider-vertical-padding: 1.125rem 0;
+    --p-divider-vertical-content-padding: .625rem 0;
 }
 :root,[data-p-scope] {
     --p-divider-border-color: var(--p-content-border-color);
@@ -1598,7 +1572,7 @@ THE SOFTWARE.
     --p-dock-item-indicator-size: .375rem;
 }
 :root,[data-p-scope] {
-    --p-dock-border-radius: var(--p-border-radius-xl);
+    --p-dock-border-radius: var(--p-border-radius-lg);
     --p-dock-item-border-radius: var(--p-content-border-radius);
     --p-dock-item-focus-ring-width: var(--p-focus-ring-width);
     --p-dock-item-focus-ring-style: var(--p-focus-ring-style);
@@ -1640,7 +1614,7 @@ THE SOFTWARE.
     --p-drawer-header-padding: var(--p-overlay-modal-padding);
 }
 :root,[data-p-scope] {
-    --p-editor-toolbar-background: var(--p-content-background);
+    --p-editor-toolbar-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-editor-toolbar-border-color: var(--p-content-border-color);
     --p-editor-toolbar-border-radius: var(--p-content-border-radius);
     --p-editor-toolbar-item-color: var(--p-text-muted-color);
@@ -1666,12 +1640,11 @@ THE SOFTWARE.
     --p-editor-overlay-option-padding: var(--p-list-option-padding);
 }
 :root {
-    --p-fieldset-padding: 0 1rem 1rem 1rem;
+    --p-fieldset-padding: .625rem 1rem 1rem 1rem;
     --p-fieldset-legend-border-width: 1px;
-    --p-fieldset-legend-border-color: transparent;
-    --p-fieldset-legend-padding: .375rem .625rem;
+    --p-fieldset-legend-padding: .5rem .75rem;
     --p-fieldset-legend-gap: .5rem;
-    --p-fieldset-legend-font-weight: 600;
+    --p-fieldset-legend-font-weight: 700;
     --p-fieldset-content-padding: 0;
 }
 :root,[data-p-scope] {
@@ -1680,11 +1653,12 @@ THE SOFTWARE.
     --p-fieldset-border-radius: var(--p-content-border-radius);
     --p-fieldset-color: var(--p-content-color);
     --p-fieldset-transition-duration: var(--p-transition-duration);
-    --p-fieldset-legend-background: var(--p-content-background);
-    --p-fieldset-legend-hover-background: var(--p-content-hover-background);
-    --p-fieldset-legend-color: var(--p-content-color);
-    --p-fieldset-legend-hover-color: var(--p-content-hover-color);
+    --p-fieldset-legend-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-fieldset-legend-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-fieldset-legend-color: var(--p-text-color);
+    --p-fieldset-legend-hover-color: var(--p-text-hover-color);
     --p-fieldset-legend-border-radius: var(--p-content-border-radius);
+    --p-fieldset-legend-border-color: var(--p-content-border-color);
     --p-fieldset-legend-font-size: var(--p-typography-font-size);
     --p-fieldset-legend-focus-ring-width: var(--p-focus-ring-width);
     --p-fieldset-legend-focus-ring-style: var(--p-focus-ring-style);
@@ -1697,14 +1671,12 @@ THE SOFTWARE.
     --p-fieldset-toggle-collapsed-icon: var(--p-icon-plus);
 }
 :root {
-    --p-fileupload-header-background: transparent;
+    --p-fileupload-header-border-width: 0 0 1px 0;
     --p-fileupload-header-padding: 1rem;
-    --p-fileupload-header-border-color: unset;
-    --p-fileupload-header-border-width: 0;
-    --p-fileupload-header-border-radius: 0;
+    --p-fileupload-header-border-radius: 5px 5px 0 0;
     --p-fileupload-header-gap: .5rem;
-    --p-fileupload-content-padding: 0 1rem 1rem 1rem;
-    --p-fileupload-content-gap: .875rem;
+    --p-fileupload-content-padding: 1rem;
+    --p-fileupload-content-gap: 1rem;
     --p-fileupload-file-padding: .875rem;
     --p-fileupload-progressbar-height: .25rem;
     --p-fileupload-basic-gap: .5rem;
@@ -1716,14 +1688,16 @@ THE SOFTWARE.
     --p-fileupload-color: var(--p-content-color);
     --p-fileupload-border-radius: var(--p-content-border-radius);
     --p-fileupload-transition-duration: var(--p-transition-duration);
+    --p-fileupload-header-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-fileupload-header-color: var(--p-text-color);
+    --p-fileupload-header-border-color: var(--p-content-border-color);
     --p-fileupload-file-border-color: var(--p-content-border-color);
     --p-fileupload-file-name-color: var(--p-text-color);
     --p-fileupload-file-name-font-weight: var(--p-typography-font-weight);
     --p-fileupload-file-name-font-size: var(--p-typography-font-size);
     --p-fileupload-file-size-color: var(--p-text-muted-color);
     --p-fileupload-file-size-font-weight: var(--p-typography-font-weight);
-    --p-fileupload-file-size-font-size: calc(var(--p-typography-font-size) * 6 / 7);
+    --p-fileupload-file-size-font-size: calc(var(--p-typography-font-size) * 5 / 7);
     --p-fileupload-drag-overlay-background: color-mix(in srgb, var(--p-message-success-background), transparent 20%);
     --p-fileupload-drag-overlay-border-color: var(--p-message-success-color);
     --p-fileupload-drag-overlay-color: var(--p-message-success-color);
@@ -1737,9 +1711,10 @@ THE SOFTWARE.
 }
 :root {
     --p-floatlabel-transition-duration: .2s;
+    --p-floatlabel-font-weight: 500;
     --p-floatlabel-active-font-weight: 400;
-    --p-floatlabel-over-active-top: -1.125rem;
-    --p-floatlabel-in-input-padding-top: 1.125rem;
+    --p-floatlabel-over-active-top: -1.25rem;
+    --p-floatlabel-in-input-padding-top: 1.625rem;
     --p-floatlabel-on-active-padding: 0 .125rem;
 }
 :root,[data-p-scope] {
@@ -1747,7 +1722,6 @@ THE SOFTWARE.
     --p-floatlabel-focus-color: var(--p-form-field-float-label-focus-color);
     --p-floatlabel-active-color: var(--p-form-field-float-label-active-color);
     --p-floatlabel-invalid-color: var(--p-form-field-float-label-invalid-color);
-    --p-floatlabel-font-weight: var(--p-form-field-font-weight);
     --p-floatlabel-font-size: var(--p-form-field-font-size);
     --p-floatlabel-active-font-size: calc(var(--p-typography-font-size) * 5 / 7);
     --p-floatlabel-on-active-background: var(--p-form-field-background);
@@ -1763,9 +1737,9 @@ THE SOFTWARE.
     --p-galleria-border-width: 1px;
     --p-galleria-nav-button-background: rgba(255, 255, 255, .1);
     --p-galleria-nav-button-hover-background: rgba(255, 255, 255, .2);
-    --p-galleria-nav-button-gutter: .5rem;
-    --p-galleria-nav-button-prev-border-radius: 50%;
-    --p-galleria-nav-button-next-border-radius: 50%;
+    --p-galleria-nav-button-gutter: 0px;
+    --p-galleria-nav-button-prev-border-radius: 0 12px 12px 0;
+    --p-galleria-nav-button-next-border-radius: 12px 0 0 12px;
     --p-galleria-thumbnails-content-padding: .875rem .25rem;
     --p-galleria-thumbnail-nav-button-gutter: .5rem;
     --p-galleria-caption-background: rgba(0, 0, 0, .5);
@@ -1798,27 +1772,27 @@ THE SOFTWARE.
     --p-galleria-nav-button-focus-ring-offset: var(--p-focus-ring-offset);
     --p-galleria-nav-button-focus-ring-shadow: var(--p-focus-ring-shadow);
     --p-galleria-nav-icon-size: calc(var(--p-icon-size) * 10 / 7);
-    --p-galleria-thumbnails-content-background: var(--p-content-background);
+    --p-galleria-thumbnails-content-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-galleria-thumbnail-nav-button-size: calc(var(--p-typography-font-size) * 2);
     --p-galleria-thumbnail-nav-button-border-radius: var(--p-content-border-radius);
-    --p-galleria-thumbnail-nav-button-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
-    --p-galleria-thumbnail-nav-button-color: light-dark(var(--p-surface-600), var(--p-surface-400));
-    --p-galleria-thumbnail-nav-button-hover-color: light-dark(var(--p-surface-700), var(--p-surface-0));
     --p-galleria-thumbnail-nav-button-focus-ring-width: var(--p-focus-ring-width);
     --p-galleria-thumbnail-nav-button-focus-ring-style: var(--p-focus-ring-style);
     --p-galleria-thumbnail-nav-button-focus-ring-color: var(--p-focus-ring-color);
     --p-galleria-thumbnail-nav-button-focus-ring-offset: var(--p-focus-ring-offset);
     --p-galleria-thumbnail-nav-button-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-galleria-thumbnail-nav-button-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-galleria-thumbnail-nav-button-color: light-dark(var(--p-surface-600), var(--p-surface-400));
+    --p-galleria-thumbnail-nav-button-hover-color: light-dark(var(--p-surface-700), var(--p-surface-0));
     --p-galleria-thumbnail-nav-button-icon-size: var(--p-icon-size);
     --p-galleria-caption-color: var(--p-surface-100);
-    --p-galleria-indicator-button-background: light-dark(var(--p-surface-200), var(--p-surface-700));
-    --p-galleria-indicator-button-hover-background: light-dark(var(--p-surface-300), var(--p-surface-600));
     --p-galleria-indicator-button-active-background: var(--p-primary-color);
     --p-galleria-indicator-button-focus-ring-width: var(--p-focus-ring-width);
     --p-galleria-indicator-button-focus-ring-style: var(--p-focus-ring-style);
     --p-galleria-indicator-button-focus-ring-color: var(--p-focus-ring-color);
     --p-galleria-indicator-button-focus-ring-offset: var(--p-focus-ring-offset);
     --p-galleria-indicator-button-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-galleria-indicator-button-background: light-dark(var(--p-surface-200), var(--p-surface-700));
+    --p-galleria-indicator-button-hover-background: light-dark(var(--p-surface-300), var(--p-surface-600));
     --p-galleria-close-button-size: calc(var(--p-typography-font-size) * 3);
     --p-galleria-close-icon: var(--p-icon-close);
     --p-galleria-close-button-color: var(--p-surface-50);
@@ -1930,11 +1904,11 @@ THE SOFTWARE.
     --p-inputchips-padding-y: var(--p-form-field-padding-y);
 }
 :root {
-    --p-inputgroup-addon-padding: 0 .5rem;
-    --p-inputgroup-addon-min-width: 2.25rem;
+    --p-inputgroup-addon-padding: .5rem .5rem;
+    --p-inputgroup-addon-min-width: 2.375rem;
 }
 :root,[data-p-scope] {
-    --p-inputgroup-addon-background: var(--p-form-field-background);
+    --p-inputgroup-addon-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-inputgroup-addon-filled-background: var(--p-inputgroup-addon-background);
     --p-inputgroup-addon-border-color: var(--p-form-field-border-color);
     --p-inputgroup-addon-color: var(--p-text-muted-color);
@@ -1943,20 +1917,20 @@ THE SOFTWARE.
     --p-inputgroup-addon-font-size: var(--p-form-field-font-size);
 }
 :root {
-    --p-inputnumber-button-width: 2.25rem;
-    --p-inputnumber-button-background: transparent;
+    --p-inputnumber-button-width: 2.5rem;
 }
 :root,[data-p-scope] {
     --p-inputnumber-transition-duration: var(--p-transition-duration);
     --p-inputnumber-button-border-radius: var(--p-form-field-border-radius);
-    --p-inputnumber-button-hover-background: light-dark(var(--p-surface-100), var(--p-surface-800));
-    --p-inputnumber-button-active-background: light-dark(var(--p-surface-200), var(--p-surface-700));
+    --p-inputnumber-button-background: light-dark(var(--p-surface-100), var(--p-surface-800));
+    --p-inputnumber-button-hover-background: light-dark(var(--p-surface-200), var(--p-surface-700));
+    --p-inputnumber-button-active-background: light-dark(var(--p-surface-300), var(--p-surface-500));
     --p-inputnumber-button-border-color: var(--p-form-field-border-color);
     --p-inputnumber-button-hover-border-color: var(--p-form-field-border-color);
     --p-inputnumber-button-active-border-color: var(--p-form-field-border-color);
-    --p-inputnumber-button-color: var(--p-surface-400);
-    --p-inputnumber-button-hover-color: light-dark(var(--p-surface-500), var(--p-surface-300));
-    --p-inputnumber-button-active-color: light-dark(var(--p-surface-600), var(--p-surface-200));
+    --p-inputnumber-button-color: light-dark(var(--p-surface-600), var(--p-surface-300));
+    --p-inputnumber-button-hover-color: light-dark(var(--p-surface-700), var(--p-surface-200));
+    --p-inputnumber-button-active-color: light-dark(var(--p-surface-800), var(--p-surface-100));
     --p-inputnumber-increment-icon: var(--p-icon-up);
     --p-inputnumber-decrement-icon: var(--p-icon-down);
 }
@@ -1970,13 +1944,13 @@ THE SOFTWARE.
     --p-inputotp-separator-color: var(--p-text-muted-color);
 }
 :root {
-    --p-inputphone-country-background: transparent;
     --p-inputphone-country-gap: .375rem;
     --p-inputphone-filter-gap: .5rem;
     --p-inputphone-list-max-height: 15rem;
 }
 :root,[data-p-scope] {
-    --p-inputphone-country-hover-background: light-dark(var(--p-surface-100), var(--p-surface-800));
+    --p-inputphone-country-background: var(--p-inputgroup-addon-background);
+    --p-inputphone-country-hover-background: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-inputphone-country-color: var(--p-form-field-color);
     --p-inputphone-separator-color: var(--p-inputtext-border-color);
     --p-inputphone-dial-code-color: var(--p-text-muted-color);
@@ -2083,13 +2057,13 @@ THE SOFTWARE.
 }
 :root {
     --p-label-font-weight: 500;
+    --p-label-disabled-opacity: .5;
     --p-label-required-indicator-color: currentColor;
     --p-label-required-indicator-gap: .25rem;
 }
 :root,[data-p-scope] {
     --p-label-font-size: var(--p-typography-font-size);
     --p-label-text-color: var(--p-text-color);
-    --p-label-disabled-opacity: var(--p-disabled-opacity);
     --p-label-invalid-color: var(--p-form-field-invalid-border-color);
 }
 :root {
@@ -2117,8 +2091,8 @@ THE SOFTWARE.
     --p-lifecycle-score-100-border-color: var(--p-message-success-border-color);
 }
 :root {
-    --p-listbox-checkmark-gutter-end: .25rem;
-    --p-listbox-checkmark-gutter-start: -.25rem;
+    --p-listbox-checkmark-gutter-end: .5rem;
+    --p-listbox-checkmark-gutter-start: -.5rem;
 }
 :root,[data-p-scope] {
     --p-listbox-background: var(--p-form-field-background);
@@ -2195,18 +2169,19 @@ THE SOFTWARE.
     --p-log-button-size: var(--p-button-icon-only-width);
 }
 :root {
-    --p-megamenu-horizontal-orientation-padding: .375rem .625rem;
+    --p-megamenu-border-color: transparent;
+    --p-megamenu-horizontal-orientation-padding: .625rem .875rem;
     --p-megamenu-horizontal-orientation-gap: .5rem;
+    --p-megamenu-base-item-padding: .625rem .875rem;
     --p-megamenu-overlay-padding: 0;
     --p-megamenu-overlay-gap: .5rem;
 }
 :root,[data-p-scope] {
-    --p-megamenu-background: var(--p-content-background);
-    --p-megamenu-border-color: var(--p-content-border-color);
+    --p-megamenu-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-megamenu-border-radius: var(--p-content-border-radius);
     --p-megamenu-color: var(--p-content-color);
     --p-megamenu-vertical-orientation-gap: var(--p-navigation-list-gap);
-    --p-megamenu-transition-duration: var(--p-navigation-item-transition-duration);
+    --p-megamenu-transition-duration: var(--p-transition-duration);
     --p-megamenu-base-item-border-radius: var(--p-content-border-radius);
     --p-megamenu-item-focus-background: var(--p-navigation-item-focus-background);
     --p-megamenu-item-active-background: var(--p-navigation-item-active-background);
@@ -2238,7 +2213,6 @@ THE SOFTWARE.
 }
 :root,[data-p-scope],[data-p-density] {
     --p-megamenu-vertical-orientation-padding: var(--p-navigation-list-padding);
-    --p-megamenu-base-item-padding: var(--p-navigation-item-padding);
     --p-megamenu-item-padding: var(--p-navigation-item-padding);
     --p-megamenu-item-gap: var(--p-navigation-item-gap);
     --p-megamenu-submenu-padding: var(--p-navigation-list-padding);
@@ -2280,15 +2254,16 @@ THE SOFTWARE.
     --p-menu-submenu-label-padding: var(--p-navigation-submenu-label-padding);
 }
 :root {
+    --p-menubar-border-color: transparent;
     --p-menubar-gap: .5rem;
-    --p-menubar-padding: .375rem .625rem;
+    --p-menubar-padding: .625rem .875rem;
+    --p-menubar-base-item-padding: .625rem .875rem;
 }
 :root,[data-p-scope] {
-    --p-menubar-background: var(--p-content-background);
-    --p-menubar-border-color: var(--p-content-border-color);
+    --p-menubar-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-menubar-border-radius: var(--p-content-border-radius);
     --p-menubar-color: var(--p-content-color);
-    --p-menubar-transition-duration: var(--p-navigation-item-transition-duration);
+    --p-menubar-transition-duration: var(--p-transition-duration);
     --p-menubar-base-item-border-radius: var(--p-content-border-radius);
     --p-menubar-item-focus-background: var(--p-navigation-item-focus-background);
     --p-menubar-item-active-background: var(--p-navigation-item-active-background);
@@ -2315,7 +2290,6 @@ THE SOFTWARE.
     --p-menubar-submenu-icon: var(--p-icon-dropdown);
 }
 :root,[data-p-scope],[data-p-density] {
-    --p-menubar-base-item-padding: var(--p-navigation-item-padding);
     --p-menubar-item-padding: var(--p-navigation-item-padding);
     --p-menubar-item-gap: var(--p-navigation-item-gap);
     --p-menubar-submenu-padding: var(--p-navigation-list-padding);
@@ -2323,19 +2297,25 @@ THE SOFTWARE.
 :root {
     --p-message-enter-offset: -.25rem;
     --p-message-border-width: 1px;
-    --p-message-content-padding: .375rem .625rem;
+    --p-message-content-padding: .625rem .875rem;
     --p-message-content-gap: .5rem;
-    --p-message-content-lg-padding: .5rem .75rem;
+    --p-message-content-lg-padding: .625rem .75rem;
     --p-message-text-font-weight: 500;
     --p-message-close-button-border-radius: 50%;
-    --p-message-info-close-button-focus-ring-shadow: none;
-    --p-message-success-close-button-focus-ring-shadow: none;
-    --p-message-warn-close-button-focus-ring-shadow: none;
-    --p-message-error-close-button-focus-ring-shadow: none;
-    --p-message-content-sm-padding: .25rem .5rem;
-    --p-message-contrast-close-button-focus-ring-shadow: none;
+    --p-message-info-border-color: transparent;
+    --p-message-info-shadow: none;
+    --p-message-success-border-color: transparent;
+    --p-message-success-shadow: none;
+    --p-message-warn-border-color: transparent;
+    --p-message-warn-shadow: none;
+    --p-message-error-border-color: transparent;
+    --p-message-error-shadow: none;
+    --p-message-content-sm-padding: .5rem .5rem;
+    --p-message-contrast-border-color: transparent;
+    --p-message-contrast-shadow: none;
     --p-message-outlined-border-width: 1px;
-    --p-message-secondary-close-button-focus-ring-shadow: none;
+    --p-message-secondary-border-color: transparent;
+    --p-message-secondary-shadow: none;
     --p-message-simple-content-padding: 0;
 }
 :root,[data-p-scope] {
@@ -2343,40 +2323,36 @@ THE SOFTWARE.
     --p-message-enter-duration: var(--p-transition-duration);
     --p-message-transition-duration: var(--p-transition-duration);
     --p-message-text-font-size: var(--p-typography-font-size);
-    --p-message-icon-size: calc(var(--p-icon-size) * 8 / 7);
-    --p-message-icon-lg-size: calc(var(--p-icon-size) * 9 / 7);
-    --p-message-close-button-width: calc(var(--p-typography-font-size) * 12 / 7);
-    --p-message-close-button-height: calc(var(--p-typography-font-size) * 12 / 7);
+    --p-message-icon-size: calc(var(--p-icon-size) * 9 / 7);
+    --p-message-icon-lg-size: calc(var(--p-icon-size) * 10 / 7);
+    --p-message-close-button-width: calc(var(--p-typography-font-size) * 2);
+    --p-message-close-button-height: calc(var(--p-typography-font-size) * 2);
     --p-message-close-button-focus-ring-width: var(--p-focus-ring-width);
     --p-message-close-button-focus-ring-style: var(--p-focus-ring-style);
     --p-message-close-button-focus-ring-offset: var(--p-focus-ring-offset);
     --p-message-close-icon-size: var(--p-icon-size);
     --p-message-info-background: light-dark(color-mix(in srgb, var(--p-blue-50), transparent 5%), color-mix(in srgb, var(--p-blue-500), transparent 84%));
-    --p-message-info-border-color: light-dark(var(--p-blue-200), color-mix(in srgb, var(--p-blue-700), transparent 64%));
     --p-message-info-color: light-dark(var(--p-blue-700), var(--p-blue-400));
-    --p-message-info-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-blue-500), transparent 96%);
     --p-message-info-close-button-hover-background: light-dark(var(--p-blue-100), rgba(255, 255, 255, .05));
-    --p-message-info-close-button-focus-ring-color: light-dark(var(--p-blue-600), var(--p-blue-500));
+    --p-message-info-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-message-info-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-blue-200), color-mix(in srgb, var(--p-blue-500), transparent 80%));
     --p-message-info-simple-color: light-dark(var(--p-blue-700), var(--p-blue-400));
     --p-message-success-background: light-dark(color-mix(in srgb, var(--p-green-50), transparent 5%), color-mix(in srgb, var(--p-green-500), transparent 84%));
-    --p-message-success-border-color: light-dark(var(--p-green-200), color-mix(in srgb, var(--p-green-700), transparent 64%));
     --p-message-success-color: light-dark(var(--p-green-700), var(--p-green-400));
-    --p-message-success-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-green-500), transparent 96%);
     --p-message-success-close-button-hover-background: light-dark(var(--p-green-100), rgba(255, 255, 255, .05));
-    --p-message-success-close-button-focus-ring-color: light-dark(var(--p-green-600), var(--p-green-500));
-    --p-message-warn-background: light-dark(color-mix(in srgb, var(--p-yellow-50), transparent 5%), color-mix(in srgb, var(--p-yellow-500), transparent 84%));
-    --p-message-warn-border-color: light-dark(var(--p-yellow-200), color-mix(in srgb, var(--p-yellow-700), transparent 64%));
+    --p-message-success-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-message-success-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-green-200), color-mix(in srgb, var(--p-green-500), transparent 80%));
+    --p-message-warn-background: light-dark(color-mix(in srgb,var(--p-yellow-50), transparent 5%), color-mix(in srgb, var(--p-yellow-500), transparent 84%));
     --p-message-warn-color: light-dark(var(--p-yellow-800), var(--p-yellow-400));
-    --p-message-warn-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-yellow-500), transparent 96%);
     --p-message-warn-close-button-hover-background: light-dark(var(--p-yellow-100), rgba(255, 255, 255, .05));
-    --p-message-warn-close-button-focus-ring-color: light-dark(var(--p-yellow-600), var(--p-yellow-500));
+    --p-message-warn-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-message-warn-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-yellow-200), color-mix(in srgb, var(--p-yellow-500), transparent 80%));
     --p-message-warn-simple-color: light-dark(var(--p-yellow-800), var(--p-yellow-400));
     --p-message-error-background: light-dark(color-mix(in srgb, var(--p-red-50), transparent 5%), color-mix(in srgb, var(--p-red-500), transparent 84%));
-    --p-message-error-border-color: light-dark(var(--p-red-200), color-mix(in srgb, var(--p-red-700), transparent 64%));
     --p-message-error-color: light-dark(var(--p-red-700), var(--p-red-400));
-    --p-message-error-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-red-500), transparent 96%);
     --p-message-error-close-button-hover-background: light-dark(var(--p-red-100), rgba(255, 255, 255, .05));
-    --p-message-error-close-button-focus-ring-color: light-dark(var(--p-red-600), var(--p-red-500));
+    --p-message-error-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-message-error-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-red-200), color-mix(in srgb, var(--p-red-500), transparent 80%));
     --p-message-error-outlined-border-color: light-dark(var(--p-red-600), var(--p-red-500));
     --p-message-error-simple-color: light-dark(var(--p-red-700), var(--p-red-400));
     --p-message-summary-font-weight: var(--p-message-text-font-weight);
@@ -2402,26 +2378,24 @@ THE SOFTWARE.
     --p-message-close-icon-lg-size: calc(var(--p-icon-size) * 8 / 7);
     --p-message-close-icon-sm-size: calc(var(--p-icon-size) * 6 / 7);
     --p-message-contrast-background: light-dark(var(--p-surface-900), var(--p-surface-0));
-    --p-message-contrast-border-color: light-dark(var(--p-surface-950), var(--p-surface-100));
-    --p-message-contrast-close-button-focus-ring-color: light-dark(var(--p-surface-50), var(--p-surface-950));
+    --p-message-contrast-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-message-contrast-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-surface-400), color-mix(in srgb, var(--p-surface-950), transparent 80%));
     --p-message-contrast-close-button-hover-background: light-dark(var(--p-surface-800), var(--p-surface-100));
     --p-message-contrast-color: light-dark(var(--p-surface-50), var(--p-surface-950));
-    --p-message-contrast-outlined-border-color: light-dark(var(--p-surface-950), var(--p-surface-0));
-    --p-message-contrast-outlined-color: light-dark(var(--p-surface-950), var(--p-surface-0));
-    --p-message-contrast-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-surface-950), transparent 96%);
-    --p-message-contrast-simple-color: light-dark(var(--p-surface-950), var(--p-surface-0));
+    --p-message-contrast-outlined-border-color: light-dark(var(--p-surface-900), var(--p-surface-0));
+    --p-message-contrast-outlined-color: light-dark(var(--p-surface-900), var(--p-surface-0));
+    --p-message-contrast-simple-color: light-dark(var(--p-surface-900), var(--p-surface-0));
     --p-message-error-outlined-color: light-dark(var(--p-red-700), var(--p-red-400));
     --p-message-icon-sm-size: var(--p-icon-size);
     --p-message-info-outlined-border-color: light-dark(var(--p-blue-600), var(--p-blue-500));
     --p-message-info-outlined-color: light-dark(var(--p-blue-700), var(--p-blue-400));
     --p-message-secondary-background: light-dark(var(--p-surface-100), var(--p-surface-800));
-    --p-message-secondary-border-color: light-dark(var(--p-surface-200), var(--p-surface-700));
-    --p-message-secondary-close-button-focus-ring-color: light-dark(var(--p-surface-600), var(--p-surface-300));
+    --p-message-secondary-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-message-secondary-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-surface-200), color-mix(in srgb, var(--p-surface-300), transparent 80%));
     --p-message-secondary-close-button-hover-background: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-message-secondary-color: light-dark(var(--p-surface-600), var(--p-surface-300));
     --p-message-secondary-outlined-border-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-message-secondary-outlined-color: light-dark(var(--p-surface-500), var(--p-surface-400));
-    --p-message-secondary-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-surface-500), transparent 96%);
     --p-message-secondary-simple-color: light-dark(var(--p-surface-500), var(--p-surface-400));
     --p-message-success-outlined-border-color: light-dark(var(--p-green-600), var(--p-green-500));
     --p-message-success-outlined-color: light-dark(var(--p-green-700), var(--p-green-400));
@@ -2452,9 +2426,6 @@ THE SOFTWARE.
 }
 :root {
     --p-multiselect-dropdown-width: 2.25rem;
-    --p-multiselect-list-header-padding: .5rem .5rem .125rem .875rem;
-    --p-multiselect-option-selected-background: transparent;
-    --p-multiselect-option-selected-focus-background: transparent;
     --p-multiselect-option-gap: .5rem;
 }
 :root,[data-p-scope] {
@@ -2491,10 +2462,12 @@ THE SOFTWARE.
     --p-multiselect-option-font-size: var(--p-list-option-font-size);
     --p-multiselect-option-font-weight: var(--p-list-option-font-weight);
     --p-multiselect-option-focus-background: var(--p-list-option-focus-background);
+    --p-multiselect-option-selected-background: var(--p-list-option-selected-background);
+    --p-multiselect-option-selected-focus-background: var(--p-list-option-selected-focus-background);
     --p-multiselect-option-color: var(--p-list-option-color);
-    --p-multiselect-option-focus-color: var(--p-list-option-color);
-    --p-multiselect-option-selected-color: var(--p-list-option-color);
-    --p-multiselect-option-selected-focus-color: var(--p-list-option-color);
+    --p-multiselect-option-focus-color: var(--p-list-option-focus-color);
+    --p-multiselect-option-selected-color: var(--p-list-option-selected-color);
+    --p-multiselect-option-selected-focus-color: var(--p-list-option-selected-focus-color);
     --p-multiselect-option-selected-font-weight: var(--p-list-option-selected-font-weight);
     --p-multiselect-option-border-radius: var(--p-list-option-border-radius);
     --p-multiselect-option-group-background: var(--p-list-option-group-background);
@@ -2517,6 +2490,7 @@ THE SOFTWARE.
     --p-multiselect-padding-x: var(--p-form-field-padding-x);
     --p-multiselect-padding-y: var(--p-form-field-padding-y);
     --p-multiselect-list-padding: var(--p-list-padding);
+    --p-multiselect-list-header-padding: var(--p-list-header-padding);
     --p-multiselect-option-padding: var(--p-list-option-padding);
     --p-multiselect-option-group-padding: var(--p-list-option-group-padding);
 }
@@ -2637,7 +2611,7 @@ THE SOFTWARE.
     --p-organizationchart-node-toggle-button-border-color: var(--p-content-border-color);
     --p-organizationchart-node-toggle-button-color: var(--p-text-muted-color);
     --p-organizationchart-node-toggle-button-hover-color: var(--p-text-color);
-    --p-organizationchart-node-toggle-button-size: calc(var(--p-typography-font-size) * 10 / 7);
+    --p-organizationchart-node-toggle-button-size: calc(var(--p-typography-font-size) * 12 / 7);
     --p-organizationchart-node-toggle-button-icon-size: calc(var(--p-icon-size) * 6 / 7);
     --p-organizationchart-connector-color: var(--p-content-border-color);
 }
@@ -2662,7 +2636,7 @@ THE SOFTWARE.
     --p-overlaypanel-close-icon: var(--p-icon-close);
 }
 :root {
-    --p-paginator-padding: .375rem .875rem;
+    --p-paginator-padding: .5rem .875rem;
     --p-paginator-gap: .25rem;
     --p-paginator-nav-button-background: transparent;
     --p-paginator-nav-button-border-radius: 50%;
@@ -2697,20 +2671,20 @@ THE SOFTWARE.
     --p-paginator-nav-button-height: calc(var(--p-paginator-nav-button-font-size) * var(--p-typography-line-height) + .9375rem);
 }
 :root {
-    --p-panel-header-background: transparent;
+    --p-panel-header-border-width: 0 0 1px 0;
     --p-panel-header-padding: 1rem;
-    --p-panel-header-border-width: 0;
-    --p-panel-header-border-radius: 0;
-    --p-panel-toggleable-header-padding: .375rem 1rem;
-    --p-panel-title-font-weight: 600;
-    --p-panel-content-padding: 0 1rem 1rem 1rem;
-    --p-panel-footer-padding: 0 1rem 1rem 1rem;
+    --p-panel-header-border-radius: 5px 5px 0 0;
+    --p-panel-toggleable-header-padding: .25rem 1rem;
+    --p-panel-title-font-weight: 700;
+    --p-panel-content-padding: 1rem;
+    --p-panel-footer-padding: 1rem;
 }
 :root,[data-p-scope] {
     --p-panel-background: var(--p-content-background);
     --p-panel-border-color: var(--p-content-border-color);
+    --p-panel-border-radius: var(--p-content-border-radius);
     --p-panel-color: var(--p-content-color);
-    --p-panel-border-radius: 14px;
+    --p-panel-header-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-panel-header-color: var(--p-text-color);
     --p-panel-header-border-color: var(--p-content-border-color);
     --p-panel-title-font-size: var(--p-typography-font-size);
@@ -2734,20 +2708,20 @@ THE SOFTWARE.
     --p-panelgrid-header-cell-padding: var(--p-datatable-header-cell-padding);
 }
 :root {
-    --p-panelmenu-gap: .5rem;
+    --p-panelmenu-gap: 0;
     --p-panelmenu-panel-border-width: 1px;
     --p-panelmenu-panel-padding: .25rem .25rem;
-    --p-panelmenu-panel-first-border-width: 1px;
-    --p-panelmenu-panel-last-border-width: 1px;
+    --p-panelmenu-panel-border-radius: 0;
+    --p-panelmenu-panel-first-border-width: 1px 1px 0 1px;
+    --p-panelmenu-panel-last-border-width: 0 1px 1px 1px;
     --p-panelmenu-item-gap: .5rem;
-    --p-panelmenu-submenu-indent: 1rem;
+    --p-panelmenu-submenu-indent: .875rem;
 }
 :root,[data-p-scope] {
-    --p-panelmenu-transition-duration: var(--p-navigation-item-transition-duration);
+    --p-panelmenu-transition-duration: var(--p-transition-duration);
     --p-panelmenu-panel-background: var(--p-content-background);
     --p-panelmenu-panel-border-color: var(--p-content-border-color);
     --p-panelmenu-panel-color: var(--p-content-color);
-    --p-panelmenu-panel-border-radius: var(--p-content-border-radius);
     --p-panelmenu-panel-first-top-border-radius: var(--p-content-border-radius);
     --p-panelmenu-panel-last-bottom-border-radius: var(--p-content-border-radius);
     --p-panelmenu-item-focus-background: var(--p-navigation-item-focus-background);
@@ -2770,8 +2744,8 @@ THE SOFTWARE.
     --p-panelmenu-item-padding: var(--p-navigation-item-padding);
 }
 :root {
-    --p-password-meter-height: .625rem;
-    --p-password-content-gap: .5rem;
+    --p-password-meter-height: .75rem;
+    --p-password-content-gap: .75rem;
 }
 :root,[data-p-scope] {
     --p-password-meter-background: var(--p-content-border-color);
@@ -2835,10 +2809,10 @@ THE SOFTWARE.
 :root,[data-p-scope] {
     --p-progressbar-background: var(--p-content-border-color);
     --p-progressbar-border-radius: var(--p-content-border-radius);
-    --p-progressbar-height: calc(var(--p-typography-font-size) * 9 / 7);
+    --p-progressbar-height: calc(var(--p-typography-font-size) * 10 / 7);
     --p-progressbar-value-background: var(--p-primary-color);
     --p-progressbar-label-color: var(--p-primary-contrast-color);
-    --p-progressbar-label-font-size: calc(var(--p-typography-font-size) * 5 / 7);
+    --p-progressbar-label-font-size: calc(var(--p-typography-font-size) * 6 / 7);
     --p-progressbar-success-value-background: var(--p-badge-success-background);
     --p-progressbar-success-label-color: var(--p-badge-success-color);
     --p-progressbar-info-value-background: var(--p-badge-info-background);
@@ -2854,8 +2828,8 @@ THE SOFTWARE.
     --p-radiobutton-label-gap: .5rem;
 }
 :root,[data-p-scope] {
-    --p-radiobutton-width: calc(var(--p-typography-font-size) * 9 / 7);
-    --p-radiobutton-height: calc(var(--p-typography-font-size) * 9 / 7);
+    --p-radiobutton-width: calc(var(--p-typography-font-size) * 10 / 7);
+    --p-radiobutton-height: calc(var(--p-typography-font-size) * 10 / 7);
     --p-radiobutton-background: var(--p-form-field-background);
     --p-radiobutton-checked-background: var(--p-primary-color);
     --p-radiobutton-checked-hover-background: var(--p-primary-hover-color);
@@ -2863,30 +2837,30 @@ THE SOFTWARE.
     --p-radiobutton-filled-background: var(--p-form-field-filled-background);
     --p-radiobutton-border-color: var(--p-form-field-border-color);
     --p-radiobutton-hover-border-color: var(--p-form-field-hover-border-color);
-    --p-radiobutton-focus-border-color: var(--p-form-field-border-color);
+    --p-radiobutton-focus-border-color: var(--p-form-field-focus-border-color);
     --p-radiobutton-checked-border-color: var(--p-primary-color);
     --p-radiobutton-checked-hover-border-color: var(--p-primary-hover-color);
     --p-radiobutton-checked-focus-border-color: var(--p-primary-color);
     --p-radiobutton-checked-disabled-border-color: var(--p-form-field-border-color);
     --p-radiobutton-invalid-border-color: var(--p-form-field-invalid-border-color);
     --p-radiobutton-shadow: var(--p-form-field-shadow);
-    --p-radiobutton-focus-ring-width: var(--p-focus-ring-width);
-    --p-radiobutton-focus-ring-style: var(--p-focus-ring-style);
-    --p-radiobutton-focus-ring-color: var(--p-focus-ring-color);
-    --p-radiobutton-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-radiobutton-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-radiobutton-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-radiobutton-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-radiobutton-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-radiobutton-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-radiobutton-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
     --p-radiobutton-state-layer-size: calc(var(--p-typography-font-size) * 20 / 7);
     --p-radiobutton-transition-duration: var(--p-form-field-transition-duration);
-    --p-radiobutton-icon-size: calc(var(--p-typography-font-size) * 5 / 7);
+    --p-radiobutton-icon-size: var(--p-typography-font-size);
     --p-radiobutton-icon-checked-color: var(--p-primary-contrast-color);
     --p-radiobutton-icon-checked-hover-color: var(--p-primary-contrast-color);
     --p-radiobutton-icon-disabled-color: var(--p-form-field-disabled-color);
-    --p-radiobutton-icon-lg-size: calc(var(--p-typography-font-size) * 6 / 7);
-    --p-radiobutton-icon-sm-size: calc(var(--p-typography-font-size) * 4 / 7);
-    --p-radiobutton-lg-height: calc(var(--p-typography-font-size) * 10 / 7);
-    --p-radiobutton-lg-width: calc(var(--p-typography-font-size) * 10 / 7);
-    --p-radiobutton-sm-height: var(--p-typography-font-size);
-    --p-radiobutton-sm-width: var(--p-typography-font-size);
+    --p-radiobutton-icon-lg-size: calc(var(--p-typography-font-size) * 9 / 7);
+    --p-radiobutton-icon-sm-size: calc(var(--p-typography-font-size) * 5 / 7);
+    --p-radiobutton-lg-height: calc(var(--p-typography-font-size) * 12 / 7);
+    --p-radiobutton-lg-width: calc(var(--p-typography-font-size) * 12 / 7);
+    --p-radiobutton-sm-height: calc(var(--p-typography-font-size) * 9 / 7);
+    --p-radiobutton-sm-width: calc(var(--p-typography-font-size) * 9 / 7);
 }
 :root {
     --p-rating-gap: .25rem;
@@ -2898,9 +2872,9 @@ THE SOFTWARE.
     --p-rating-focus-ring-color: var(--p-focus-ring-color);
     --p-rating-focus-ring-offset: var(--p-focus-ring-offset);
     --p-rating-focus-ring-shadow: var(--p-focus-ring-shadow);
-    --p-rating-icon-size: calc(var(--p-icon-size) * 5 / 4);
-    --p-rating-icon-color: var(--p-text-muted-color);
-    --p-rating-icon-hover-color: var(--p-primary-color);
+    --p-rating-icon-size: calc(var(--p-icon-size) * 9 / 7);
+    --p-rating-icon-color: var(--p-primary-color);
+    --p-rating-icon-hover-color: var(--p-primary-hover-color);
     --p-rating-icon-active-color: var(--p-primary-color);
     --p-rating-cancel-icon-color: var(--p-rating-icon-color);
     --p-rating-cancel-icon-hover-color: var(--p-form-field-invalid-border-color);
@@ -2981,12 +2955,12 @@ THE SOFTWARE.
 :root,[data-p-scope] {
     --p-scrollpanel-transition-duration: var(--p-transition-duration);
     --p-scrollpanel-bar-border-radius: var(--p-border-radius-sm);
-    --p-scrollpanel-bar-background: light-dark(var(--p-surface-100), var(--p-surface-800));
     --p-scrollpanel-bar-focus-ring-width: var(--p-focus-ring-width);
     --p-scrollpanel-bar-focus-ring-style: var(--p-focus-ring-style);
     --p-scrollpanel-bar-focus-ring-color: var(--p-focus-ring-color);
     --p-scrollpanel-bar-focus-ring-offset: var(--p-focus-ring-offset);
     --p-scrollpanel-bar-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-scrollpanel-bar-background: light-dark(var(--p-surface-200), var(--p-surface-700));
     --p-scrollpanel-background: var(--p-content-background);
     --p-scrollpanel-color: var(--p-content-color);
     --p-scrollpanel-border-color: var(--p-content-border-color);
@@ -2999,8 +2973,8 @@ THE SOFTWARE.
 }
 :root {
     --p-select-dropdown-width: 2.25rem;
-    --p-select-checkmark-gutter-end: .25rem;
-    --p-select-checkmark-gutter-start: -.25rem;
+    --p-select-checkmark-gutter-end: .5rem;
+    --p-select-checkmark-gutter-start: -.5rem;
 }
 :root,[data-p-scope] {
     --p-select-font-size: var(--p-form-field-font-size);
@@ -3152,26 +3126,26 @@ THE SOFTWARE.
     --p-slider-track-size: 3px;
     --p-slider-handle-border-radius: 50%;
     --p-slider-handle-content-border-radius: 50%;
-    --p-slider-handle-content-shadow: 0px .5px 0px 0px rgba(0, 0, 0, .08), 0px 1px 1px 0px rgba(0, 0, 0, .14);
+    --p-slider-handle-content-shadow: none;
 }
 :root,[data-p-scope] {
     --p-slider-transition-duration: var(--p-transition-duration);
     --p-slider-track-background: var(--p-content-border-color);
     --p-slider-track-border-radius: var(--p-content-border-radius);
     --p-slider-range-background: var(--p-primary-color);
-    --p-slider-handle-width: calc(var(--p-typography-font-size) * 10 / 7);
-    --p-slider-handle-height: calc(var(--p-typography-font-size) * 10 / 7);
-    --p-slider-handle-background: var(--p-content-border-color);
-    --p-slider-handle-hover-background: var(--p-form-field-hover-border-color);
+    --p-slider-handle-width: calc(var(--p-typography-font-size) * 8 / 7);
+    --p-slider-handle-height: calc(var(--p-typography-font-size) * 8 / 7);
+    --p-slider-handle-background: var(--p-primary-color);
+    --p-slider-handle-hover-background: var(--p-primary-color);
+    --p-slider-handle-content-hover-background: var(--p-primary-color);
+    --p-slider-handle-content-width: calc(var(--p-typography-font-size) * 6 / 7);
+    --p-slider-handle-content-height: calc(var(--p-typography-font-size) * 6 / 7);
     --p-slider-handle-content-background: light-dark(var(--p-surface-0), var(--p-surface-950));
-    --p-slider-handle-content-hover-background: var(--p-content-background);
-    --p-slider-handle-content-width: calc(var(--p-typography-font-size) * 8 / 7);
-    --p-slider-handle-content-height: calc(var(--p-typography-font-size) * 8 / 7);
-    --p-slider-handle-focus-ring-width: var(--p-focus-ring-width);
-    --p-slider-handle-focus-ring-style: var(--p-focus-ring-style);
-    --p-slider-handle-focus-ring-color: var(--p-focus-ring-color);
-    --p-slider-handle-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-slider-handle-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-slider-handle-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-slider-handle-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-slider-handle-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-slider-handle-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-slider-handle-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
 }
 :root {
     --p-speeddial-gap: .5rem;
@@ -3185,7 +3159,7 @@ THE SOFTWARE.
     --p-speeddial-show-icon: var(--p-icon-plus);
 }
 :root {
-    --p-splitbutton-rounded-border-radius: 2rem;
+    --p-splitbutton-rounded-border-radius: 1.75rem;
     --p-splitbutton-raised-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
 }
 :root,[data-p-scope] {
@@ -3195,7 +3169,6 @@ THE SOFTWARE.
 }
 :root {
     --p-splitter-handle-size: 24px;
-    --p-splitter-handle-background: transparent;
 }
 :root,[data-p-scope] {
     --p-splitter-background: var(--p-content-background);
@@ -3203,6 +3176,7 @@ THE SOFTWARE.
     --p-splitter-color: var(--p-content-color);
     --p-splitter-transition-duration: var(--p-transition-duration);
     --p-splitter-gutter-background: var(--p-content-border-color);
+    --p-splitter-handle-background: light-dark(var(--p-surface-400), var(--p-surface-600));
     --p-splitter-handle-border-radius: var(--p-content-border-radius);
     --p-splitter-handle-focus-ring-width: var(--p-focus-ring-width);
     --p-splitter-handle-focus-ring-style: var(--p-focus-ring-style);
@@ -3234,7 +3208,7 @@ THE SOFTWARE.
     --p-steps-item-label-font-weight: 500;
     --p-steps-item-number-font-weight: 500;
     --p-steps-item-number-border-radius: 50%;
-    --p-steps-item-number-shadow: 0px .5px 0px 0px rgba(0, 0, 0, .06), 0px 1px 1px 0px rgba(0, 0, 0, .12);
+    --p-steps-item-number-shadow: none;
 }
 :root,[data-p-scope] {
     --p-steps-transition-duration: var(--p-transition-duration);
@@ -3248,24 +3222,23 @@ THE SOFTWARE.
     --p-steps-item-label-color: var(--p-text-muted-color);
     --p-steps-item-label-active-color: var(--p-primary-color);
     --p-steps-item-number-background: var(--p-content-background);
-    --p-steps-item-number-active-background: var(--p-content-background);
+    --p-steps-item-number-active-background: var(--p-primary-color);
     --p-steps-item-number-border-color: var(--p-content-border-color);
-    --p-steps-item-number-active-border-color: var(--p-content-border-color);
+    --p-steps-item-number-active-border-color: var(--p-primary-color);
     --p-steps-item-number-color: var(--p-text-muted-color);
-    --p-steps-item-number-active-color: var(--p-primary-color);
+    --p-steps-item-number-active-color: var(--p-primary-contrast-color);
     --p-steps-item-number-size: calc(var(--p-typography-font-size) * 16 / 7);
-    --p-steps-item-number-font-size: calc(var(--p-typography-font-size) * 1.306);
+    --p-steps-item-number-font-size: calc(var(--p-typography-font-size) * 8 / 7);
 }
 :root,[data-p-scope] {
     --p-sticky-shadow: var(--p-overlay-navigation-shadow);
 }
 :root {
-    --p-tabmenu-tablist-border-width: 0 0 1px 0;
-    --p-tabmenu-item-background: transparent;
-    --p-tabmenu-item-hover-background: transparent;
-    --p-tabmenu-item-active-background: transparent;
-    --p-tabmenu-item-border-width: 0 0 1px 0;
-    --p-tabmenu-item-padding: 1rem 1.125rem;
+    --p-tabmenu-tablist-border-width: 0;
+    --p-tabmenu-item-border-width: 2px 0 0 0;
+    --p-tabmenu-item-border-color: transparent;
+    --p-tabmenu-item-hover-border-color: transparent;
+    --p-tabmenu-item-padding: .875rem 1.125rem;
     --p-tabmenu-item-font-weight: 600;
     --p-tabmenu-item-gap: .5rem;
 }
@@ -3273,8 +3246,9 @@ THE SOFTWARE.
     --p-tabmenu-transition-duration: var(--p-transition-duration);
     --p-tabmenu-tablist-background: var(--p-content-background);
     --p-tabmenu-tablist-border-color: var(--p-content-border-color);
-    --p-tabmenu-item-border-color: var(--p-content-border-color);
-    --p-tabmenu-item-hover-border-color: var(--p-content-border-color);
+    --p-tabmenu-item-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-tabmenu-item-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-tabmenu-item-active-background: light-dark(var(--p-surface-0), var(--p-surface-900));
     --p-tabmenu-item-active-border-color: var(--p-primary-color);
     --p-tabmenu-item-color: var(--p-text-muted-color);
     --p-tabmenu-item-hover-color: var(--p-text-color);
@@ -3289,29 +3263,28 @@ THE SOFTWARE.
     --p-tabmenu-item-icon-active-color: var(--p-primary-color);
 }
 :root {
-    --p-tabs-tablist-border-width: 0 0 1px 0;
-    --p-tabs-tab-background: transparent;
-    --p-tabs-tab-hover-background: transparent;
-    --p-tabs-tab-active-background: transparent;
-    --p-tabs-tab-border-width: 0;
+    --p-tabs-tablist-border-width: 0;
+    --p-tabs-tab-border-width: 2px 0 0 0;
     --p-tabs-tab-border-color: transparent;
     --p-tabs-tab-hover-border-color: transparent;
-    --p-tabs-tab-active-border-color: transparent;
-    --p-tabs-tab-padding: .875rem 1rem;
-    --p-tabs-tab-font-weight: 600;
+    --p-tabs-tab-padding: .875rem 1.125rem;
+    --p-tabs-tab-font-weight: 700;
     --p-tabs-tab-margin: 0;
     --p-tabs-tab-gap: .5rem;
-    --p-tabs-tab-focus-ring-offset: -1px;
     --p-tabs-tabpanel-padding: .75rem 1rem 1rem 1rem;
     --p-tabs-nav-button-width: 2.25rem;
-    --p-tabs-nav-button-focus-ring-offset: -1px;
-    --p-tabs-active-bar-height: 1px;
+    --p-tabs-active-bar-height: 0;
     --p-tabs-active-bar-bottom: 0;
+    --p-tabs-active-bar-background: transparent;
 }
 :root,[data-p-scope] {
     --p-tabs-transition-duration: var(--p-transition-duration);
     --p-tabs-tablist-background: var(--p-content-background);
     --p-tabs-tablist-border-color: var(--p-content-border-color);
+    --p-tabs-tab-background: light-dark(var(--p-surface-100), var(--p-surface-800));
+    --p-tabs-tab-hover-background: light-dark(var(--p-surface-200), var(--p-surface-700));
+    --p-tabs-tab-active-background: light-dark(var(--p-surface-0), var(--p-surface-900));
+    --p-tabs-tab-active-border-color: var(--p-primary-color);
     --p-tabs-tab-color: var(--p-text-muted-color);
     --p-tabs-tab-hover-color: var(--p-text-color);
     --p-tabs-tab-active-color: var(--p-primary-color);
@@ -3319,23 +3292,24 @@ THE SOFTWARE.
     --p-tabs-tab-focus-ring-width: var(--p-focus-ring-width);
     --p-tabs-tab-focus-ring-style: var(--p-focus-ring-style);
     --p-tabs-tab-focus-ring-color: var(--p-focus-ring-color);
-    --p-tabs-tab-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-tabs-tab-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-tabs-tab-focus-ring-shadow: inset var(--p-focus-ring-shadow);
     --p-tabs-tabpanel-background: var(--p-content-background);
     --p-tabs-tabpanel-color: var(--p-content-color);
     --p-tabs-tabpanel-focus-ring-width: var(--p-focus-ring-width);
     --p-tabs-tabpanel-focus-ring-style: var(--p-focus-ring-style);
     --p-tabs-tabpanel-focus-ring-color: var(--p-focus-ring-color);
     --p-tabs-tabpanel-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-tabs-tabpanel-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-tabs-tabpanel-focus-ring-shadow: inset var(--p-focus-ring-shadow);
     --p-tabs-nav-button-background: var(--p-content-background);
     --p-tabs-nav-button-color: var(--p-text-muted-color);
     --p-tabs-nav-button-hover-color: var(--p-text-color);
-    --p-tabs-nav-button-shadow: 0px 0px 10px 50px light-dark(rgba(255, 255, 255, .6), color-mix(in srgb, var(--p-content-background), transparent 50%));
     --p-tabs-nav-button-focus-ring-width: var(--p-focus-ring-width);
     --p-tabs-nav-button-focus-ring-style: var(--p-focus-ring-style);
     --p-tabs-nav-button-focus-ring-color: var(--p-focus-ring-color);
-    --p-tabs-nav-button-focus-ring-shadow: var(--p-focus-ring-shadow);
-    --p-tabs-active-bar-background: var(--p-primary-color);
+    --p-tabs-nav-button-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-tabs-nav-button-focus-ring-shadow: inset var(--p-focus-ring-shadow);
+    --p-tabs-nav-button-shadow: 0px 0px 10px 50px light-dark(rgba(255, 255, 255, .6), color-mix(in srgb, var(--p-content-background), transparent 50%));
     --p-tabs-tab-invalid-color: var(--p-message-error-simple-color);
     --p-tabs-tab-invalid-border-color: var(--p-form-field-invalid-border-color);
     --p-tabs-active-bar-invalid-background: var(--p-message-error-simple-color);
@@ -3346,7 +3320,7 @@ THE SOFTWARE.
 }
 :root {
     --p-tag-font-weight: 700;
-    --p-tag-padding: .125rem .375rem;
+    --p-tag-padding: .25rem .5rem;
     --p-tag-gap: .25rem;
     --p-tag-outlined-background: transparent;
     --p-tag-outlined-border-width: 1px;
@@ -3356,34 +3330,34 @@ THE SOFTWARE.
     --p-tag-border-radius: var(--p-content-border-radius);
     --p-tag-rounded-border-radius: var(--p-border-radius-xl);
     --p-tag-icon-size: calc(var(--p-icon-size) * 5 / 7);
-    --p-tag-primary-background: light-dark(var(--p-primary-100), color-mix(in srgb, var(--p-primary-500), transparent 84%));
-    --p-tag-primary-color: light-dark(var(--p-primary-700), var(--p-primary-300));
+    --p-tag-primary-background: var(--p-primary-color);
+    --p-tag-primary-color: var(--p-primary-contrast-color);
     --p-tag-secondary-background: light-dark(var(--p-surface-100), var(--p-surface-800));
     --p-tag-secondary-color: light-dark(var(--p-surface-600), var(--p-surface-300));
-    --p-tag-success-background: light-dark(var(--p-green-100), color-mix(in srgb, var(--p-green-500), transparent 84%));
-    --p-tag-success-color: light-dark(var(--p-green-700), var(--p-green-300));
-    --p-tag-info-background: light-dark(var(--p-sky-100), color-mix(in srgb, var(--p-sky-500), transparent 84%));
-    --p-tag-info-color: light-dark(var(--p-sky-700), var(--p-sky-300));
-    --p-tag-warn-background: light-dark(var(--p-orange-100), color-mix(in srgb, var(--p-orange-500), transparent 84%));
-    --p-tag-warn-color: light-dark(var(--p-orange-700), var(--p-orange-300));
-    --p-tag-danger-background: light-dark(var(--p-red-100), color-mix(in srgb, var(--p-red-500), transparent 84%));
-    --p-tag-danger-color: light-dark(var(--p-red-700), var(--p-red-300));
-    --p-tag-help-background: light-dark(var(--p-purple-100), color-mix(in srgb, var(--p-purple-500), transparent 84%));
-    --p-tag-help-color: light-dark(var(--p-purple-700), var(--p-purple-300));
-    --p-tag-outlined-primary-color: var(--p-tag-primary-color);
-    --p-tag-outlined-primary-border-color: var(--p-tag-primary-color);
+    --p-tag-success-background: light-dark(var(--p-green-500), var(--p-green-400));
+    --p-tag-success-color: light-dark(var(--p-surface-0), var(--p-green-950));
+    --p-tag-info-background: light-dark(var(--p-sky-500), var(--p-sky-400));
+    --p-tag-info-color: light-dark(var(--p-surface-0), var(--p-sky-950));
+    --p-tag-warn-background: light-dark(var(--p-orange-500), var(--p-orange-400));
+    --p-tag-warn-color: light-dark(var(--p-surface-0), var(--p-orange-950));
+    --p-tag-danger-background: light-dark(var(--p-red-500), var(--p-red-400));
+    --p-tag-danger-color: light-dark(var(--p-surface-0), var(--p-red-950));
+    --p-tag-help-background: var(--p-button-help-background);
+    --p-tag-help-color: var(--p-button-help-color);
+    --p-tag-outlined-primary-color: var(--p-tag-primary-background);
+    --p-tag-outlined-primary-border-color: var(--p-tag-primary-background);
     --p-tag-outlined-secondary-color: var(--p-tag-secondary-color);
     --p-tag-outlined-secondary-border-color: var(--p-tag-secondary-color);
-    --p-tag-outlined-success-color: var(--p-tag-success-color);
-    --p-tag-outlined-success-border-color: var(--p-tag-success-color);
-    --p-tag-outlined-info-color: var(--p-tag-info-color);
-    --p-tag-outlined-info-border-color: var(--p-tag-info-color);
-    --p-tag-outlined-warn-color: var(--p-tag-warn-color);
-    --p-tag-outlined-warn-border-color: var(--p-tag-warn-color);
-    --p-tag-outlined-danger-color: var(--p-tag-danger-color);
-    --p-tag-outlined-danger-border-color: var(--p-tag-danger-color);
-    --p-tag-outlined-help-color: var(--p-tag-help-color);
-    --p-tag-outlined-help-border-color: var(--p-tag-help-color);
+    --p-tag-outlined-success-color: var(--p-tag-success-background);
+    --p-tag-outlined-success-border-color: var(--p-tag-success-background);
+    --p-tag-outlined-info-color: var(--p-tag-info-background);
+    --p-tag-outlined-info-border-color: var(--p-tag-info-background);
+    --p-tag-outlined-warn-color: var(--p-tag-warn-background);
+    --p-tag-outlined-warn-border-color: var(--p-tag-warn-background);
+    --p-tag-outlined-danger-color: var(--p-tag-danger-background);
+    --p-tag-outlined-danger-border-color: var(--p-tag-danger-background);
+    --p-tag-outlined-help-color: var(--p-tag-help-background);
+    --p-tag-outlined-help-border-color: var(--p-tag-help-background);
     --p-tag-outlined-contrast-color: var(--p-tag-contrast-background);
     --p-tag-outlined-contrast-border-color: var(--p-tag-contrast-background);
     --p-tag-contrast-background: light-dark(var(--p-surface-950), var(--p-surface-0));
@@ -3416,7 +3390,7 @@ THE SOFTWARE.
     --p-tagcloud-item-focus-ring-shadow: var(--p-focus-ring-shadow);
 }
 :root {
-    --p-terminal-height: 16rem;
+    --p-terminal-height: 15.75rem;
     --p-terminal-prompt-gap: .25rem;
     --p-terminal-command-response-margin: 2px 0;
 }
@@ -3472,7 +3446,7 @@ THE SOFTWARE.
     --p-tieredmenu-color: var(--p-content-color);
     --p-tieredmenu-border-radius: var(--p-content-border-radius);
     --p-tieredmenu-shadow: var(--p-overlay-navigation-shadow);
-    --p-tieredmenu-transition-duration: var(--p-navigation-item-transition-duration);
+    --p-tieredmenu-transition-duration: var(--p-transition-duration);
     --p-tieredmenu-list-gap: var(--p-navigation-list-gap);
     --p-tieredmenu-item-focus-background: var(--p-navigation-item-focus-background);
     --p-tieredmenu-item-active-background: var(--p-navigation-item-active-background);
@@ -3535,63 +3509,63 @@ THE SOFTWARE.
     --p-timeline-tooltip-font-size: var(--p-tooltip-font-size);
 }
 :root {
-    --p-toast-width: 22rem;
-    --p-toast-border-width: 1px;
+    --p-toast-width: 21.875rem;
+    --p-toast-border-width: 0 0 0 6px;
     --p-toast-transition-duration: .3s;
     --p-toast-blur: 10px;
     --p-toast-content-gap: .5rem;
-    --p-toast-text-gap: .25rem;
+    --p-toast-text-gap: .5rem;
     --p-toast-summary-font-weight: 500;
     --p-toast-detail-font-weight: 500;
     --p-toast-close-button-border-radius: 50%;
-    --p-toast-info-close-button-focus-ring-shadow: none;
-    --p-toast-success-close-button-focus-ring-shadow: none;
-    --p-toast-warn-close-button-focus-ring-shadow: none;
-    --p-toast-error-close-button-focus-ring-shadow: none;
 }
 :root,[data-p-scope] {
     --p-toast-border-radius: var(--p-content-border-radius);
-    --p-toast-icon-size: calc(var(--p-icon-size) * 8 / 7);
+    --p-toast-icon-size: calc(var(--p-icon-size) * 9 / 7);
     --p-toast-summary-font-size: var(--p-typography-font-size);
     --p-toast-detail-font-size: calc(var(--p-typography-font-size) * 6 / 7);
-    --p-toast-close-button-width: calc(var(--p-typography-font-size) * 12 / 7);
-    --p-toast-close-button-height: calc(var(--p-typography-font-size) * 12 / 7);
+    --p-toast-close-button-width: calc(var(--p-typography-font-size) * 2);
+    --p-toast-close-button-height: calc(var(--p-typography-font-size) * 2);
     --p-toast-close-button-focus-ring-width: var(--p-focus-ring-width);
     --p-toast-close-button-focus-ring-style: var(--p-focus-ring-style);
     --p-toast-close-button-focus-ring-offset: var(--p-focus-ring-offset);
     --p-toast-close-icon-size: var(--p-icon-size);
     --p-toast-info-background: light-dark(color-mix(in srgb, var(--p-blue-50), transparent 5%), color-mix(in srgb, var(--p-blue-500) 10%, color-mix(in srgb, var(--p-surface-900) 78%, transparent)));
     --p-toast-info-glow: light-dark(transparent, color-mix(in srgb, var(--p-blue-500), transparent 70%));
-    --p-toast-info-border-color: light-dark(var(--p-blue-200), color-mix(in srgb, var(--p-blue-400), transparent 70%));
+    --p-toast-info-border-color: light-dark(var(--p-blue-500), color-mix(in srgb, var(--p-blue-400), transparent 70%));
     --p-toast-info-color: light-dark(var(--p-blue-700), var(--p-blue-300));
     --p-toast-info-detail-color: light-dark(var(--p-surface-700), var(--p-surface-0));
-    --p-toast-info-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-blue-500), transparent 96%);
+    --p-toast-info-shadow: var(--p-overlay-popover-shadow);
     --p-toast-info-close-button-hover-background: light-dark(var(--p-blue-100), rgba(255, 255, 255, .05));
-    --p-toast-info-close-button-focus-ring-color: light-dark(var(--p-blue-600), var(--p-blue-500));
+    --p-toast-info-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-toast-info-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-blue-200), color-mix(in srgb, var(--p-blue-500), transparent 80%));
     --p-toast-success-background: light-dark(color-mix(in srgb, var(--p-green-50), transparent 5%), color-mix(in srgb, var(--p-green-500) 10%, color-mix(in srgb, var(--p-surface-900) 78%, transparent)));
     --p-toast-success-glow: light-dark(transparent, color-mix(in srgb, var(--p-green-500), transparent 70%));
-    --p-toast-success-border-color: light-dark(var(--p-green-200), color-mix(in srgb, var(--p-green-400), transparent 70%));
+    --p-toast-success-border-color: light-dark(var(--p-green-500), color-mix(in srgb, var(--p-green-400), transparent 70%));
     --p-toast-success-color: light-dark(var(--p-green-700), var(--p-green-300));
     --p-toast-success-detail-color: light-dark(var(--p-surface-700), var(--p-surface-0));
-    --p-toast-success-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-green-500), transparent 96%);
+    --p-toast-success-shadow: var(--p-overlay-popover-shadow);
     --p-toast-success-close-button-hover-background: light-dark(var(--p-green-100), rgba(255, 255, 255, .05));
-    --p-toast-success-close-button-focus-ring-color: light-dark(var(--p-green-600), var(--p-green-500));
-    --p-toast-warn-background: light-dark(color-mix(in srgb, var(--p-yellow-50), transparent 5%), color-mix(in srgb, var(--p-yellow-500) 10%, color-mix(in srgb, var(--p-surface-900) 78%, transparent)));
+    --p-toast-success-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-toast-success-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-green-200), color-mix(in srgb, var(--p-green-500), transparent 80%));
+    --p-toast-warn-background: light-dark(color-mix(in srgb,var(--p-yellow-50), transparent 5%), color-mix(in srgb, var(--p-yellow-500) 10%, color-mix(in srgb, var(--p-surface-900) 78%, transparent)));
     --p-toast-warn-glow: light-dark(transparent, color-mix(in srgb, var(--p-yellow-500), transparent 70%));
-    --p-toast-warn-border-color: light-dark(var(--p-yellow-200), color-mix(in srgb, var(--p-yellow-400), transparent 70%));
+    --p-toast-warn-border-color: light-dark(var(--p-yellow-500), color-mix(in srgb, var(--p-yellow-400), transparent 70%));
     --p-toast-warn-color: light-dark(var(--p-yellow-800), var(--p-yellow-300));
     --p-toast-warn-detail-color: light-dark(var(--p-surface-700), var(--p-surface-0));
-    --p-toast-warn-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-yellow-500), transparent 96%);
+    --p-toast-warn-shadow: var(--p-overlay-popover-shadow);
     --p-toast-warn-close-button-hover-background: light-dark(var(--p-yellow-100), rgba(255, 255, 255, .05));
-    --p-toast-warn-close-button-focus-ring-color: light-dark(var(--p-yellow-600), var(--p-yellow-500));
+    --p-toast-warn-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-toast-warn-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-yellow-200), color-mix(in srgb, var(--p-yellow-500), transparent 80%));
     --p-toast-error-background: light-dark(color-mix(in srgb, var(--p-red-50), transparent 5%), color-mix(in srgb, var(--p-red-500) 10%, color-mix(in srgb, var(--p-surface-900) 78%, transparent)));
     --p-toast-error-glow: light-dark(transparent, color-mix(in srgb, var(--p-red-500), transparent 70%));
-    --p-toast-error-border-color: light-dark(var(--p-red-200), color-mix(in srgb, var(--p-red-400), transparent 70%));
+    --p-toast-error-border-color: light-dark(var(--p-red-500), color-mix(in srgb, var(--p-red-400), transparent 70%));
     --p-toast-error-color: light-dark(var(--p-red-700), var(--p-red-300));
     --p-toast-error-detail-color: light-dark(var(--p-surface-700), var(--p-surface-0));
-    --p-toast-error-shadow: 0px 4px 8px 0px color-mix(in srgb, var(--p-red-500), transparent 96%);
+    --p-toast-error-shadow: var(--p-overlay-popover-shadow);
     --p-toast-error-close-button-hover-background: light-dark(var(--p-red-100), rgba(255, 255, 255, .05));
-    --p-toast-error-close-button-focus-ring-color: light-dark(var(--p-red-600), var(--p-red-500));
+    --p-toast-error-close-button-focus-ring-color: var(--p-focus-ring-color);
+    --p-toast-error-close-button-focus-ring-shadow: 0 0 0 .2rem light-dark(var(--p-red-200), color-mix(in srgb, var(--p-red-500), transparent 80%));
     --p-toast-close-icon: var(--p-icon-close);
     --p-toast-info-icon: var(--p-icon-info);
     --p-toast-success-icon: var(--p-icon-success);
@@ -3624,45 +3598,45 @@ THE SOFTWARE.
     --p-toast-content-padding: var(--p-overlay-popover-padding);
 }
 :root {
-    --p-togglebutton-padding: .25rem;
+    --p-togglebutton-padding: .5rem .875rem;
     --p-togglebutton-gap: .5rem;
     --p-togglebutton-font-weight: 500;
-    --p-togglebutton-sm-padding: .25rem;
-    --p-togglebutton-lg-padding: .25rem;
-    --p-togglebutton-content-padding: .125rem .625rem;
-    --p-togglebutton-content-checked-shadow: 0px 1px 2px 0px rgba(0, 0, 0, .02), 0px 1px 2px 0px rgba(0, 0, 0, .04);
-    --p-togglebutton-content-sm-padding: .125rem .625rem;
-    --p-togglebutton-content-lg-padding: .125rem .625rem;
+    --p-togglebutton-sm-padding: .5rem .625rem;
+    --p-togglebutton-lg-padding: .625rem 1.125rem;
+    --p-togglebutton-content-checked-background: transparent;
+    --p-togglebutton-content-checked-shadow: none;
+    --p-togglebutton-content-padding: 0;
+    --p-togglebutton-content-border-radius: 0;
+    --p-togglebutton-content-sm-padding: 0;
+    --p-togglebutton-content-lg-padding: 0;
 }
 :root,[data-p-scope] {
     --p-togglebutton-border-radius: var(--p-content-border-radius);
     --p-togglebutton-font-size: var(--p-form-field-font-size);
-    --p-togglebutton-background: light-dark(var(--p-surface-100), var(--p-surface-950));
-    --p-togglebutton-checked-background: light-dark(var(--p-surface-100), var(--p-surface-950));
-    --p-togglebutton-hover-background: light-dark(var(--p-surface-100), var(--p-surface-950));
-    --p-togglebutton-border-color: light-dark(var(--p-surface-100), var(--p-surface-950));
-    --p-togglebutton-color: light-dark(var(--p-surface-500), var(--p-surface-400));
-    --p-togglebutton-hover-color: light-dark(var(--p-surface-700), var(--p-surface-300));
-    --p-togglebutton-checked-color: light-dark(var(--p-surface-900), var(--p-surface-0));
-    --p-togglebutton-checked-border-color: light-dark(var(--p-surface-100), var(--p-surface-950));
+    --p-togglebutton-background: var(--p-form-field-background);
+    --p-togglebutton-hover-background: light-dark(var(--p-surface-100), var(--p-surface-800));
+    --p-togglebutton-border-color: var(--p-form-field-border-color);
+    --p-togglebutton-color: var(--p-form-field-color);
+    --p-togglebutton-hover-color: var(--p-form-field-color);
+    --p-togglebutton-checked-background: var(--p-highlight-background);
+    --p-togglebutton-checked-color: var(--p-highlight-color);
+    --p-togglebutton-checked-border-color: var(--p-form-field-border-color);
     --p-togglebutton-disabled-background: var(--p-form-field-disabled-background);
     --p-togglebutton-disabled-border-color: var(--p-form-field-disabled-background);
     --p-togglebutton-disabled-color: var(--p-form-field-disabled-color);
     --p-togglebutton-invalid-border-color: var(--p-form-field-invalid-border-color);
-    --p-togglebutton-focus-ring-width: var(--p-focus-ring-width);
-    --p-togglebutton-focus-ring-style: var(--p-focus-ring-style);
-    --p-togglebutton-focus-ring-color: var(--p-focus-ring-color);
-    --p-togglebutton-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-togglebutton-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-togglebutton-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-togglebutton-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-togglebutton-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-togglebutton-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-togglebutton-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
     --p-togglebutton-transition-duration: var(--p-form-field-transition-duration);
     --p-togglebutton-sm-font-size: var(--p-form-field-sm-font-size);
     --p-togglebutton-lg-font-size: var(--p-form-field-lg-font-size);
-    --p-togglebutton-icon-color: light-dark(var(--p-surface-500), var(--p-surface-400));
-    --p-togglebutton-icon-hover-color: light-dark(var(--p-surface-700), var(--p-surface-300));
-    --p-togglebutton-icon-checked-color: light-dark(var(--p-surface-900), var(--p-surface-0));
+    --p-togglebutton-icon-color: var(--p-text-muted-color);
+    --p-togglebutton-icon-hover-color: var(--p-text-muted-color);
+    --p-togglebutton-icon-checked-color: var(--p-highlight-color);
     --p-togglebutton-icon-disabled-color: var(--p-form-field-disabled-color);
-    --p-togglebutton-content-border-radius: var(--p-content-border-radius);
-    --p-togglebutton-content-checked-background: light-dark(var(--p-surface-0), var(--p-surface-800));
 }
 :root {
     --p-toggleswitch-border-radius: 30px;
@@ -3677,15 +3651,15 @@ THE SOFTWARE.
     --p-toggleswitch-handle-shadow: none;
 }
 :root,[data-p-scope] {
-    --p-toggleswitch-width: calc(var(--p-typography-font-size) * 18 / 7);
-    --p-toggleswitch-height: calc(var(--p-typography-font-size) * 11 / 7);
+    --p-toggleswitch-width: calc(var(--p-typography-font-size) * 3);
+    --p-toggleswitch-height: calc(var(--p-typography-font-size) * 12 / 7);
     --p-toggleswitch-gap: calc(var(--p-typography-font-size) * 2 / 7);
     --p-toggleswitch-shadow: var(--p-form-field-shadow);
-    --p-toggleswitch-focus-ring-width: var(--p-focus-ring-width);
-    --p-toggleswitch-focus-ring-style: var(--p-focus-ring-style);
-    --p-toggleswitch-focus-ring-color: var(--p-focus-ring-color);
-    --p-toggleswitch-focus-ring-offset: var(--p-focus-ring-offset);
-    --p-toggleswitch-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-toggleswitch-focus-ring-width: var(--p-form-field-focus-ring-width);
+    --p-toggleswitch-focus-ring-style: var(--p-form-field-focus-ring-style);
+    --p-toggleswitch-focus-ring-color: var(--p-form-field-focus-ring-color);
+    --p-toggleswitch-focus-ring-offset: var(--p-form-field-focus-ring-offset);
+    --p-toggleswitch-focus-ring-shadow: var(--p-form-field-focus-ring-shadow);
     --p-toggleswitch-invalid-border-color: var(--p-form-field-invalid-border-color);
     --p-toggleswitch-transition-duration: var(--p-form-field-transition-duration);
     --p-toggleswitch-background: light-dark(var(--p-surface-300), var(--p-surface-700));
@@ -3694,7 +3668,7 @@ THE SOFTWARE.
     --p-toggleswitch-hover-background: light-dark(var(--p-surface-400), var(--p-surface-600));
     --p-toggleswitch-checked-background: var(--p-primary-color);
     --p-toggleswitch-checked-hover-background: var(--p-primary-hover-color);
-    --p-toggleswitch-handle-size: var(--p-typography-font-size);
+    --p-toggleswitch-handle-size: calc(var(--p-typography-font-size) * 9 / 7);
     --p-toggleswitch-handle-background: light-dark(var(--p-surface-0), var(--p-surface-400));
     --p-toggleswitch-handle-disabled-background: light-dark(var(--p-form-field-disabled-color), var(--p-surface-900));
     --p-toggleswitch-handle-checked-disabled-background: var(--p-toggleswitch-handle-disabled-background);
@@ -3722,21 +3696,21 @@ THE SOFTWARE.
     --p-toolbar-padding: .625rem;
 }
 :root,[data-p-scope] {
-    --p-toolbar-background: var(--p-content-background);
+    --p-toolbar-background: light-dark(var(--p-surface-50), var(--p-surface-800));
     --p-toolbar-border-color: var(--p-content-border-color);
     --p-toolbar-border-radius: var(--p-content-border-radius);
     --p-toolbar-color: var(--p-content-color);
 }
 :root {
-    --p-tooltip-max-width: 12.5rem;
+    --p-tooltip-max-width: 10.9375rem;
     --p-tooltip-gutter: .25rem;
-    --p-tooltip-padding: .375rem .625rem;
+    --p-tooltip-padding: .5rem .625rem;
 }
 :root,[data-p-scope] {
     --p-tooltip-shadow: var(--p-overlay-popover-shadow);
     --p-tooltip-border-radius: var(--p-overlay-popover-border-radius);
     --p-tooltip-font-weight: var(--p-typography-font-weight);
-    --p-tooltip-font-size: calc(var(--p-typography-font-size) * 6 / 7);
+    --p-tooltip-font-size: calc(var(--p-typography-font-size) * 5 / 7);
     --p-tooltip-background: var(--p-surface-700);
     --p-tooltip-color: var(--p-surface-0);
     --p-tooltip-invalid-background: var(--p-message-error-color);
@@ -3746,9 +3720,7 @@ THE SOFTWARE.
     --p-tree-padding: .875rem;
     --p-tree-gap: 2px;
     --p-tree-indent: .875rem;
-    --p-tree-transition-duration: 0s;
-    --p-tree-node-padding: .25rem .5rem;
-    --p-tree-node-focus-ring-offset: -1px;
+    --p-tree-node-padding: .375rem .5rem;
     --p-tree-node-gap: .375rem;
     --p-tree-node-toggle-button-border-radius: 50%;
     --p-tree-filter-margin: 0 0 .5rem 0;
@@ -3758,6 +3730,7 @@ THE SOFTWARE.
 :root,[data-p-scope] {
     --p-tree-background: var(--p-content-background);
     --p-tree-color: var(--p-content-color);
+    --p-tree-transition-duration: var(--p-transition-duration);
     --p-tree-node-border-radius: var(--p-content-border-radius);
     --p-tree-node-hover-background: var(--p-content-hover-background);
     --p-tree-node-selected-background: var(--p-highlight-background);
@@ -3767,7 +3740,8 @@ THE SOFTWARE.
     --p-tree-node-focus-ring-width: var(--p-focus-ring-width);
     --p-tree-node-focus-ring-style: var(--p-focus-ring-style);
     --p-tree-node-focus-ring-color: var(--p-focus-ring-color);
-    --p-tree-node-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-tree-node-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-tree-node-focus-ring-shadow: inset var(--p-focus-ring-shadow);
     --p-tree-node-icon-color: var(--p-text-muted-color);
     --p-tree-node-icon-hover-color: var(--p-text-hover-muted-color);
     --p-tree-node-icon-selected-color: var(--p-highlight-color);
@@ -3800,20 +3774,17 @@ THE SOFTWARE.
     --p-tree-horizontal-toggle-collapsed-icon: var(--p-icon-plus);
 }
 :root {
-    --p-treetable-transition-duration: 0s;
-    --p-treetable-header-border-width: 0 0 1px 0;
-    --p-treetable-header-padding: .5rem .875rem;
+    --p-treetable-header-border-width: 1px 0 1px 0;
+    --p-treetable-header-padding: .625rem .875rem;
     --p-treetable-header-cell-gap: .5rem;
-    --p-treetable-header-cell-padding: .5rem .875rem;
-    --p-treetable-header-cell-focus-ring-offset: -1px;
-    --p-treetable-column-title-font-weight: 600;
-    --p-treetable-row-focus-ring-offset: -1px;
-    --p-treetable-body-cell-padding: .5rem .875rem;
+    --p-treetable-header-cell-padding: .625rem .875rem;
+    --p-treetable-column-title-font-weight: 700;
+    --p-treetable-body-cell-padding: .625rem .875rem;
     --p-treetable-body-cell-gap: .5rem;
-    --p-treetable-footer-cell-padding: .5rem .875rem;
-    --p-treetable-column-footer-font-weight: 600;
+    --p-treetable-footer-cell-padding: .625rem .875rem;
+    --p-treetable-column-footer-font-weight: 700;
     --p-treetable-footer-border-width: 0 0 1px 0;
-    --p-treetable-footer-padding: .5rem .875rem;
+    --p-treetable-footer-padding: .625rem .875rem;
     --p-treetable-column-resizer-width: .5rem;
     --p-treetable-resize-indicator-width: 1px;
     --p-treetable-node-toggle-button-border-radius: 50%;
@@ -3821,21 +3792,23 @@ THE SOFTWARE.
     --p-treetable-paginator-bottom-border-width: 0 0 1px 0;
 }
 :root,[data-p-scope] {
+    --p-treetable-transition-duration: var(--p-transition-duration);
     --p-treetable-border-color: light-dark(var(--p-content-border-color), var(--p-surface-800));
-    --p-treetable-header-background: var(--p-content-background);
+    --p-treetable-header-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-treetable-header-color: var(--p-text-color);
     --p-treetable-header-border-color: var(--p-treetable-border-color);
-    --p-treetable-header-color: var(--p-content-color);
-    --p-treetable-header-cell-background: var(--p-content-background);
-    --p-treetable-header-cell-hover-background: var(--p-content-hover-background);
+    --p-treetable-header-cell-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-treetable-header-cell-hover-background: light-dark(var(--p-surface-100), var(--p-surface-700));
+    --p-treetable-header-cell-color: var(--p-text-color);
     --p-treetable-header-cell-selected-background: var(--p-highlight-background);
     --p-treetable-header-cell-border-color: var(--p-treetable-border-color);
-    --p-treetable-header-cell-color: var(--p-content-color);
     --p-treetable-header-cell-hover-color: var(--p-content-hover-color);
     --p-treetable-header-cell-selected-color: var(--p-highlight-color);
     --p-treetable-header-cell-focus-ring-width: var(--p-focus-ring-width);
     --p-treetable-header-cell-focus-ring-style: var(--p-focus-ring-style);
     --p-treetable-header-cell-focus-ring-color: var(--p-focus-ring-color);
-    --p-treetable-header-cell-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-treetable-header-cell-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-treetable-header-cell-focus-ring-shadow: inset var(--p-focus-ring-shadow);
     --p-treetable-column-title-font-size: var(--p-typography-font-size);
     --p-treetable-row-background: var(--p-content-background);
     --p-treetable-row-striped-background: var(--p-datatable-row-striped-background);
@@ -3847,18 +3820,19 @@ THE SOFTWARE.
     --p-treetable-row-focus-ring-width: var(--p-focus-ring-width);
     --p-treetable-row-focus-ring-style: var(--p-focus-ring-style);
     --p-treetable-row-focus-ring-color: var(--p-focus-ring-color);
-    --p-treetable-row-focus-ring-shadow: var(--p-focus-ring-shadow);
+    --p-treetable-row-focus-ring-offset: var(--p-focus-ring-offset);
+    --p-treetable-row-focus-ring-shadow: inset var(--p-focus-ring-shadow);
     --p-treetable-body-cell-border-color: var(--p-treetable-border-color);
     --p-treetable-body-cell-font-weight: var(--p-typography-font-weight);
     --p-treetable-body-cell-font-size: var(--p-typography-font-size);
     --p-treetable-body-cell-selected-border-color: light-dark(var(--p-primary-100), var(--p-primary-900));
-    --p-treetable-footer-cell-background: var(--p-content-background);
+    --p-treetable-footer-cell-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-treetable-footer-cell-color: var(--p-text-color);
     --p-treetable-footer-cell-border-color: var(--p-treetable-border-color);
-    --p-treetable-footer-cell-color: var(--p-content-color);
     --p-treetable-column-footer-font-size: var(--p-typography-font-size);
-    --p-treetable-footer-background: var(--p-content-background);
+    --p-treetable-footer-background: light-dark(var(--p-surface-50), var(--p-surface-800));
+    --p-treetable-footer-color: var(--p-text-color);
     --p-treetable-footer-border-color: var(--p-treetable-border-color);
-    --p-treetable-footer-color: var(--p-content-color);
     --p-treetable-resize-indicator-color: var(--p-primary-color);
     --p-treetable-sort-icon-color: var(--p-text-muted-color);
     --p-treetable-sort-icon-hover-color: var(--p-text-hover-muted-color);
@@ -3946,88 +3920,89 @@ THE SOFTWARE.
     --p-wizard-back-icon: var(--p-icon-arrow-left);
     --p-wizard-next-icon: var(--p-icon-arrow-right);
 }
-
 }
 @layer primefaces.tokens {
 [data-p-density=normal] {
     --p-form-field-padding-x: .625rem;
-    --p-form-field-padding-y: .375rem;
-    --p-list-padding: .25rem .25rem;
-    --p-list-header-padding: .5rem .875rem .125rem .875rem;
-    --p-list-option-padding: .25rem .625rem;
-    --p-list-option-group-padding: .25rem .625rem;
-    --p-navigation-list-padding: .25rem .25rem;
-    --p-navigation-item-padding: .25rem .625rem;
+    --p-form-field-padding-y: .5rem;
+    --p-list-padding: .5rem 0;
+    --p-list-header-padding: .5rem .875rem 0 .875rem;
+    --p-list-option-padding: .5rem .875rem;
+    --p-list-option-group-padding: .5rem .875rem;
+    --p-navigation-list-padding: .5rem 0;
+    --p-navigation-item-padding: .5rem .875rem;
     --p-navigation-item-gap: .5rem;
-    --p-navigation-submenu-label-padding: .25rem .625rem;
-    --p-overlay-popover-padding: .625rem;
-    --p-overlay-modal-padding: 1.125rem;
+    --p-navigation-submenu-label-padding: .5rem .875rem;
+    --p-overlay-popover-padding: .875rem;
+    --p-overlay-modal-padding: 1.25rem;
     --p-accordion-header-padding: 1rem;
-    --p-accordion-content-padding: 0 1rem 1rem 1rem;
-    --p-breadcrumb-padding: .875rem;
-    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + .9375rem);
-    --p-card-body-padding: 1.125rem;
-    --p-carousel-indicator-list-padding: 1rem;
+    --p-accordion-content-padding: 1rem;
+    --p-breadcrumb-padding: 1.125rem;
+    --p-button-padding-x: .875rem;
+    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + 1.0625rem);
+    --p-card-body-padding: 1.25rem;
+    --p-carousel-indicator-list-padding: .875rem;
     --p-chronoline-horizontal-event-content-padding: .875rem 0;
     --p-chronoline-vertical-event-content-padding: 0 .875rem;
-    --p-datatable-header-padding: .5rem .875rem;
-    --p-datatable-header-cell-padding: .5rem .875rem;
-    --p-datatable-body-cell-padding: .5rem .875rem;
-    --p-datatable-footer-cell-padding: .5rem .875rem;
-    --p-datatable-footer-padding: .5rem .875rem;
-    --p-dataview-header-padding: .625rem .875rem;
-    --p-dataview-footer-padding: .625rem .875rem;
+    --p-datatable-header-padding: .625rem .875rem;
+    --p-datatable-header-cell-padding: .625rem .875rem;
+    --p-datatable-body-cell-padding: .625rem .875rem;
+    --p-datatable-footer-cell-padding: .625rem .875rem;
+    --p-datatable-footer-padding: .625rem .875rem;
+    --p-dataview-header-padding: .875rem 1.125rem;
+    --p-dataview-footer-padding: .875rem 1.125rem;
     --p-dataview-grid-column-padding: .25rem;
     --p-dataview-empty-message-padding: .625rem .875rem;
     --p-dataview-loader-padding: .625rem .875rem;
-    --p-datepicker-header-padding: 0 0 .5rem 0;
-    --p-datepicker-select-month-padding: .25rem .5rem;
-    --p-datepicker-select-year-padding: .25rem .5rem;
-    --p-datepicker-week-day-padding: .25rem;
-    --p-datepicker-date-padding: .25rem;
-    --p-datepicker-month-padding: .25rem;
-    --p-datepicker-buttonbar-padding: .5rem 0 0 0;
-    --p-datepicker-time-picker-padding: .5rem 0 0 0;
+    --p-datepicker-header-padding: 0 0 .625rem 0;
+    --p-datepicker-select-month-padding: .375rem .5rem;
+    --p-datepicker-select-year-padding: .375rem .5rem;
+    --p-datepicker-week-day-padding: .375rem;
+    --p-datepicker-date-padding: .375rem;
+    --p-datepicker-month-padding: .5rem;
+    --p-datepicker-buttonbar-padding: .625rem 0 0 0;
+    --p-datepicker-time-picker-padding: .625rem 0 0 0;
     --p-datepicker-touch-ui-date-padding: 1rem;
     --p-deferred-loading-padding: 1rem;
     --p-diagram-element-padding: .5rem .75rem;
     --p-diagram-overlay-padding: .125rem .375rem;
-    --p-divider-horizontal-padding: 0 .875rem;
-    --p-divider-horizontal-content-padding: 0 .375rem;
-    --p-divider-vertical-padding: .375rem 0;
-    --p-divider-vertical-content-padding: .375rem 0;
+    --p-divider-horizontal-padding: 0 1.125rem;
+    --p-divider-horizontal-content-padding: 0 .625rem;
+    --p-divider-vertical-padding: 1.125rem 0;
+    --p-divider-vertical-content-padding: .625rem 0;
     --p-dock-padding: .5rem;
     --p-dock-item-padding: .5rem;
-    --p-fieldset-padding: 0 1rem 1rem 1rem;
-    --p-fieldset-legend-padding: .375rem .625rem;
+    --p-fieldset-padding: .625rem 1rem 1rem 1rem;
+    --p-fieldset-legend-padding: .5rem .75rem;
     --p-fileupload-header-padding: 1rem;
-    --p-fileupload-content-padding: 0 1rem 1rem 1rem;
+    --p-fileupload-content-padding: 1rem;
     --p-fileupload-file-padding: .875rem;
     --p-floatlabel-on-active-padding: 0 .125rem;
     --p-galleria-thumbnails-content-padding: .875rem .25rem;
     --p-galleria-caption-padding: .875rem;
     --p-galleria-indicator-list-padding: .875rem;
     --p-imagecompare-label-padding: .25rem .75rem;
-    --p-inputgroup-addon-padding: 0 .5rem;
+    --p-inputgroup-addon-padding: .5rem .5rem;
     --p-keypad-padding: .5rem;
     --p-keypad-prompt-padding: .25rem 0;
     --p-keypad-key-padding: .375rem 0;
     --p-lifecycle-name-padding: 0 0 .25rem 0;
     --p-lifecycle-result-padding: .25rem .625rem;
     --p-log-item-gap: .5rem;
-    --p-megamenu-horizontal-orientation-padding: .375rem .625rem;
-    --p-menubar-padding: .375rem .625rem;
-    --p-multiselect-list-header-padding: .5rem .5rem .125rem .875rem;
+    --p-megamenu-horizontal-orientation-padding: .625rem .875rem;
+    --p-megamenu-base-item-padding: .625rem .875rem;
+    --p-menubar-padding: .625rem .875rem;
+    --p-menubar-base-item-padding: .625rem .875rem;
     --p-multiselect-option-gap: .5rem;
     --p-notificationbar-padding: 1rem 1.25rem;
     --p-organigram-node-padding: .5rem;
-    --p-paginator-padding: .375rem .875rem;
+    --p-paginator-padding: .5rem .875rem;
     --p-paginator-nav-button-width: calc(var(--p-paginator-nav-button-font-size) * var(--p-typography-line-height) + .9375rem);
     --p-paginator-nav-button-height: calc(var(--p-paginator-nav-button-font-size) * var(--p-typography-line-height) + .9375rem);
     --p-panel-header-padding: 1rem;
-    --p-panel-toggleable-header-padding: .375rem 1rem;
-    --p-panel-content-padding: 0 1rem 1rem 1rem;
-    --p-panel-footer-padding: 0 1rem 1rem 1rem;
+    --p-panel-toggleable-header-padding: .25rem 1rem;
+    --p-panel-content-padding: 1rem;
+    --p-panel-footer-padding: 1rem;
     --p-panelmenu-panel-padding: .25rem .25rem;
     --p-panelmenu-item-gap: .5rem;
     --p-schedule-header-cell-padding: .5rem;
@@ -4037,106 +4012,107 @@ THE SOFTWARE.
     --p-selectmanycheckbox-cell-padding: .5rem;
     --p-selectmanycheckbox-group-padding: .5rem .5rem .5rem 0;
     --p-selectoneradio-cell-padding: .5rem;
-    --p-tabmenu-item-padding: 1rem 1.125rem;
+    --p-tabmenu-item-padding: .875rem 1.125rem;
     --p-tabmenu-item-gap: .5rem;
-    --p-tabs-tab-padding: .875rem 1rem;
+    --p-tabs-tab-padding: .875rem 1.125rem;
     --p-tabs-tabpanel-padding: .75rem 1rem 1rem 1rem;
     --p-tabs-nav-button-width: 2.25rem;
     --p-tagcloud-padding: 1rem;
     --p-tagcloud-item-padding: .125rem .375rem;
     --p-timeline-item-padding: .25rem .5rem;
-    --p-togglebutton-padding: .25rem;
-    --p-togglebutton-content-padding: .125rem .625rem;
+    --p-togglebutton-padding: .5rem .875rem;
     --p-toolbar-padding: .625rem;
     --p-tree-padding: .875rem;
-    --p-tree-node-padding: .25rem .5rem;
+    --p-tree-node-padding: .375rem .5rem;
     --p-tree-horizontal-node-padding: .5rem .75rem;
-    --p-treetable-header-padding: .5rem .875rem;
-    --p-treetable-header-cell-padding: .5rem .875rem;
-    --p-treetable-body-cell-padding: .5rem .875rem;
-    --p-treetable-footer-cell-padding: .5rem .875rem;
-    --p-treetable-footer-padding: .5rem .875rem;
+    --p-treetable-header-padding: .625rem .875rem;
+    --p-treetable-header-cell-padding: .625rem .875rem;
+    --p-treetable-body-cell-padding: .625rem .875rem;
+    --p-treetable-footer-cell-padding: .625rem .875rem;
+    --p-treetable-footer-padding: .625rem .875rem;
     --p-wizard-step-padding: .75rem 1rem;
 }
 [data-p-density=compact] {
     --p-form-field-padding-x: .469rem;
-    --p-form-field-padding-y: .281rem;
-    --p-list-padding: .188rem .188rem;
-    --p-list-header-padding: .375rem .656rem .094rem .656rem;
-    --p-list-option-padding: .188rem .469rem;
-    --p-list-option-group-padding: .188rem .469rem;
-    --p-navigation-list-padding: .188rem .188rem;
-    --p-navigation-item-padding: .188rem .469rem;
+    --p-form-field-padding-y: .375rem;
+    --p-list-padding: .375rem 0;
+    --p-list-header-padding: .375rem .656rem 0 .656rem;
+    --p-list-option-padding: .375rem .656rem;
+    --p-list-option-group-padding: .375rem .656rem;
+    --p-navigation-list-padding: .375rem 0;
+    --p-navigation-item-padding: .375rem .656rem;
     --p-navigation-item-gap: .375rem;
-    --p-navigation-submenu-label-padding: .188rem .469rem;
-    --p-overlay-popover-padding: .469rem;
-    --p-overlay-modal-padding: .844rem;
+    --p-navigation-submenu-label-padding: .375rem .656rem;
+    --p-overlay-popover-padding: .656rem;
+    --p-overlay-modal-padding: .938rem;
     --p-accordion-header-padding: .75rem;
-    --p-accordion-content-padding: 0 .75rem .75rem .75rem;
-    --p-breadcrumb-padding: .656rem;
-    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + .703rem);
-    --p-card-body-padding: .844rem;
-    --p-carousel-indicator-list-padding: .75rem;
+    --p-accordion-content-padding: .75rem;
+    --p-breadcrumb-padding: .844rem;
+    --p-button-padding-x: .656rem;
+    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + .797rem);
+    --p-card-body-padding: .938rem;
+    --p-carousel-indicator-list-padding: .656rem;
     --p-chronoline-horizontal-event-content-padding: .656rem 0;
     --p-chronoline-vertical-event-content-padding: 0 .656rem;
-    --p-datatable-header-padding: .375rem .656rem;
-    --p-datatable-header-cell-padding: .375rem .656rem;
-    --p-datatable-body-cell-padding: .375rem .656rem;
-    --p-datatable-footer-cell-padding: .375rem .656rem;
-    --p-datatable-footer-padding: .375rem .656rem;
-    --p-dataview-header-padding: .469rem .656rem;
-    --p-dataview-footer-padding: .469rem .656rem;
+    --p-datatable-header-padding: .469rem .656rem;
+    --p-datatable-header-cell-padding: .469rem .656rem;
+    --p-datatable-body-cell-padding: .469rem .656rem;
+    --p-datatable-footer-cell-padding: .469rem .656rem;
+    --p-datatable-footer-padding: .469rem .656rem;
+    --p-dataview-header-padding: .656rem .844rem;
+    --p-dataview-footer-padding: .656rem .844rem;
     --p-dataview-grid-column-padding: .188rem;
     --p-dataview-empty-message-padding: .469rem .656rem;
     --p-dataview-loader-padding: .469rem .656rem;
-    --p-datepicker-header-padding: 0 0 .375rem 0;
-    --p-datepicker-select-month-padding: .188rem .375rem;
-    --p-datepicker-select-year-padding: .188rem .375rem;
-    --p-datepicker-week-day-padding: .188rem;
-    --p-datepicker-date-padding: .188rem;
-    --p-datepicker-month-padding: .188rem;
-    --p-datepicker-buttonbar-padding: .375rem 0 0 0;
-    --p-datepicker-time-picker-padding: .375rem 0 0 0;
+    --p-datepicker-header-padding: 0 0 .469rem 0;
+    --p-datepicker-select-month-padding: .281rem .375rem;
+    --p-datepicker-select-year-padding: .281rem .375rem;
+    --p-datepicker-week-day-padding: .281rem;
+    --p-datepicker-date-padding: .281rem;
+    --p-datepicker-month-padding: .375rem;
+    --p-datepicker-buttonbar-padding: .469rem 0 0 0;
+    --p-datepicker-time-picker-padding: .469rem 0 0 0;
     --p-datepicker-touch-ui-date-padding: .75rem;
     --p-deferred-loading-padding: .75rem;
     --p-diagram-element-padding: .375rem .563rem;
     --p-diagram-overlay-padding: .094rem .281rem;
-    --p-divider-horizontal-padding: 0 .656rem;
-    --p-divider-horizontal-content-padding: 0 .281rem;
-    --p-divider-vertical-padding: .281rem 0;
-    --p-divider-vertical-content-padding: .281rem 0;
+    --p-divider-horizontal-padding: 0 .844rem;
+    --p-divider-horizontal-content-padding: 0 .469rem;
+    --p-divider-vertical-padding: .844rem 0;
+    --p-divider-vertical-content-padding: .469rem 0;
     --p-dock-padding: .375rem;
     --p-dock-item-padding: .375rem;
-    --p-fieldset-padding: 0 .75rem .75rem .75rem;
-    --p-fieldset-legend-padding: .281rem .469rem;
+    --p-fieldset-padding: .469rem .75rem .75rem .75rem;
+    --p-fieldset-legend-padding: .375rem .563rem;
     --p-fileupload-header-padding: .75rem;
-    --p-fileupload-content-padding: 0 .75rem .75rem .75rem;
+    --p-fileupload-content-padding: .75rem;
     --p-fileupload-file-padding: .656rem;
     --p-floatlabel-on-active-padding: 0 .094rem;
     --p-galleria-thumbnails-content-padding: .656rem .188rem;
     --p-galleria-caption-padding: .656rem;
     --p-galleria-indicator-list-padding: .656rem;
     --p-imagecompare-label-padding: .188rem .563rem;
-    --p-inputgroup-addon-padding: 0 .375rem;
+    --p-inputgroup-addon-padding: .375rem .375rem;
     --p-keypad-padding: .375rem;
     --p-keypad-prompt-padding: .188rem 0;
     --p-keypad-key-padding: .281rem 0;
     --p-lifecycle-name-padding: 0 0 .188rem 0;
     --p-lifecycle-result-padding: .188rem .469rem;
     --p-log-item-gap: .375rem;
-    --p-megamenu-horizontal-orientation-padding: .281rem .469rem;
-    --p-menubar-padding: .281rem .469rem;
-    --p-multiselect-list-header-padding: .375rem .375rem .094rem .656rem;
+    --p-megamenu-horizontal-orientation-padding: .469rem .656rem;
+    --p-megamenu-base-item-padding: .469rem .656rem;
+    --p-menubar-padding: .469rem .656rem;
+    --p-menubar-base-item-padding: .469rem .656rem;
     --p-multiselect-option-gap: .375rem;
     --p-notificationbar-padding: .75rem .938rem;
     --p-organigram-node-padding: .375rem;
-    --p-paginator-padding: .281rem .656rem;
+    --p-paginator-padding: .375rem .656rem;
     --p-paginator-nav-button-width: calc(var(--p-paginator-nav-button-font-size) * var(--p-typography-line-height) + .703rem);
     --p-paginator-nav-button-height: calc(var(--p-paginator-nav-button-font-size) * var(--p-typography-line-height) + .703rem);
     --p-panel-header-padding: .75rem;
-    --p-panel-toggleable-header-padding: .281rem .75rem;
-    --p-panel-content-padding: 0 .75rem .75rem .75rem;
-    --p-panel-footer-padding: 0 .75rem .75rem .75rem;
+    --p-panel-toggleable-header-padding: .188rem .75rem;
+    --p-panel-content-padding: .75rem;
+    --p-panel-footer-padding: .75rem;
     --p-panelmenu-panel-padding: .188rem .188rem;
     --p-panelmenu-item-gap: .375rem;
     --p-schedule-header-cell-padding: .375rem;
@@ -4146,106 +4122,107 @@ THE SOFTWARE.
     --p-selectmanycheckbox-cell-padding: .375rem;
     --p-selectmanycheckbox-group-padding: .375rem .375rem .375rem 0;
     --p-selectoneradio-cell-padding: .375rem;
-    --p-tabmenu-item-padding: .75rem .844rem;
+    --p-tabmenu-item-padding: .656rem .844rem;
     --p-tabmenu-item-gap: .375rem;
-    --p-tabs-tab-padding: .656rem .75rem;
+    --p-tabs-tab-padding: .656rem .844rem;
     --p-tabs-tabpanel-padding: .563rem .75rem .75rem .75rem;
     --p-tabs-nav-button-width: 1.688rem;
     --p-tagcloud-padding: .75rem;
     --p-tagcloud-item-padding: .094rem .281rem;
     --p-timeline-item-padding: .188rem .375rem;
-    --p-togglebutton-padding: .188rem;
-    --p-togglebutton-content-padding: .094rem .469rem;
+    --p-togglebutton-padding: .375rem .656rem;
     --p-toolbar-padding: .469rem;
     --p-tree-padding: .656rem;
-    --p-tree-node-padding: .188rem .375rem;
+    --p-tree-node-padding: .281rem .375rem;
     --p-tree-horizontal-node-padding: .375rem .563rem;
-    --p-treetable-header-padding: .375rem .656rem;
-    --p-treetable-header-cell-padding: .375rem .656rem;
-    --p-treetable-body-cell-padding: .375rem .656rem;
-    --p-treetable-footer-cell-padding: .375rem .656rem;
-    --p-treetable-footer-padding: .375rem .656rem;
+    --p-treetable-header-padding: .469rem .656rem;
+    --p-treetable-header-cell-padding: .469rem .656rem;
+    --p-treetable-body-cell-padding: .469rem .656rem;
+    --p-treetable-footer-cell-padding: .469rem .656rem;
+    --p-treetable-footer-padding: .469rem .656rem;
     --p-wizard-step-padding: .563rem .75rem;
 }
 [data-p-density=comfortable] {
     --p-form-field-padding-x: .781rem;
-    --p-form-field-padding-y: .469rem;
-    --p-list-padding: .313rem .313rem;
-    --p-list-header-padding: .625rem 1.094rem .156rem 1.094rem;
-    --p-list-option-padding: .313rem .781rem;
-    --p-list-option-group-padding: .313rem .781rem;
-    --p-navigation-list-padding: .313rem .313rem;
-    --p-navigation-item-padding: .313rem .781rem;
+    --p-form-field-padding-y: .625rem;
+    --p-list-padding: .625rem 0;
+    --p-list-header-padding: .625rem 1.094rem 0 1.094rem;
+    --p-list-option-padding: .625rem 1.094rem;
+    --p-list-option-group-padding: .625rem 1.094rem;
+    --p-navigation-list-padding: .625rem 0;
+    --p-navigation-item-padding: .625rem 1.094rem;
     --p-navigation-item-gap: .625rem;
-    --p-navigation-submenu-label-padding: .313rem .781rem;
-    --p-overlay-popover-padding: .781rem;
-    --p-overlay-modal-padding: 1.406rem;
+    --p-navigation-submenu-label-padding: .625rem 1.094rem;
+    --p-overlay-popover-padding: 1.094rem;
+    --p-overlay-modal-padding: 1.563rem;
     --p-accordion-header-padding: 1.25rem;
-    --p-accordion-content-padding: 0 1.25rem 1.25rem 1.25rem;
-    --p-breadcrumb-padding: 1.094rem;
-    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + 1.172rem);
-    --p-card-body-padding: 1.406rem;
-    --p-carousel-indicator-list-padding: 1.25rem;
+    --p-accordion-content-padding: 1.25rem;
+    --p-breadcrumb-padding: 1.406rem;
+    --p-button-padding-x: 1.094rem;
+    --p-button-icon-only-width: calc(var(--p-button-font-size) * var(--p-typography-line-height) + 1.328rem);
+    --p-card-body-padding: 1.563rem;
+    --p-carousel-indicator-list-padding: 1.094rem;
     --p-chronoline-horizontal-event-content-padding: 1.094rem 0;
     --p-chronoline-vertical-event-content-padding: 0 1.094rem;
-    --p-datatable-header-padding: .625rem 1.094rem;
-    --p-datatable-header-cell-padding: .625rem 1.094rem;
-    --p-datatable-body-cell-padding: .625rem 1.094rem;
-    --p-datatable-footer-cell-padding: .625rem 1.094rem;
-    --p-datatable-footer-padding: .625rem 1.094rem;
-    --p-dataview-header-padding: .781rem 1.094rem;
-    --p-dataview-footer-padding: .781rem 1.094rem;
+    --p-datatable-header-padding: .781rem 1.094rem;
+    --p-datatable-header-cell-padding: .781rem 1.094rem;
+    --p-datatable-body-cell-padding: .781rem 1.094rem;
+    --p-datatable-footer-cell-padding: .781rem 1.094rem;
+    --p-datatable-footer-padding: .781rem 1.094rem;
+    --p-dataview-header-padding: 1.094rem 1.406rem;
+    --p-dataview-footer-padding: 1.094rem 1.406rem;
     --p-dataview-grid-column-padding: .313rem;
     --p-dataview-empty-message-padding: .781rem 1.094rem;
     --p-dataview-loader-padding: .781rem 1.094rem;
-    --p-datepicker-header-padding: 0 0 .625rem 0;
-    --p-datepicker-select-month-padding: .313rem .625rem;
-    --p-datepicker-select-year-padding: .313rem .625rem;
-    --p-datepicker-week-day-padding: .313rem;
-    --p-datepicker-date-padding: .313rem;
-    --p-datepicker-month-padding: .313rem;
-    --p-datepicker-buttonbar-padding: .625rem 0 0 0;
-    --p-datepicker-time-picker-padding: .625rem 0 0 0;
+    --p-datepicker-header-padding: 0 0 .781rem 0;
+    --p-datepicker-select-month-padding: .469rem .625rem;
+    --p-datepicker-select-year-padding: .469rem .625rem;
+    --p-datepicker-week-day-padding: .469rem;
+    --p-datepicker-date-padding: .469rem;
+    --p-datepicker-month-padding: .625rem;
+    --p-datepicker-buttonbar-padding: .781rem 0 0 0;
+    --p-datepicker-time-picker-padding: .781rem 0 0 0;
     --p-datepicker-touch-ui-date-padding: 1.25rem;
     --p-deferred-loading-padding: 1.25rem;
     --p-diagram-element-padding: .625rem .938rem;
     --p-diagram-overlay-padding: .156rem .469rem;
-    --p-divider-horizontal-padding: 0 1.094rem;
-    --p-divider-horizontal-content-padding: 0 .469rem;
-    --p-divider-vertical-padding: .469rem 0;
-    --p-divider-vertical-content-padding: .469rem 0;
+    --p-divider-horizontal-padding: 0 1.406rem;
+    --p-divider-horizontal-content-padding: 0 .781rem;
+    --p-divider-vertical-padding: 1.406rem 0;
+    --p-divider-vertical-content-padding: .781rem 0;
     --p-dock-padding: .625rem;
     --p-dock-item-padding: .625rem;
-    --p-fieldset-padding: 0 1.25rem 1.25rem 1.25rem;
-    --p-fieldset-legend-padding: .469rem .781rem;
+    --p-fieldset-padding: .781rem 1.25rem 1.25rem 1.25rem;
+    --p-fieldset-legend-padding: .625rem .938rem;
     --p-fileupload-header-padding: 1.25rem;
-    --p-fileupload-content-padding: 0 1.25rem 1.25rem 1.25rem;
+    --p-fileupload-content-padding: 1.25rem;
     --p-fileupload-file-padding: 1.094rem;
     --p-floatlabel-on-active-padding: 0 .156rem;
     --p-galleria-thumbnails-content-padding: 1.094rem .313rem;
     --p-galleria-caption-padding: 1.094rem;
     --p-galleria-indicator-list-padding: 1.094rem;
     --p-imagecompare-label-padding: .313rem .938rem;
-    --p-inputgroup-addon-padding: 0 .625rem;
+    --p-inputgroup-addon-padding: .625rem .625rem;
     --p-keypad-padding: .625rem;
     --p-keypad-prompt-padding: .313rem 0;
     --p-keypad-key-padding: .469rem 0;
     --p-lifecycle-name-padding: 0 0 .313rem 0;
     --p-lifecycle-result-padding: .313rem .781rem;
     --p-log-item-gap: .625rem;
-    --p-megamenu-horizontal-orientation-padding: .469rem .781rem;
-    --p-menubar-padding: .469rem .781rem;
-    --p-multiselect-list-header-padding: .625rem .625rem .156rem 1.094rem;
+    --p-megamenu-horizontal-orientation-padding: .781rem 1.094rem;
+    --p-megamenu-base-item-padding: .781rem 1.094rem;
+    --p-menubar-padding: .781rem 1.094rem;
+    --p-menubar-base-item-padding: .781rem 1.094rem;
     --p-multiselect-option-gap: .625rem;
     --p-notificationbar-padding: 1.25rem 1.563rem;
     --p-organigram-node-padding: .625rem;
-    --p-paginator-padding: .469rem 1.094rem;
+    --p-paginator-padding: .625rem 1.094rem;
     --p-paginator-nav-button-width: calc(var(--p-paginator-nav-button-font-size) * var(--p-typography-line-height) + 1.172rem);
     --p-paginator-nav-button-height: calc(var(--p-paginator-nav-button-font-size) * var(--p-typography-line-height) + 1.172rem);
     --p-panel-header-padding: 1.25rem;
-    --p-panel-toggleable-header-padding: .469rem 1.25rem;
-    --p-panel-content-padding: 0 1.25rem 1.25rem 1.25rem;
-    --p-panel-footer-padding: 0 1.25rem 1.25rem 1.25rem;
+    --p-panel-toggleable-header-padding: .313rem 1.25rem;
+    --p-panel-content-padding: 1.25rem;
+    --p-panel-footer-padding: 1.25rem;
     --p-panelmenu-panel-padding: .313rem .313rem;
     --p-panelmenu-item-gap: .625rem;
     --p-schedule-header-cell-padding: .625rem;
@@ -4255,67 +4232,58 @@ THE SOFTWARE.
     --p-selectmanycheckbox-cell-padding: .625rem;
     --p-selectmanycheckbox-group-padding: .625rem .625rem .625rem 0;
     --p-selectoneradio-cell-padding: .625rem;
-    --p-tabmenu-item-padding: 1.25rem 1.406rem;
+    --p-tabmenu-item-padding: 1.094rem 1.406rem;
     --p-tabmenu-item-gap: .625rem;
-    --p-tabs-tab-padding: 1.094rem 1.25rem;
+    --p-tabs-tab-padding: 1.094rem 1.406rem;
     --p-tabs-tabpanel-padding: .938rem 1.25rem 1.25rem 1.25rem;
     --p-tabs-nav-button-width: 2.813rem;
     --p-tagcloud-padding: 1.25rem;
     --p-tagcloud-item-padding: .156rem .469rem;
     --p-timeline-item-padding: .313rem .625rem;
-    --p-togglebutton-padding: .313rem;
-    --p-togglebutton-content-padding: .156rem .781rem;
+    --p-togglebutton-padding: .625rem 1.094rem;
     --p-toolbar-padding: .781rem;
     --p-tree-padding: 1.094rem;
-    --p-tree-node-padding: .313rem .625rem;
+    --p-tree-node-padding: .469rem .625rem;
     --p-tree-horizontal-node-padding: .625rem .938rem;
-    --p-treetable-header-padding: .625rem 1.094rem;
-    --p-treetable-header-cell-padding: .625rem 1.094rem;
-    --p-treetable-body-cell-padding: .625rem 1.094rem;
-    --p-treetable-footer-cell-padding: .625rem 1.094rem;
-    --p-treetable-footer-padding: .625rem 1.094rem;
+    --p-treetable-header-padding: .781rem 1.094rem;
+    --p-treetable-header-cell-padding: .781rem 1.094rem;
+    --p-treetable-body-cell-padding: .781rem 1.094rem;
+    --p-treetable-footer-cell-padding: .781rem 1.094rem;
+    --p-treetable-footer-padding: .781rem 1.094rem;
     --p-wizard-step-padding: .938rem 1.25rem;
 }
-
 }
 
-
-/* Security palette and shell tokens */
+/* The grid follows the active surface palette. The glow follows the primary swatch.
+   All artwork is CSS so the theme can be installed as a single Faces resource. */
 @layer primefaces.tokens {
-:root {
-    --app-body-bg: var(--brand-ground);
-}
+    :root {
+        --quarkus-ground: light-dark(var(--p-surface-50), var(--p-surface-950));
+        --quarkus-grid: color-mix(in srgb, var(--p-text-color) 5%, transparent);
+        --quarkus-glow: color-mix(in srgb, var(--p-primary-color) 12%, transparent);
+        --p-document-background:
+            radial-gradient(ellipse 52rem 32rem at 50% 0%, var(--quarkus-glow), transparent 80%),
+            linear-gradient(to right, var(--quarkus-grid) 1px, transparent 1px) 50% 0 / 2rem 2rem,
+            linear-gradient(to bottom, var(--quarkus-grid) 1px, transparent 1px) 50% 0 / 2rem 2rem,
+            var(--quarkus-ground);
+        --app-body-bg: var(--quarkus-ground);
+        --app-header-background: var(--p-content-background);
+        --app-menu-background: color-mix(in srgb, var(--p-primary-color) 3%, var(--p-content-background));
+        --app-menu-hover-background: color-mix(in srgb, var(--p-primary-color) 12%, var(--p-content-background));
+        --app-footer-background: var(--p-content-background);
+    }
 
-:root {
-    --brand-contrast: light-dark(#fff, #212529);
-    --brand-ground: light-dark(#f8f9fa, #121212);
-    --brand-card: light-dark(#fff, #1e1e1e);
-    --brand-border: light-dark(#dee2e6, #383838);
-    --brand-hover: light-dark(#e9ecef, rgb(255 255 255 / 3%));
-    --brand-text: light-dark(#495057, rgb(255 255 255 / 87%));
-    --brand-muted: light-dark(#6c757d, rgb(255 255 255 / 60%));
-    --app-brand-gradient: linear-gradient(135deg, #4f46e5, #7c3aed 50%, #06b6d4);
-}
-
-:root,
-[data-p-scope] {
-    --app-header-background: color-mix(in srgb, var(--p-card-background) 85%, transparent);
-    --app-header-color: var(--p-text-color);
-    --app-menu-background: var(--p-card-background);
-    --app-menu-color: var(--p-text-color);
-    --app-menu-hover-background: color-mix(in srgb, var(--p-primary-color) 12%, transparent);
-    --app-menu-hover-color: var(--p-text-color);
-    --app-footer-color: var(--p-text-muted-color);
-    --app-footer-background: transparent;
-}
-
-/* User-selected colors apply to both the shell and scoped component tokens. */
-:root[data-user-surface] {
-    --brand-ground: light-dark(var(--p-surface-50), var(--p-surface-950));
-    --brand-card: light-dark(var(--p-surface-0), var(--p-surface-900));
-    --brand-border: light-dark(var(--p-surface-200), var(--p-surface-700));
-    --brand-hover: light-dark(var(--p-surface-100), var(--p-surface-800));
-    --brand-text: light-dark(var(--p-surface-900), var(--p-surface-50));
-    --brand-muted: light-dark(var(--p-surface-600), var(--p-surface-300));
-}
+    /* Status colors remain distinct when the user changes the primary swatch. */
+    [data-request-stage="new"] {
+        --app-stage-icon-background: color-mix(in srgb, var(--p-blue-500) 12%, transparent);
+        --app-stage-icon-color: light-dark(var(--p-blue-700), var(--p-blue-300));
+    }
+    [data-request-stage="in-progress"] {
+        --app-stage-icon-background: color-mix(in srgb, var(--p-orange-500) 12%, transparent);
+        --app-stage-icon-color: light-dark(var(--p-orange-700), var(--p-orange-300));
+    }
+    [data-request-stage="resolved"] {
+        --app-stage-icon-background: color-mix(in srgb, var(--p-green-500) 12%, transparent);
+        --app-stage-icon-color: light-dark(var(--p-green-700), var(--p-green-300));
+    }
 }

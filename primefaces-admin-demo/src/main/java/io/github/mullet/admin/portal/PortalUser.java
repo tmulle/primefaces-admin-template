@@ -38,10 +38,10 @@ public class PortalUser extends CurrentUser {
         if (isDevelopment() && isAuthenticated() && "jordan".equals(getUsername())) {
             return "Jordan Lee";
         }
-        return isDemoUser() ? "Samanta Rivera" : getUsername();
+        return isDemoUser() ? "Samantha Rivera" : getUsername();
     }
 
     private boolean isDemoUser() {
-        return isDevelopment() && !isGuest() && "samanta".equals(getUsername());
+        return isDevelopment() && !isGuest() && "samantha".equals(getUsername());
     }
 }

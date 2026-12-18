@@ -1,4 +1,4 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite"
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite" xmlns:h="jakarta.faces.html" xmlns:pt="jakarta.faces.passthrough"
       xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
 <cc:interface/>
 <cc:implementation>
@@ -6,8 +6,7 @@
         <div class="flex align-items-center justify-content-between">
             <h5 class="m-0"><i class="pi pi-clock mr-2" aria-hidden="true"/>#{preferencesView.labels.dtHeading}</h5>
             <p:commandButton id="reset" icon="pi pi-refresh" value="#{preferencesView.labels.dtReset}" styleClass="p-button-text p-button-sm"
-                             process="@this" action="#{preferencesView.time.reset}" update="@(.dt-editor) @(.dt-state)"
-                             oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                             process="@this" action="#{preferencesView.time.reset}" update="@(.dt-editor) @(.dt-state) @(.dt-stamp)"/>
         </div>
         <div>
             <p:outputLabel for="mode" value="#{preferencesView.labels.dtZone}" styleClass="block mb-2"/>
@@ -15,7 +14,7 @@
                 <f:selectItem itemValue="browser" itemLabel="#{preferencesView.labels.dtBrowser} (#{preferencesView.time.browserZone})"/>
                 <f:selectItem itemValue="utc" itemLabel="UTC"/>
                 <f:selectItem itemValue="custom" itemLabel="#{preferencesView.labels.dtCustom}"/>
-                <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                <p:ajax process="@this @(.dt-pattern)" update="@(.dt-editor) @(.dt-state) @(.dt-stamp)"/>
             </p:selectOneMenu>
         </div>
         <ui:fragment rendered="#{preferencesView.time.mode eq 'custom'}">
@@ -24,7 +23,7 @@
                 <p:selectOneMenu panelStyleClass="dt-options" id="zone" value="#{preferencesView.time.customZone}" styleClass="w-full"
                                  filter="true" filterMatchMode="contains" autoWidth="false">
                     <f:selectItems value="#{preferencesView.time.zoneChoices}"/>
-                    <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                    <p:ajax process="@this @(.dt-pattern)" update="@(.dt-editor) @(.dt-state) @(.dt-stamp)"/>
                 </p:selectOneMenu>
             </div>
         </ui:fragment>
@@ -37,7 +36,9 @@
                     <f:selectItem itemValue="medium" itemLabel="#{preferencesView.labels.dtMedium}"/>
                     <f:selectItem itemValue="long" itemLabel="#{preferencesView.labels.dtLong}"/>
                     <f:selectItem itemValue="full" itemLabel="#{preferencesView.labels.dtFull}"/>
-                    <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                    <f:selectItem itemValue="iso" itemLabel="#{preferencesView.labels.dtIso}"/>
+                    <f:selectItem itemValue="custom" itemLabel="#{preferencesView.labels.dtPattern}"/>
+                    <p:ajax process="@this @(.dt-pattern)" update="@(.dt-editor) @(.dt-state) @(.dt-stamp)"/>
                 </p:selectOneMenu>
             </div>
             <div class="flex-1">
@@ -46,21 +47,48 @@
                     <f:selectItem itemValue="default" itemLabel="#{preferencesView.labels.dtLocale}"/>
                     <f:selectItem itemValue="12" itemLabel="#{preferencesView.labels.dt12}"/>
                     <f:selectItem itemValue="24" itemLabel="#{preferencesView.labels.dt24}"/>
-                    <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+                    <f:selectItem itemValue="iso" itemLabel="#{preferencesView.labels.dtIso}"/>
+                    <f:selectItem itemValue="custom" itemLabel="#{preferencesView.labels.dtPattern}"/>
+                    <p:ajax process="@this @(.dt-pattern)" update="@(.dt-editor) @(.dt-state) @(.dt-stamp)"/>
                 </p:selectOneMenu>
             </div>
         </div>
+        <ui:fragment rendered="#{preferencesView.time.dateStyle eq 'custom'}">
+            <div>
+                <p:outputLabel for="datePattern" value="#{preferencesView.labels.dtDatePattern}" styleClass="block mb-2"/>
+                <p:inputText id="datePattern" value="#{preferencesView.time.datePattern}" styleClass="w-full dt-pattern"
+                             maxlength="#{preferencesView.time.patternLimit}" placeholder="yyyy-MM-dd"
+                             pt:data-field="datePattern">
+                    <p:ajax event="input" delay="250" process="@this" update="@(.dt-state) @(.dt-preview) @(.dt-stamp)"/>
+                </p:inputText>
+                <small class="block mt-1 text-color-secondary">#{preferencesView.labels.dtDatePatternHint}</small>
+            </div>
+        </ui:fragment>
+        <ui:fragment rendered="#{preferencesView.time.clock eq 'custom'}">
+            <div>
+                <p:outputLabel for="timePattern" value="#{preferencesView.labels.dtTimePattern}" styleClass="block mb-2"/>
+                <p:inputText id="timePattern" value="#{preferencesView.time.timePattern}" styleClass="w-full dt-pattern"
+                             maxlength="#{preferencesView.time.patternLimit}" placeholder="HH:mm:ss"
+                             pt:data-field="timePattern">
+                    <p:ajax event="input" delay="250" process="@this" update="@(.dt-state) @(.dt-preview) @(.dt-stamp)"/>
+                </p:inputText>
+                <small class="block mt-1 text-color-secondary">#{preferencesView.labels.dtTimePatternHint}</small>
+            </div>
+        </ui:fragment>
         <div class="flex flex-wrap gap-3">
-            <p:selectBooleanCheckbox id="seconds" value="#{preferencesView.time.showSeconds}" itemLabel="#{preferencesView.labels.dtSeconds}">
-                <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+            <p:selectBooleanCheckbox id="seconds" disabled="#{preferencesView.time.clock eq 'custom' or preferencesView.time.clock eq 'iso'}" value="#{preferencesView.time.showSeconds}" itemLabel="#{preferencesView.labels.dtSeconds}">
+                <p:ajax process="@this @(.dt-pattern)" update="@(.dt-editor) @(.dt-state) @(.dt-stamp)"/>
             </p:selectBooleanCheckbox>
-            <p:selectBooleanCheckbox id="suffix" value="#{preferencesView.time.showTimeZone}" itemLabel="#{preferencesView.labels.dtShowZone}">
-                <p:ajax process="@this" update="@(.dt-editor) @(.dt-state)" oncomplete="if (!args.validationFailed) AdminTime.refresh()"/>
+            <p:selectBooleanCheckbox id="suffix" disabled="#{preferencesView.time.clock eq 'iso'}" value="#{preferencesView.time.showTimeZone}" itemLabel="#{preferencesView.labels.dtShowZone}">
+                <p:ajax process="@this @(.dt-pattern)" update="@(.dt-editor) @(.dt-state) @(.dt-stamp)"/>
             </p:selectBooleanCheckbox>
         </div>
         <div class="surface-ground border-round p-3">
             <span class="block text-sm text-color-secondary mb-1">#{preferencesView.labels.dtPreview}</span>
-            <span class="dt-preview font-medium"></span>
+            <h:outputText id="preview" value="#{preferencesView.timePreview}" pt:role="status"
+                          styleClass="dt-preview font-medium #{preferencesView.time.hasValidPatterns() ? '' : 'p-error'}"
+                          pt:data-zone="#{preferencesView.time.zoneId}" pt:aria-live="polite"
+                          pt:aria-invalid="#{not preferencesView.time.hasValidPatterns()}" style="overflow-wrap:anywhere"/>
         </div>
     </p:outputPanel>
 </cc:implementation>

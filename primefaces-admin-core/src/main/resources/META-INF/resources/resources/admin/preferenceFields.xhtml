@@ -11,8 +11,7 @@
             <h5><p:outputLabel for="language" value="#{preferencesView.labels.language}"/></h5>
             <p:selectOneMenu id="language" value="#{preferencesView.languageTag}" panelStyleClass="dt-options" styleClass="w-full">
                 <f:selectItems value="#{i18n.languages}"/>
-                <p:ajax process="@this" update="@(.preference-language) @(.dt-editor) @(.dt-state) @(.preference-actions) @(.layout-options)"
-                        oncomplete="AdminTime.refresh()"/>
+                <p:ajax process="@this @(.dt-pattern)" update="@(.preference-language) @(.dt-editor) @(.dt-state) @(.preference-actions) @(.layout-options) @(.dt-stamp)"/>
             </p:selectOneMenu>
             <hr/>
         </p:outputPanel>

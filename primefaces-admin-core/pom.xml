@@ -72,6 +72,16 @@
         </dependency>
     </dependencies>
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- Dev mode can load core directly from target/classes without a JAR manifest. -->
+            <resource>
+                <directory>src/main/filtered-resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <!-- Copy only the notices. Registering the repository root as a resource
                  directory would make Quarkus dev mode watch build output recursively. -->

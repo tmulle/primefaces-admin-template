@@ -34,13 +34,15 @@
                     <p:tag value="#{ticket.statusLabel}" severity="#{ticket.severity}"/>
                 </p:column>
                 <p:column headerText="#{msg.actions}" style="width:9rem" exportable="false">
-                    <p:commandButton title="#{msg.edit}" icon="pi pi-pencil" process="@this" update=":editor"
-                                     resetValues="true" action="#{requestView.edit(ticket)}"
-                                     oncomplete="AdminChanges.reset('editor'); PF('editDialog').show()" styleClass="p-button-text"/>
-                    <p:commandButton title="#{msg.delete}" icon="pi pi-trash" process="@this" styleClass="p-button-text"
-                                     action="#{requestView.delete(ticket)}">
-                        <p:confirm header="#{msg.deleteRequest}" message="#{i18n.format('deletePrompt', ticket.id.toString())}"/>
-                    </p:commandButton>
+                    <div class="flex gap-2">
+                        <p:commandButton title="#{msg.edit}" icon="pi pi-pencil" process="@this" update=":editor"
+                                         resetValues="true" action="#{requestView.edit(ticket)}"
+                                         oncomplete="AdminChanges.reset('editor'); PF('editDialog').show()" styleClass="p-button-text p-button-warning"/>
+                        <p:commandButton title="#{msg.delete}" icon="pi pi-trash" process="@this" styleClass="p-button-text p-button-danger"
+                                         action="#{requestView.delete(ticket)}">
+                            <p:confirm header="#{msg.deleteRequest}" message="#{i18n.format('deletePrompt', ticket.id.toString())}"/>
+                        </p:commandButton>
+                    </div>
                 </p:column>
                 <p:rowExpansion>
                     <div class="p-3"><strong>#{msg.details}</strong><p class="mt-2"><h:outputText value="#{ticket.details}"/></p></div>

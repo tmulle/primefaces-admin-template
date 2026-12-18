@@ -28,6 +28,13 @@ under the admin library, and CDI services under io.github.mullet.admin.
 See the [starter architecture](../primefaces-admin-starter/ARCHITECTURE.md)
 and [demo security examples](../primefaces-admin-demo/SECURITY.md).
 
+The shared About page reads committed date and time preferences from the
+session. The view-scoped editor owns the draft. The
+[timestamp converter](../primefaces-admin-starter/ARCHITECTURE.md#displaying-timestamps)
+formats page values and the editor uses the same Java formatting rules.
+Applications provide the `dtLocale`, `dtIso` and `dtPattern` message keys
+for the [regional summary](../primefaces-admin-starter/ARCHITECTURE.md#reading-the-regional-summary).
+
 To generate a standalone application from the starter, follow the
 [Maven archetype guide](../primefaces-admin-archetype/README.md).
 

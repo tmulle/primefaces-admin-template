@@ -4,7 +4,7 @@ Reference application preserving the dashboard, CRUD, localization examples and 
 
 Both applications use the same [PrimeFaces Admin Core](../primefaces-admin-core/README.md)
 JAR. The demo also uses [PrimeFaces Admin Themes](../primefaces-admin-themes/README.md)
-for Ocean and Security. From this directory, install both dependencies.
+for Ocean and Quarkus. From this directory, install both dependencies.
 Repeat after editing either library and restart dev mode. After migrating
 from local theme files, run `./mvnw clean` once before starting the demo.
 
@@ -29,6 +29,12 @@ required dependencies and activates the matching Quarkus configuration.
 | FORM | `./mvnw -Pform quarkus:dev` | Use the avatar menu to sign in through the themed form. |
 | OIDC | `./mvnw -Poidc quarkus:dev` | Start Docker or Podman first. Use the avatar menu to sign in through Keycloak Dev Services. |
 
+**OIDC in development (Quarkus 4 and 3.40.1.2).** If Docker and Podman are unavailable
+and no external issuer is configured, Quarkus can start its lightweight OIDC provider.
+A login screen with `alice`, `bob` and **Custom user** identifies this provider.
+It does not import the Keycloak realm or its demo accounts. To test the supplied users,
+roles and Keycloak sign-out, stop dev mode, start Docker or Podman, then restart dev mode.
+
 To switch, press Ctrl+C and restart with another command. Close all private
 windows and open a fresh private session to clear cached BASIC credentials.
 The following accounts work in BASIC, FORM and OIDC. See
@@ -37,7 +43,7 @@ The following accounts work in BASIC, FORM and OIDC. See
 | Username | Password | Roles | Administration | User-only | Either role | Both roles |
 | --- | --- | --- | --- | --- | --- | --- |
 | alex | user-demo | user | 403 | Allowed | Allowed | 403 |
-| samanta | admin-demo | admin | Allowed | 403 | Allowed | 403 |
+| samantha | admin-demo | admin | Allowed | 403 | Allowed | 403 |
 | jordan | both-demo | admin, user | Allowed | Allowed | Allowed | Allowed |
 
 Use **My profile** to compare access, or open [Either role](http://localhost:8083/examples/either-role.xhtml)
@@ -129,8 +135,20 @@ node scripts/preferences.cjs
 node scripts/date-time.cjs
 ```
 
-Set `BASE_URL` to test another local port. These checks use the dev accounts
-and change only their test session's in-memory requests.
+Set `BASE_URL` to test another local port.
+
+### Check account preferences
+
+Run `node scripts/preference-accounts.cjs` against a freshly started FORM demo
+with the default in-memory store. Run it separately from other browser checks.
+It saves different settings for Alex and Samantha, switches accounts in one
+browser, verifies both sign-ins and checks the guest settings after every logout.
+It leaves the two test accounts customized until the demo restarts.
+
+To try it manually, save a guest theme, then sign in as `alex` and choose another
+theme and language. **My profile → Security identity** shows the storage provider.
+Sign out to return to the guest theme. Sign in as `samantha` to verify she has her
+own settings. The light/dark button saves immediately for the current visitor.
 
 ## Language and regional formats
 
@@ -142,21 +160,30 @@ across the page with a reload. Cancel restores the previous settings.
 See [Editing preferences](ARCHITECTURE.md#editing-preferences) for custom pages
 and backend storage.
 
-In development, the dashboard's **Regional formats** card uses the selected locale
-for both decimal formatting and the sample currency. Changing regions does
-not perform an exchange-rate conversion. The timestamp uses the browser
-time zone with UTC as a fallback. Try the examples, form validation, save and
-delete actions, and the three error previews in both languages.
+Open **About → Regional settings** to see the saved date, time, number and
+currency formats. The currency example uses the locale's currency without
+converting the amount. Try these changes under **Preferences → Date and time**.
+
+1. Set both formats to **ISO 8601** and the zone to UTC. The preview ends
+   in `Z`. Save and check that the About label reads **ISO 8601**.
+2. Change the zone to America/New_York. Save and compare the offset.
+   The label stays **ISO 8601**.
+3. Try **Custom** with `dd MMM yyyy` and `HH:mm:ss`. The sample refreshes
+   after typing pauses. Cancel to keep ISO or save to see **Custom**.
+4. Reset the editor and save to restore **Locale default**.
+
+The session countdown continues independently of the preview.
+[Timestamp examples](ARCHITECTURE.md#displaying-timestamps) cover the supported
+patterns, application defaults and standard Faces converters.
 
 ## Customize the theme
 
-Open Preferences and select a theme. Ocean and Security are complete
+Open Preferences and select a theme. Ocean and Quarkus are complete
 PrimeFaces 17 themes alongside the six built-ins. Switching away from Glass
 replaces its wallpaper. Preview colors independently for each theme, then
 save the active selection or cancel to restore the previous appearance.
 
 See the [theme files and installation guide](../primefaces-admin-themes/README.md).
-The demo keeps its shield logo treatment in `resources/admin/application.css`.
 The core shell reads navigation and surface tokens from the active theme.
 
 This application builds as `io.github.mullet:primefaces-admin-demo`.

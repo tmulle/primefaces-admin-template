@@ -117,7 +117,7 @@ quarkus.oidc.logout.post-logout-path=/index.xhtml
 %prod.quarkus.oidc.credentials.secret=${OIDC_CLIENT_SECRET}
 '''
 ]
-settings.append("\n# See SECURITY.md for ${auth} authentication and deployment settings.\n" + config[auth], 'UTF-8')
+settings.append("\n# See SECURITY.md for ${auth} authentication and deployment settings.\napp.auth.mode=${auth}\n" + config[auth], 'UTF-8')
 if (localUsers) {
     // A packaged login mechanism still needs a provider. Supply no default identities.
     settings.append("""
@@ -169,7 +169,7 @@ Run `./mvnw quarkus:dev` from the project root. ${intro[auth]}
 | Username | Development password | Roles | Profile | Administration |
 | --- | --- | --- | --- | --- |
 | alex | user-demo | user | Allowed | Denied |
-| samanta | admin-demo | admin | Allowed | Allowed |
+| samantha | admin-demo | admin | Allowed | Allowed |
 | jordan | both-demo | admin, user | Allowed | Allowed |
 
 Test `/profile.xhtml` and `/admin/index.xhtml` with each role. ${deployment}

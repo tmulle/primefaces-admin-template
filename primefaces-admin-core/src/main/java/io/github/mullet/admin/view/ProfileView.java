@@ -1,4 +1,4 @@
-package io.github.mullet.admin.examples;
+package io.github.mullet.admin.view;
 
 import java.time.Instant;
 import java.util.List;

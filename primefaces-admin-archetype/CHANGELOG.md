@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Share the About page, runtime information and signed-in profile through core.
+- Separate guest browser preferences from signed-in storage. Persist the
+  quick appearance switch independently of editor drafts.
+- Format timestamps in Java with AJAX previews, custom patterns and ISO 8601
+  options. Show ISO 8601 on About when both saved selectors use it.
+- Keep the idle warning countdown live across tabs.
+
 - Upgrade PrimeFaces to 17.0.0-M2 and Quarkiverse PrimeFaces to 4.17.0-M2.
   Reinstall the core and archetype snapshots before generating a new portal.
 - Include the MIT license and third-party notices in the source distribution,
@@ -17,7 +24,7 @@
   application resources. Keep a provider available with no default production
   users for generated form and Basic applications.
 - Support complete PrimeFaces theme files. The optional themes JAR supplies
-  Ocean and Security. Application-specific styles live in `application.css`.
+  Ocean and Quarkus. Application-specific styles live in `application.css`.
 - Hide empty preferences panels and restore keyboard focus when closing the
   editor. Add browser checks for responsive navigation and packaged applications.
 - Add baseline browser response headers and a repeatable [release check](RELEASE.md).

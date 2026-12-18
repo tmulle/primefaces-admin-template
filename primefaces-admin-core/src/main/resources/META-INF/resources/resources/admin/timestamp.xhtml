@@ -1,21 +1,33 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:cc="jakarta.faces.composite"
-      xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+      xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
 <cc:interface>
-    <cc:attribute name="value" type="java.time.Instant" required="true"/>
+    <cc:attribute name="value" required="true"/>
+    <cc:attribute name="sourceZone"/>
     <cc:attribute name="type" default="both"/>
     <cc:attribute name="timeZone"/>
     <cc:attribute name="dateStyle"/>
+    <cc:attribute name="datePattern"/>
+    <cc:attribute name="timePattern"/>
     <cc:attribute name="showSeconds" type="java.lang.Boolean"/>
     <cc:attribute name="showTimeZone" type="java.lang.Boolean"/>
 </cc:interface>
 <cc:implementation>
     <ui:fragment rendered="#{not empty cc.attrs.value}">
-        <time datetime="#{cc.attrs.value}" data-local-time="true" data-type="#{cc.attrs.type}"
-              data-time-zone="#{cc.attrs.timeZone}" data-date-style="#{cc.attrs.dateStyle}"
-              data-seconds="#{cc.attrs.showSeconds}" data-show-zone="#{cc.attrs.showTimeZone}">
-            <h:outputText value="#{dateTimePreferences.formatForView(cc.attrs.value, cc.attrs.type, cc.attrs.timeZone,
-                cc.attrs.dateStyle, cc.attrs.showSeconds, cc.attrs.showTimeZone)}"/>
-        </time>
+        <h:panelGroup id="stamp" styleClass="dt-stamp">
+            <time datetime="#{preferencesView.instant(cc.attrs.value, cc.attrs.sourceZone)}" data-local-time="true"
+                  data-zone="#{empty cc.attrs.timeZone ? preferencesView.displayTime.zoneId : cc.attrs.timeZone}">
+                <h:outputText value="#{cc.attrs.value}" converter="admin.timestamp">
+                    <f:attribute name="sourceZone" value="#{cc.attrs.sourceZone}"/>
+                    <f:attribute name="type" value="#{cc.attrs.type}"/>
+                    <f:attribute name="timeZone" value="#{cc.attrs.timeZone}"/>
+                    <f:attribute name="dateStyle" value="#{cc.attrs.dateStyle}"/>
+                    <f:attribute name="datePattern" value="#{cc.attrs.datePattern}"/>
+                    <f:attribute name="timePattern" value="#{cc.attrs.timePattern}"/>
+                    <f:attribute name="showSeconds" value="#{cc.attrs.showSeconds}"/>
+                    <f:attribute name="showTimeZone" value="#{cc.attrs.showTimeZone}"/>
+                </h:outputText>
+            </time>
+        </h:panelGroup>
     </ui:fragment>
 </cc:implementation>
 </html>

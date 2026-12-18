@@ -28,7 +28,7 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
             await guest.locator('h2#development-accounts').waitFor();
             table = await guest.locator('table').first().innerText();
         }
-        for (const [username, password, status] of [['alex', 'user-demo', 403], ['samanta', 'admin-demo', 200], ['jordan', 'both-demo', 200]]) {
+        for (const [username, password, status] of [['alex', 'user-demo', 403], ['samantha', 'admin-demo', 200], ['jordan', 'both-demo', 200]]) {
             if (table !== undefined) assert(table.includes(username) && table.includes(password));
             const page = await browser.newPage({ baseURL, locale: 'en-US',
                 timezoneId: 'America/New_York',
@@ -46,6 +46,11 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
                 await page.click(form ? 'form[action*="j_security_check"] button' : '#kc-login');
             }
             await page.waitForURL('**/profile.xhtml');
+            assert.equal(await page.locator('#identity-panel .auth-mode').getAttribute('data-mode'), mode);
+            assert.match(await page.locator('#profile-roles').innerText(), /admin|user/);
+            await page.locator('#session-panel [role=timer]').first().waitFor();
+            assert.equal(await page.locator('#oidc-panel').count(), mode === 'oidc' ? 1 : 0);
+            assert.equal(await page.locator('#access-panel').count(), 0);
             if (mode === 'form') {
                 const cookies = await page.context().cookies();
                 assert(cookies.some(cookie => cookie.name.endsWith('-auth') && cookie.httpOnly));

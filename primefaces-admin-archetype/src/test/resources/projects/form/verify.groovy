@@ -11,5 +11,5 @@ assert read('SECURITY.md').contains('## Development accounts')
 assert read('scripts/smoke.cjs').contains("const auth = 'form';")
 assert read('src/main/resources/application.properties').contains('quarkus.security.users.embedded.enabled=true')
 assert !read('src/main/resources/application.properties').contains('admin-demo')
-assert read('config/application.properties').contains('%dev.quarkus.security.users.embedded.users.samanta=')
+assert read('config/application.properties').contains('%dev.quarkus.security.users.embedded.users.samantha=')
 return true

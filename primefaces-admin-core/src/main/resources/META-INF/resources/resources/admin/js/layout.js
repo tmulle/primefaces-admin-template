@@ -13,24 +13,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const panel = find('topbar-menu');
     const gear = find('layout-config-button');
     const editor = find('preferences');
-    const scheme = find('scheme-toggle');
+    const guest = document.querySelector('.dt-state')?.dataset.local === 'true';
     const system = matchMedia('(prefers-color-scheme: dark)');
 
     function refreshScheme() {
         const value = getComputedStyle(document.documentElement).colorScheme;
         const night = value === 'dark' || (value !== 'light' && system.matches);
         const action = night ? 'light' : 'dark';
-        scheme.dataset.target = action;
-        scheme.title = scheme.dataset[action];
-        scheme.setAttribute('aria-label', scheme.title);
-        scheme.querySelector('i').className = night ? 'pi pi-sun' : 'pi pi-moon';
+        for (const scheme of document.querySelectorAll('.scheme-toggle')) {
+            scheme.dataset.target = action;
+            scheme.title = scheme.dataset[action];
+            scheme.setAttribute('aria-label', scheme.title);
+            scheme.querySelector('i').className = night ? 'pi pi-sun' : 'pi pi-moon';
+        }
         const color = document.querySelector('meta[name="theme-color"]');
         if (color) color.content = getComputedStyle(shell.querySelector('header')).backgroundColor;
     }
-    scheme.addEventListener('click', () => {
-        document.documentElement.style.colorScheme = scheme.dataset.target;
-        document.dispatchEvent(new Event('p-theme-change'));
+    document.addEventListener('click', ({target}) => {
+        const button = target.closest('.scheme-toggle');
+        if (button) AdminEditor.switchScheme(button.dataset.target);
     });
+    $(document).on('pfAjaxComplete', refreshScheme);
     document.addEventListener('p-theme-change', refreshScheme);
     system.addEventListener('change', refreshScheme);
     refreshScheme();
@@ -45,10 +48,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function showNav(show) {
         nav.hidden = !show;
         trigger.setAttribute('aria-expanded', String(show));
-        shell.toggleAttribute('data-sidebar', show && pinned());
     }
 
-    // Inline groups remember their state within the tab. Flyouts start closed.
+    // Guest inline groups remember their state within the tab. Flyouts start closed.
     function arrange() {
         // PrimeFaces paints the bar backdrop on a pseudo-element so the flyout
         // can filter the page behind it. A drawer is itself the overlay.
@@ -58,11 +60,10 @@ document.addEventListener('DOMContentLoaded', () => {
         for (const flyout of nav.querySelectorAll(':scope > details > .flyout')) {
             flyout.classList.toggle('p-backdrop-overlay', bar);
         }
-        trigger.hidden = bar;
         showNav(bar || pinned());
         let saved = [];
         try {
-            const ids = JSON.parse(sessionStorage.getItem(key));
+            const ids = guest && JSON.parse(sessionStorage.getItem(key));
             if (Array.isArray(ids)) saved = ids;
         } catch { /* Storage is optional. */ }
         for (const group of groups) {
@@ -71,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     for (const group of groups) {
         group.addEventListener('toggle', () => {
-            if (horizontal()) return;
+            if (!guest || horizontal()) return;
             try {
                 sessionStorage.setItem(key, JSON.stringify(groups.filter(g => g.open).map(g => g.id)));
             } catch { /* Navigation also works without storage. */ }
@@ -81,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     narrow.addEventListener('change', arrange);
     document.addEventListener('portal-navigation-change', arrange);
     arrange();
+    shell.setAttribute('data-nav-ready', '');
 
     function closeNavigation() {
         if (horizontal()) groups.forEach(group => group.open = false);
@@ -124,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!nav.contains(target) && !trigger.contains(target)) closeNavigation();
         // Date selectors can attach their suggestion list outside the preference editor.
         if (editor?.classList.contains('layout-config-active') &&
-            !target.closest('#preferences, #layout-config-button, .account-preferences, .dt-options')) {
+            !target.closest('.scheme-toggle, #preferences, #layout-config-button, .account-preferences, .dt-options')) {
             AdminEditor.cancel();
         }
     });

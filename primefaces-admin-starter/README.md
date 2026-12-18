@@ -28,6 +28,13 @@ The sidebar offers color scheme, language, date/time and navigation. To enable t
 PrimeFaces configurator, set `app.features.theme-preferences=true`.
 See [Editing preferences](ARCHITECTURE.md#editing-preferences) to replace
 the sidebar with your own page and connect a storage provider.
+Guests save preferences in the browser. Signed-in users get a separate in-memory
+store by default. See [Storage](ARCHITECTURE.md#storage) for expiration, capacity
+and durable providers. The reusable `<a:themeToggle/>` saves immediately.
+
+Use **About → Regional settings** to check saved date and time preferences.
+[Compare the labels](ARCHITECTURE.md#reading-the-regional-summary) and
+[format a timestamp](ARCHITECTURE.md#displaying-timestamps) on a new page.
 
 ## Start a separate application
 
@@ -48,7 +55,7 @@ port if running two applications at once.
 The [separate demo](../primefaces-admin-demo/README.md) retains the dashboard,
 service requests, table, board, wizard, regional formatting and theme switcher.
 Browse [optional theme files](../primefaces-admin-themes/README.md) to install
-Ocean or Faces Security. Generated projects include one only when you supply its file.
+Ocean or Quarkus. Generated projects include one only when you supply its file.
 
 ## Browser checks
 

@@ -7,9 +7,13 @@ and shared core have no dependency on it.
 | Theme file | Appearance |
 | --- | --- |
 | [Ocean](src/main/resources/META-INF/resources/primefaces-ocean/theme.css) | Teal accents, dark navigation and cool surfaces |
-| [Security](src/main/resources/META-INF/resources/primefaces-security/theme.css) | Faces Security blue accents, neutral surfaces and rounded cards |
+| [Quarkus](src/main/resources/META-INF/resources/primefaces-quarkus/theme.css) | Lara with blue accents, a subtle grid and a radial glow that follows the primary color |
 
-## Use both themes through Maven
+Theme selection controls appearance. It leaves saved language, time zone
+and timestamp formats intact. The [About card](../primefaces-admin-starter/ARCHITECTURE.md#reading-the-regional-summary)
+uses the same localized labels in every theme.
+
+## Use the themes through Maven
 
 From the repository root, install the JAR locally.
 
@@ -29,8 +33,8 @@ Add the dependency to the application's POM.
 
 Faces discovers the libraries under `META-INF/resources` on the classpath.
 Set `primefaces.THEME` in `src/main/resources/META-INF/web.xml` to `ocean`
-or `security` to make it the startup theme. To offer both in the optional
-configurator, append `,ocean,security` to `app.theme.presets` in
+or `quarkus` to make it the startup theme. To offer both in the optional
+configurator, append `,ocean,quarkus` to `app.theme.presets` in
 `application.properties` and enable `app.features.theme-preferences`.
 
 After updating a theme, reinstall the JAR and restart the consuming app.
@@ -47,8 +51,7 @@ Substitute the absolute path to your checkout.
 -Dtheme=ocean -DthemeFile=/path/to/primefaces-admin-themes/src/main/resources/META-INF/resources/primefaces-ocean/theme.css
 ```
 
-For Security, substitute `security` in both places. Set `app.logo=pi-shield`
-for a shield icon. The demo's logo decoration stays in the demo.
+For Quarkus, substitute `quarkus` in both places.
 
 The copied file includes the full token set and license notices. This approach
 requires no themes dependency. See the [installation guide](../primefaces-admin-starter/docs/themes.md#install-your-own-theme)

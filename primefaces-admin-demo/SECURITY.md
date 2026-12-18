@@ -10,7 +10,7 @@ Open http://localhost:8083/index.xhtml and use the avatar menu.
 | `./mvnw -Pbasic quarkus:dev` | HTTP Basic challenge | `node scripts/security.cjs basic` |
 | `./mvnw -Poidc quarkus:dev` | Keycloak via Dev Services | `node scripts/security.cjs oidc` |
 
-Use `alex` with `user-demo` for an ordinary user, `samanta` with
+Use `alex` with `user-demo` for an ordinary user, `samantha` with
 `admin-demo` for an administrator or `jordan` with `both-demo` for both roles. All sample credentials and client secrets
 are public development fixtures. The Maven profiles select dependencies
 and activate the matching Quarkus configuration for the dev goal.
@@ -23,7 +23,13 @@ and `config/application-basic.properties`. The Basic challenge begins on the
 profile page. Use a fresh private browser session to change users because
 browsers cache credentials and offer no reliable application logout.
 
-For OIDC, start Docker or Podman first. Quarkus imports `config/portal-realm.json`
+**OIDC in development (Quarkus 4 and 3.40.1.2).** If Docker and Podman are unavailable
+and no external issuer is configured, Quarkus can start its lightweight OIDC provider.
+A login screen with `alice`, `bob` and **Custom user** identifies this provider.
+It does not import the Keycloak realm or its demo accounts. To test the supplied users,
+roles and Keycloak sign-out, stop dev mode, start Docker or Podman, then restart dev mode.
+
+For Keycloak, start Docker or Podman first. Quarkus imports `config/portal-realm.json`
 and reads `config/application-oidc.properties`. The demo client allows localhost
 and 127.0.0.1 on port 8083. Update its redirect URIs before using a different
 port and restart Dev Services with the new realm. Sign-out ends the local
@@ -58,3 +64,12 @@ open Both roles. All three accounts can open Either role.
 If an existing Keycloak Dev Service still uses the old realm, restart the
 demo with a fresh Dev Service or add the account and both realm roles to
 that development realm. Importing the JSON is a provisioning step.
+
+## Preferences across sign-in and sign-out
+
+The identity provider authenticates the user. A separate preference store
+holds the signed-in user's settings. After logout the guest's browser
+preferences apply again. HTTP Basic credentials can remain cached by the
+browser. Use a fresh browser context to test a different Basic user.
+See [preference storage](ARCHITECTURE.md#storage) for provider selection,
+expiration and capacity.

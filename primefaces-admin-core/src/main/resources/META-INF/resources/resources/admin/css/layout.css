@@ -199,7 +199,6 @@ a.card { text-decoration: none; }
     box-sizing: border-box;
     padding-block-start: calc(var(--bar) + var(--row));
 }
-[data-sidebar] .layout-main { margin-inline-start: var(--rail); }
 .layout-content { flex: 1; padding: var(--gutter); min-width: 0; }
 .footer {
     display: flex;
@@ -230,14 +229,14 @@ a.card { text-decoration: none; }
     min-width: 0;
     text-decoration: none;
 }
-.brand i { font-size: 1.45rem; }
+.brand i { font-size: 1.45rem; width: 1em; flex: none; }
 .brand span, .user-info > span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .account { margin-inline-start: auto; flex: none; }
 .user-info { display: grid; max-width: 22vw; text-align: end; }
 .username { font-weight: 600; }
 .userrole { font-size: .85em; }
-.topbar button, .layout-config-button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 0; background: transparent; }
-:is(#menu-button, #user-display, #scheme-toggle):not([hidden]), .avatar {
+.topbar button, .scheme-toggle, .layout-config-button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 0; background: transparent; }
+:is(#menu-button, #user-display, .scheme-toggle):not([hidden]), .avatar {
     display: inline-grid;
     place-items: center;
     inline-size: 2.5rem;
@@ -245,9 +244,11 @@ a.card { text-decoration: none; }
     flex: none;
     border-radius: 50%;
 }
-#menu-button span, #scheme-toggle i { font-size: 1.2rem; }
+#menu-button span, .scheme-toggle i { font-size: 1.2rem; }
 .avatar { object-fit: cover; color: var(--p-primary-contrast-color); background: var(--p-primary-color); }
-:is(#menu-button, #scheme-toggle):hover { background: var(--app-header-hover-background); }
+:is(#menu-button, .scheme-toggle):hover { background: var(--app-header-hover-background); }
+/* Older generated topbars set aria-expanded before JavaScript applies hidden. */
+#user-display[aria-expanded="false"] ~ #topbar-menu { display: none; }
 #topbar-menu {
     position: absolute;
     inset-block-start: calc(100% + .35rem);
@@ -319,6 +320,13 @@ a.card { text-decoration: none; }
 }
 #topbar-menu ul { list-style: none; padding-inline: 1rem; }
 #topbar-menu li i { margin-inline-end: .5rem; }
+#portal-navigation > .menu-divider {
+    margin: .5rem;
+    border: 0;
+    border-block-start: var(--edge);
+}
+.layout-menu-horizontal #portal-navigation > .menu-divider { display: none; }
+
 #portal-navigation {
     position: fixed;
     inset-block: var(--bar) 0;
@@ -326,8 +334,16 @@ a.card { text-decoration: none; }
     width: var(--rail);
     z-index: 101;
 }
-[data-sidebar] #portal-navigation { box-shadow: none; border-inline-end: var(--edge); }
+/* Match the first frame to the initial navigation state, before layout.js runs. */
+@media (width <= 64rem) {
+    .layout-wrapper:not([data-nav-ready]) #portal-navigation { display: none; }
+}
 @media (width > 64rem) {
+    .layout-menu-horizontal #menu-button,
+    :is(.layout-menu-popup, .layout-menu-overlay):not([data-nav-ready]) #portal-navigation { display: none; }
+    .layout-menu-static #portal-navigation { box-shadow: none; border-inline-end: var(--edge); }
+    .layout-menu-static #portal-navigation:not([hidden]) ~ .layout-main { margin-inline-start: var(--rail); }
+
     .layout-menu-popup #portal-navigation {
         inset: calc(var(--bar) + .5rem) auto auto var(--gutter);
         max-height: calc(100dvh - var(--bar) - 1rem);

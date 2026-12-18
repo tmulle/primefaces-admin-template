@@ -25,7 +25,7 @@ for notice in ("LICENSE", "THIRD-PARTY-NOTICES.md"):
     shutil.copy2(root.parent / notice, dest / notice)
 package = args.group + ".admin"
 for entry in ["src", "config", ".mvn", "mvnw", "mvnw.cmd", "pom.xml", ".gitignore",
-              "README.md", "SECURITY.md", "ARCHITECTURE.md", "THIRD-PARTY-NOTICES.txt", "scripts/smoke.cjs", "scripts/navigation.cjs", "scripts/locales.cjs", "scripts/date-time.cjs", "scripts/preferences.cjs", "scripts/notifications.cjs", "scripts/security.cjs", "scripts/changes.cjs", "scripts/idle.cjs", "scripts/expiration.cjs"]:
+              "README.md", "SECURITY.md", "ARCHITECTURE.md", "scripts/smoke.cjs", "scripts/navigation.cjs", "scripts/locales.cjs", "scripts/date-time.cjs", "scripts/preferences.cjs", "scripts/notifications.cjs", "scripts/security.cjs", "scripts/changes.cjs", "scripts/idle.cjs", "scripts/expiration.cjs"]:
     source = root / entry
     for path in source.rglob("*") if source.is_dir() else [source]:
         if not path.is_file():
@@ -44,7 +44,7 @@ for entry in ["src", "config", ".mvn", "mvnw", "mvnw.cmd", "pom.xml", ".gitignor
                 text = text[:start] + ("Resolve the primefaces-admin-core and primefaces-admin-themes snapshots from your local Maven repository "
                                        "or your organization's artifact repository.") + text[end:]
                 text = text.replace("See the [theme files and installation guide](../primefaces-admin-themes/README.md).",
-                                    "Ocean and Security come from the primefaces-admin-themes dependency.")
+                                    "Ocean and Quarkus come from the primefaces-admin-themes dependency.")
             if entry == "SECURITY.md":
                 text = text.replace("../primefaces-admin-starter/SECURITY.md", "STARTER-SECURITY.md")
             # Keep core imports, the tag namespace and dependency coordinates stable.

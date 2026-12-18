@@ -1,0 +1,12 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets">
+    <!-- Keep these synchronous even when PrimeFaces moves other scripts to the end of the body. -->
+    <ui:fragment rendered="#{app.themePreferences}">
+        <script src="#{resource['primefaces:theme.js']}" data-p-no-move="true"></script>
+    </ui:fragment>
+    <script src="#{resource['admin:js/appearance.js']}" data-p-no-move="true"
+            data-scope="#{request.contextPath}/#{app.name}"
+            data-presets="#{app.themePreferences ? adminPreferences.presetNames : ''}"
+            data-local="#{not adminPreferences.ready and adminPreferences.browserStore}"
+            data-theme="#{adminPreferences.ready ? adminPreferences.saved.theme : '{}'}"
+            data-preset="#{adminPreferences.ready ? adminPreferences.saved.preset : ''}"></script>
+</ui:composition>

@@ -1,6 +1,5 @@
-<ui:composition xmlns:a="jakarta.faces.composite/admin" xmlns="http://www.w3.org/1999/xhtml"
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:h="jakarta.faces.html"
-                xmlns:f="jakarta.faces.core"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:p="primefaces">
         <ui:include src="heading.xhtml"/>
@@ -9,6 +8,7 @@
                 <div class="col-12 md:col-4">
                     <h:link outcome="/examples/board" styleClass="card flex align-items-center gap-3">
                         <i class="pi #{stage eq 'New' ? 'pi-inbox' : stage eq 'In progress' ? 'pi-clock' : 'pi-check-circle'} request-stage-icon"
+                           data-request-stage="#{stage eq 'New' ? 'new' : stage eq 'In progress' ? 'in-progress' : 'resolved'}"
                            aria-hidden="true"/>
                         <span class="text-color font-semibold">#{msg['stage'.concat(pos.index)]}</span>
                         <strong class="text-3xl ml-auto">#{requestDesk.inStage(stage).size()}</strong>
@@ -46,25 +46,4 @@
                 </p:panel>
             </div>
         </div>
-        <section class="card mt-3" id="regional-formats">
-            <h3 class="mt-0">#{msg.formats}</h3>
-            <dl class="flex flex-wrap gap-4 mb-0">
-                <div class="flex-auto">
-                    <dt class="text-color-secondary mb-1">#{msg.dateTime}</dt>
-                    <dd class="m-0"><a:timestamp value="#{formatExample.timestamp}"/></dd>
-                </div>
-                <div class="flex-auto">
-                    <dt class="text-color-secondary mb-1">#{msg.number}</dt>
-                    <dd class="m-0"><h:outputText value="#{formatExample.amount}">
-                        <f:convertNumber type="number" locale="#{i18n.locale}"/>
-                    </h:outputText></dd>
-                </div>
-                <div class="flex-auto">
-                    <dt class="text-color-secondary mb-1">#{msg.currency}</dt>
-                    <dd class="m-0"><h:outputText value="#{formatExample.amount}">
-                        <f:convertNumber type="currency" locale="#{i18n.locale}"/>
-                    </h:outputText></dd>
-                </div>
-            </dl>
-        </section>
 </ui:composition>

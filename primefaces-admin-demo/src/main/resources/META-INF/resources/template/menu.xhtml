@@ -26,5 +26,7 @@
             </details>
         </ui:fragment>
         <h:link id="m_admin" outcome="/admin/index" rendered="#{app.examples and currentUser.admin}"><i class="pi pi-fw pi-shield" aria-hidden="true"/>#{msg.administration}</h:link>
+        <hr class="menu-divider"/>
+        <h:link id="m_about" outcome="/about"><i class="pi pi-fw pi-info-circle" aria-hidden="true"/>#{msg.about}</h:link>
     </nav>
 </ui:composition>

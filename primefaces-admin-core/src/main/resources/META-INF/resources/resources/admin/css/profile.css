@@ -1,0 +1,151 @@
+.identity-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: 1rem;
+}
+
+.profile-grid .identity-heading h3 { margin: 0; }
+
+.auth-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    border: 1px solid currentColor;
+    border-radius: var(--p-tag-border-radius);
+    padding: .25rem .55rem;
+    font-size: .8rem;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.auth-mode i { font-size: inherit; }
+
+.profile-summary {
+    container-type: inline-size;
+    overflow-wrap: anywhere;
+}
+
+.profile-overview {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.profile-person {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-person > :first-child { flex: none; }
+.profile-person h3 { margin: 0 0 .25rem; font-size: 1.35rem; }
+
+.profile-details {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 1rem;
+    margin: 0;
+    border-inline-start: 1px solid var(--p-content-border-color);
+    padding-inline-start: 2rem;
+}
+
+.profile-details dt { color: var(--p-text-muted-color); font-size: .9rem; }
+.profile-details dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+    min-height: 1.6rem;
+    margin: .35rem 0 0;
+}
+
+@container (max-width: 55rem) {
+    .profile-overview { grid-template-columns: 1fr; gap: 1rem; }
+    .profile-details {
+        border-inline-start: 0;
+        border-top: 1px solid var(--p-content-border-color);
+        padding: 1rem 0 0;
+    }
+}
+
+@container (max-width: 39rem) {
+    .profile-details { grid-auto-flow: row; gap: .65rem; }
+    .profile-details > div {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        align-items: center;
+        gap: .5rem;
+    }
+    .profile-details dd { margin: 0; justify-content: end; text-align: end; }
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --profile-gap: 1rem;
+    margin-block-start: var(--profile-gap);
+    gap: var(--profile-gap);
+}
+
+/* Leave room for the floating preferences button on the right edge. */
+.profile-grid .card:nth-child(even), .profile-grid #access-panel {
+    padding-inline-end: max(3rem, var(--p-card-body-padding));
+}
+
+.profile-grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+@media (max-width: 820px) {
+    .profile-grid { grid-template-columns: minmax(0, 1fr); }
+    .profile-grid .card { padding-inline-end: max(3rem, var(--p-card-body-padding)); }
+}
+
+.profile-grid .card {
+    min-width: 0;
+    margin: 0;
+    container-type: inline-size;
+}
+
+.profile-grid h3 {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: 0 0 1rem;
+}
+
+.profile-grid h3 i { color: var(--p-primary-color); }
+.profile-grid dl {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: .85rem 1rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-grid dt { color: var(--p-text-muted-color); }
+.profile-grid dd { margin: 0; text-align: end; }
+.profile-grid code { font-size: .9em; }
+.profile-grid a { color: var(--p-primary-color); text-decoration: underline; }
+
+@container (max-width: 24rem) {
+    .profile-grid dl { grid-template-columns: 1fr; gap: .25rem; }
+    .profile-grid dd { text-align: start; margin-bottom: .5rem; }
+
+}
+
+#profile-deadlines {
+    border-top: 1px solid var(--p-content-border-color);
+    margin-top: 1rem;
+    h4 { margin: 1rem 0 .5rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; padding: .6rem 0; }
+    li:first-child strong, li:first-child [role=timer] { color: var(--p-primary-color); }
+    [role=timer] { font-variant-numeric: tabular-nums; font-weight: 600; }
+    time { grid-column: 1 / -1; font-size: .9rem; color: var(--p-text-muted-color); overflow-wrap: anywhere; }
+}

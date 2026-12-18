@@ -3,6 +3,25 @@
     const deadlines = document.getElementById('profile-deadlines');
 
     if (!deadlines) return;
+
+    // These estimates move with local activity, even while the server is idle.
+    // Format only the changing deadline labels here. Never poll to refresh a timer.
+    const settings = () => document.querySelector('.dt-state').dataset;
+    let format;
+    let formatKey;
+    function displayDeadline(stamp, date) {
+        const {language, zone, clock} = settings();
+        const key = [language, zone, clock].join('|');
+        if (key !== formatKey) {
+            const options = {timeZone: zone, dateStyle: 'medium', timeStyle: 'medium'};
+            if (clock === '12' || clock === '24') options.hourCycle = clock === '12' ? 'h12' : 'h23';
+            format = new Intl.DateTimeFormat(language, options);
+            formatKey = key;
+        }
+        stamp.dataset.zone = zone;
+        stamp.textContent = format.format(date) + ' · ' + zone;
+    }
+
     document.addEventListener('admin:session-tick', ({detail}) => {
         const {at, idleLeft, snapshot, lastRequest, http} = detail;
         const labels = deadlines.dataset;
@@ -26,7 +45,7 @@
         events.forEach(([label, end], index) => {
             const row = list.children[index] || list.appendChild(document.createElement('li'));
             if (!row.querySelector('time')) {
-                row.innerHTML = '<strong></strong><span role="timer"></span><time data-seconds="true" data-show-zone="true"></time>';
+                row.innerHTML = '<strong></strong><span role="timer"></span><time></time>';
             }
             const [title, counter, stamp] = row.children;
             title.textContent = end === events[0][1] ? labels.next + ' · ' + label : label;
@@ -35,7 +54,7 @@
                 .map(value => String(value).padStart(2, '0')).join(':');
             const date = new Date(end);
             stamp.dateTime = date.toISOString();
-            AdminTime.formatTime(stamp, date);
+            displayDeadline(stamp, date);
         });
     });
 })();

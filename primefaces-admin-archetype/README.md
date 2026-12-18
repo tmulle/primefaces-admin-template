@@ -64,6 +64,12 @@ is not a valid Java package. The display name defaults to the artifact ID.
 Use letters, numbers, spaces, dots, underscores and hyphens for the name.
 Application versions are independent of the archetype and core versions.
 
+The generated application includes the shared About page. Select **ISO 8601**
+in both date and time menus, save and open **About → Regional settings**.
+The [formatting guide](../primefaces-admin-starter/ARCHITECTURE.md#displaying-timestamps)
+ships in the generated application as `ARCHITECTURE.md`. These preferences
+work in every authentication mode.
+
 ## Select authentication
 
 Guest access is the default. To add sign-in, change the `-Dauth` argument
@@ -90,7 +96,7 @@ Start the generated project with `./mvnw quarkus:dev`. For OIDC, start Docker
 or Podman first. If you change port 8082, update the local client redirects
 in `dev/portal-realm.json`. The generated home page links to the development
 accounts, their roles and the deployment instructions. Sign in through the
-avatar menu. Use `alex` for user access, `samanta` for administration and
+avatar menu. Use `alex` for user access, `samantha` for administration and
 `jordan` for both roles. Production deployments need their own identities.
 For OIDC set `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET`.
 
@@ -113,7 +119,7 @@ library, registers the name for the optional editor and sets `primefaces.THEME`.
 The file must be self-contained. A configurator export alone is insufficient.
 No demo dependency or external file is needed after generation.
 
-See [Ocean and Security](../primefaces-admin-themes/README.md) for working
+See [Ocean and Quarkus](../primefaces-admin-themes/README.md) for working
 examples and [theme installation](../primefaces-admin-starter/docs/themes.md) for existing projects.
 
 ## Brand a generated portal
