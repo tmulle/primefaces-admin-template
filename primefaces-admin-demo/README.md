@@ -1,6 +1,6 @@
 # PrimeFaces Admin Demo
 
-This checkout targets Quarkus 4 with Admin version `17.0.0-M2-Q4-SNAPSHOT`.
+This checkout targets Quarkus 4 with Admin version `17.0.0-M3-Q4-SNAPSHOT`.
 See [using both Quarkus versions](../README.md#using-both-quarkus-versions)
 for side-by-side installation and generation.
 

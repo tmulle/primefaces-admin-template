@@ -236,7 +236,7 @@ a.card { text-decoration: none; }
 .username { font-weight: 600; }
 .userrole { font-size: .85em; }
 .topbar button, .scheme-toggle, .layout-config-button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 0; background: transparent; }
-:is(#menu-button, #user-display, .scheme-toggle):not([hidden]), .avatar {
+:is(#menu-button, #user-display, .scheme-toggle):not([hidden]) {
     display: inline-grid;
     place-items: center;
     inline-size: 2.5rem;
@@ -245,7 +245,7 @@ a.card { text-decoration: none; }
     border-radius: 50%;
 }
 #menu-button span, .scheme-toggle i { font-size: 1.2rem; }
-.avatar { object-fit: cover; color: var(--p-primary-contrast-color); background: var(--p-primary-color); }
+#user-display img { object-fit: cover; }
 :is(#menu-button, .scheme-toggle):hover { background: var(--app-header-hover-background); }
 /* Older generated topbars set aria-expanded before JavaScript applies hidden. */
 #user-display[aria-expanded="false"] ~ #topbar-menu { display: none; }

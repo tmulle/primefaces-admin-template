@@ -55,14 +55,14 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
         await ready();
         await open();
         await page.click('[data-tc-preset=lara]');
-        await page.click('[data-tc-scheme=dark]');
+        await page.click('[data-tc-setting=scheme] input[value=dark] + label');
         await finish('save');
         const guest = await storage();
         await login('alex', 'user-demo');
         await verify('en-US', 'aura', '');
         await open();
         await page.click('[data-tc-preset=ocean]');
-        await page.click('[data-tc-scheme=light]');
+        await page.click('[data-tc-setting=scheme] input[value=light] + label');
         for (const [name, pattern] of [['date', 'yyyy/MM/dd'], ['clock', 'HH.mm.ss']]) {
             await page.click('[id$="dateTime:' + name + '_label"]');
             await page.locator('.dt-options:visible').getByText('Custom', { exact: true }).first().click();
@@ -88,14 +88,14 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
         await verify('es-ES', 'ocean', 'dark');
         assert.match(await page.locator('#session-panel dl time').first().innerText(),
             /^\d{4}\/\d{2}\/\d{2} \d{2}\.\d{2}\.\d{2}/);
-        assert.equal(await page.locator('[data-tc-scheme=dark]').getAttribute('aria-pressed'), 'true');
+        assert(await page.locator('[data-tc-setting=scheme] input[value=dark]').isChecked());
         await logout();
 
         await login('samantha', 'admin-demo');
         await verify('en-US', 'aura', '');
         await open();
         await page.click('[data-tc-preset=quarkus]');
-        await page.click('[data-tc-scheme=light]');
+        await page.click('[data-tc-setting=scheme] input[value=light] + label');
         await finish('save');
         await verify('en-US', 'quarkus', 'light');
         await logout();
@@ -103,7 +103,7 @@ assert(['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname));
         await verify('es-ES', 'ocean', 'dark');
         assert.match(await page.locator('#session-panel dl time').first().innerText(),
             /^\d{4}\/\d{2}\/\d{2} \d{2}\.\d{2}\.\d{2}/);
-        assert.equal(await page.locator('[data-tc-scheme=dark]').getAttribute('aria-pressed'), 'true');
+        assert(await page.locator('[data-tc-setting=scheme] input[value=dark]').isChecked());
         await logout();
         await login('samantha', 'admin-demo');
         await verify('en-US', 'quarkus', 'light');

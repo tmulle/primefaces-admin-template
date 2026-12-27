@@ -16,6 +16,22 @@ const { chromium } = require('playwright');
         };
         await visit('/index.xhtml');
         await page.waitForLoadState('networkidle');
+        // A missing icon font leaves otherwise functional controls blank.
+        const icon = page.locator('.pi:visible').first();
+        await icon.waitFor();
+        assert(await icon.evaluate(async element => {
+            await document.fonts.ready;
+            const glyph = getComputedStyle(element, '::before');
+            return glyph.fontFamily.includes('primeicons') && !['none', 'normal', '""'].includes(glyph.content)
+                && [...document.fonts].some(font => font.family.includes('primeicons') && font.status === 'loaded');
+        }), 'Expected a visible PrimeIcons glyph and a loaded web font');
+        assert(await page.locator('#user-display').evaluate(button => {
+            const box = button.getBoundingClientRect();
+            const icon = button.querySelector('.pi-user').getBoundingClientRect();
+            return icon.width > 0 && icon.width < box.width
+                && Math.abs(icon.left + icon.width / 2 - box.left - box.width / 2) < 1
+                && Math.abs(icon.top + icon.height / 2 - box.top - box.height / 2) < 1;
+        }), 'Center the guest icon in the account button');
         await page.click('#m_about');
         await page.waitForURL('**/about.xhtml');
         if (process.env.EXPECTED_ADMIN_VERSION) {

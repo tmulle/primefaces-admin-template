@@ -11,7 +11,9 @@
     </button>
 
     <div class="layout-config p-backdrop-overlay" id="preferences" role="region" aria-label="#{msg.preferences}">
-        <button type="button" class="layout-config-close pi pi-times" aria-label="#{msg.closePreferences}"></button>
+        <button type="button" class="layout-config-close inline-flex" aria-label="#{msg.closePreferences}">
+            <i class="pi pi-times" aria-hidden="true"/>
+        </button>
         <h:form id="config-form">
             <a:preferenceFields id="personal" language="#{app.languagePreferences}" dateTime="#{app.dateTimePreferences}"/>
             <p:outputPanel styleClass="layout-options">

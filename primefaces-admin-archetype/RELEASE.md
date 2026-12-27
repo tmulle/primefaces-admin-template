@@ -1,18 +1,20 @@
 # PrimeFaces Admin release checks
 
+Follow the [PrimeFaces upgrade checklist](../docs/primefaces-upgrade.md) for each milestone.
+
 ## Compatibility
 
 | Component | Baseline |
 | --- | --- |
 | Java | Compile for 21. Check the reactor on JDK 21 and 25 |
 | Maven | 3.9.11 via the included wrapper |
-| PrimeFaces | 17.0.0-M2 |
+| PrimeFaces | 17.0.0-M3 |
 | Quarkus | 4.0.2.1 |
-| Quarkiverse PrimeFaces | 5.17.0-M2 |
+| Quarkiverse PrimeFaces | 5.17.0-M3 |
 | Quarkiverse OmniFaces | 6.5.5.9 |
 | Maven Archetype Plugin | 3.4.1 |
 
-All five modules and the reactor use `17.0.0-M2-Q4-SNAPSHOT` on `Quarkus4`. Generated projects
+All five modules and the reactor use `17.0.0-M3-Q4-SNAPSHOT` on `Quarkus4`. Generated projects
 own their application version. Check the core dependency in a generated POM
 after any version change. For a new PrimeFaces milestone, compare token
 coverage in both custom themes and retest the configurator's Save and Cancel
@@ -24,9 +26,10 @@ Follow the [side-by-side installation steps](../README.md#using-both-quarkus-ver
 From either checkout root, with the browser prerequisites below, run
 
 ```sh
-python3 primefaces-admin-archetype/scripts/verify.py --coexistence
+python3 primefaces-admin-archetype/scripts/verify.py --coexistence --q3-version 17.0.0-M2-Q3-SNAPSHOT
 ```
 
+Omit `--q3-version` when both generations use the same milestone.
 This check skips installation. It generates two temporary guest apps, verifies
 their POMs, builds them, starts both on separate loopback ports and checks the
 running versions in Chrome. It stops both processes on exit.
@@ -95,11 +98,19 @@ synchronization commands even if the editor lives on a settings page.
 The [starter templates](../primefaces-admin-starter/src/main/resources/META-INF/resources/template)
 show the complete wiring. Keep your own fixed theme in `web.xml`.
 
+### Optional theme configurator
+
+Applications using the full configurator need the new `admin:js/theme-configurator.js`
+resource before `admin:js/preferences.js`. Copy the script declarations and
+the sync and cancel callbacks from the current starter template. See
+[the adapter wiring](../primefaces-admin-starter/ARCHITECTURE.md#editing-preferences).
+Fixed-theme applications can keep the standard editor without the adapter.
+
 ### Earlier releases
 
-For an M1 portal, install the M2 reactor first. Update the application's
-`primefaces-quarkus.version` to `5.17.0-M2` and the core and optional themes
-dependencies to `17.0.0-M2-Q4-SNAPSHOT`. Compare the license files and packaging
+For an M1 or M2 portal, install the M3 reactor first. Update the application's
+`primefaces-quarkus.version` to `5.17.0-M3` and the core and optional themes
+dependencies to `17.0.0-M3-Q4-SNAPSHOT`. Compare the license files and packaging
 settings with a newly generated portal before distributing your build.
 
 For portals generated with the former `admin:menu` tag, upgrade the templates

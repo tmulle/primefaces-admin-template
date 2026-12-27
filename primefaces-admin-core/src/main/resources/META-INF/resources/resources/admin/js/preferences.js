@@ -4,15 +4,13 @@ window.AdminEditor = (() => {
     const { key, stored, parse, validTokens, initialPreset } = appearance;
     const root = document.documentElement;
     const state = () => document.querySelector('.dt-state').dataset;
-    const panel = document.querySelector('.pref-theme')?.parentElement;
-    const theme = window.PrimeFacesTheme;
     const draft = { tokens: {} };
-    let palettes = {};
+    const configurator = window.connectAdminConfigurator?.({ draft, copyTheme, selectPreset, paint });
     let closing = false;
     let committed;
     let switching = false;
 
-    // The PF 17 M2 configurator holds a reference to both settings and tokens.
+    // The PrimeFaces configurator holds a reference to both settings and tokens.
     // Restore them in place so subsequent slider edits cannot revive discarded values.
     function copyTheme(source) {
         const tokens = draft.tokens;
@@ -23,24 +21,12 @@ window.AdminEditor = (() => {
 
     function selectPreset(name) {
         appearance.selectPreset(name);
-        markPreset();
-    }
-
-    function markPreset() {
-        if (!panel) return;
-        for (const choice of panel.querySelectorAll('[data-tc-preset]')) {
-            const active = choice.dataset.tcPreset === appearance.preset;
-            choice.setAttribute('aria-pressed', String(active));
-            // PrimeFaces renders the selected preset as a filled button. Previewing a
-            // stylesheet does not rerender the buttons, so mirror that markup here.
-            choice.classList.toggle('p-button-outlined', !active);
-            choice.classList.toggle('p-button-secondary', !active);
-        }
+        configurator?.markPreset();
     }
 
     function paint() {
         appearance.apply(draft);
-        if (theme && appearance.preset) $.fx.off = draft.tokens['--p-transition-duration'] === '0s';
+        configurator?.syncAnimations();
     }
 
     // Fixed themes share the configurator's scheme field without loading its token editor.
@@ -50,57 +36,11 @@ window.AdminEditor = (() => {
     }
 
     function markScheme() {
-        for (const choice of document.querySelectorAll('[data-tc-scheme]')) {
-            const active = choice.dataset.tcScheme === (draft.scheme || 'system');
-            choice.classList.toggle('p-state-active', active);
-            choice.setAttribute('aria-pressed', String(active));
-        }
+        const scheme = draft.scheme || 'system';
+        configurator?.markScheme(scheme);
         for (const input of document.querySelectorAll('input[name="admin-scheme"]')) {
-            input.checked = input.value === (draft.scheme || 'system');
+            input.checked = input.value === scheme;
         }
-    }
-
-    if (panel && theme) {
-        // The stock widget persists every click, and its preset buttons write a cookie and reload.
-        // Use the public apply operation for previews. The portal owns persistence.
-        const load = theme.load;
-        theme.load = () => {
-            theme.load = load;
-            return draft;
-        };
-        theme.save = value => {
-            if (value !== draft) copyTheme(value);
-            paint();
-        };
-        document.addEventListener('click', event => {
-            const choice = event.target.closest('[data-tc-preset]');
-            if (!choice || !panel.contains(choice)) return;
-            event.stopPropagation();
-            const next = choice.dataset.tcPreset;
-            if (next === appearance.preset) return;
-            // Keep preview colors with their preset until Save or Cancel.
-            const colors = {};
-            for (const name of Object.keys(draft.tokens)) {
-                if (name === '--p-primary-base' || name.startsWith('--p-surface-')) {
-                    colors[name] = draft.tokens[name];
-                    delete draft.tokens[name];
-                }
-            }
-            palettes[appearance.preset] = colors;
-            Object.assign(draft.tokens, palettes[next]);
-            // The native click handler normally reloads the page. Keep the swatches
-            // in sync with the draft when switching stylesheets in place instead.
-            const surface = draft.tokens['--p-surface-500']?.match(/--p-([a-z]+)-500/)?.[1] || '';
-            for (const swatch of panel.querySelectorAll('[data-tc-surface], [data-tc-primary]')) {
-                const active = swatch.hasAttribute('data-tc-surface')
-                    ? swatch.dataset.tcSurface === surface
-                    : swatch.dataset.tcPrimary === (draft.tokens['--p-primary-base'] || '');
-                swatch.setAttribute('aria-pressed', String(active));
-                swatch.classList.toggle('p-state-active', active);
-            }
-            selectPreset(next);
-            paint();
-        }, true);
     }
 
     function layout(menuMode) {
@@ -126,13 +66,12 @@ window.AdminEditor = (() => {
 
     function applySaved() {
         committed = snapshot();
-        palettes = {};
+        configurator?.resetPalettes();
         layout(committed.menuMode);
         copyTheme(parse(committed.theme));
         selectPreset(committed.preset || initialPreset);
         paint();
         markScheme();
-        markPreset();
     }
 
     function loaded() {
@@ -162,8 +101,8 @@ window.AdminEditor = (() => {
     }
 
     function save() {
-        const params = panel ? [{name: 'preset', value: appearance.preset}, {name: 'theme', value: JSON.stringify(draft)}] : [];
-        if (!panel && document.querySelector('input[name="admin-scheme"]')) {
+        const params = configurator ? [{name: 'preset', value: appearance.preset}, {name: 'theme', value: JSON.stringify(draft)}] : [];
+        if (!configurator && document.querySelector('input[name="admin-scheme"]')) {
             const settings = parse(state().theme);
             settings.scheme = draft.scheme;
             params.push({name: 'theme', value: JSON.stringify(settings)});
@@ -215,7 +154,7 @@ window.AdminEditor = (() => {
     }
 
     // Populate the controls before PrimeFaces initializes the configurator on DOMContentLoaded.
-    if (panel && state().initialized === 'true') {
+    if (configurator && state().initialized === 'true') {
         copyTheme(parse(state().theme));
         selectPreset(state().preset || initialPreset);
         paint();
@@ -230,7 +169,7 @@ window.AdminEditor = (() => {
         } catch {
             // Restricted browsers retain the server's UTC fallback.
         }
-        $(document).on('pfAjaxComplete', () => { markPreset(); markScheme(); });
+        $(document).on('pfAjaxComplete', () => { configurator?.markPreset(); markScheme(); });
         if (initial.initialized !== 'true' || initial.browser !== browserZone) {
             const local = initial.local === 'true' ? stored() : {};
             const params = ['languageTag', 'dateTime', 'menuMode', 'preset', 'theme']
@@ -250,5 +189,9 @@ window.AdminEditor = (() => {
         // A page restored from history may belong to a previous sign-in.
         if (event.persisted) location.reload();
     });
-    return { switchScheme, schemeSaved, loaded, preview, previewScheme, cancel, cancelled, save, saved };
+    function beforeThemeUpdate(response) {
+        configurator?.beforeThemeUpdate(response);
+    }
+
+    return { beforeThemeUpdate, switchScheme, schemeSaved, loaded, preview, previewScheme, cancel, cancelled, save, saved };
 })();

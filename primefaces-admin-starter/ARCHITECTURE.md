@@ -317,9 +317,23 @@ the preference synchronization commands in the layout. Disable the sidebar
 with `app.layout.configurator-enabled=false`. Keep the relevant preference
 features enabled so the application can still apply saved choices.
 
-The PF 17 M2 adapter in `resources/admin/js/preferences.js` stages the
+The sidebar and its theme configurator are examples. You can replace either
+without changing the preference store. The shared `preferences.js` handles
+preview, Save, Cancel and the header toggle. For the optional configurator,
+load the following script immediately before `preferences.js` in the main template.
+
+```xml
+<h:outputScript library="admin" name="js/theme-configurator.js" target="body" rendered="#{app.themePreferences}"/>
+```
+
+The PF 17 M3 adapter in `resources/admin/js/theme-configurator.js` stages the
 configurator's native save operations and switches preset stylesheets in
-place. Recheck the configurator events and preset resource URLs when upgrading
+place. The M3 configurator uses SelectOneButton for scheme and density.
+When upgrading a generated app with the full configurator, copy the
+`syncAdminPreferences` and `cancelAdminPreferences` commands from the M3
+starter. Keep their `onsuccess` callbacks so PrimeFaces disposes the previous
+editor before binding controls with the same IDs. The fixed theme picker
+does not require this step. Recheck the configurator events and preset resource URLs when upgrading
 PrimeFaces. Run `node scripts/preferences.cjs` and `node scripts/date-time.cjs`
 against a development server to check editing, storage and cancellation.
 

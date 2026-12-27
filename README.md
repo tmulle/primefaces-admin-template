@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Build a Jakarta Faces portal on **Quarkus 4.0.2.1** and **PrimeFaces 17.0.0-M2**.
+Build a Jakarta Faces portal on **Quarkus 4.0.2.1** and **PrimeFaces 17.0.0-M3**.
 Start with a public site or choose form login, HTTP Basic or OpenID Connect.
 The generated application has its own Maven build, Java package, Facelets pages,
 navigation, configuration and tests.
@@ -156,7 +156,7 @@ cd ../PrimeFacesAdminDemo
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
-  -DarchetypeVersion=17.0.0-M2-Q4-SNAPSHOT \
+  -DarchetypeVersion=17.0.0-M3-Q4-SNAPSHOT \
   -DgroupId=org.example \
   -DartifactId=customer-portal \
   -Dversion=1.0.0-SNAPSHOT \
@@ -198,7 +198,7 @@ cd ../PrimeFacesAdminDemo
   -DarchetypeCatalog=local \
   -DarchetypeGroupId=io.github.mullet \
   -DarchetypeArtifactId=primefaces-admin-archetype \
-  -DarchetypeVersion=17.0.0-M2-Q4-SNAPSHOT \
+  -DarchetypeVersion=17.0.0-M3-Q4-SNAPSHOT \
   -DgroupId=org.example \
   -DartifactId=service-desk \
   -Dversion=1.0.0-SNAPSHOT \
@@ -230,9 +230,9 @@ also includes the optional themes JAR and both example applications.
 | Branch | Runtime | `-DarchetypeVersion` and matching Admin artifacts |
 | --- | --- | --- |
 | `main` | Quarkus 3 | `17.0.0-M2-Q3-SNAPSHOT` |
-| `Quarkus4` | Quarkus 4 | `17.0.0-M2-Q4-SNAPSHOT` |
+| `Quarkus4` | Quarkus 4 | `17.0.0-M3-Q4-SNAPSHOT` |
 
-The local catalog may list only the last installed M2 variant. Both JARs
+The local catalog may list only the last installed variant. Both JARs
 remain available by their full coordinates. Use either wrapper in step 4.
 Set the exact `-DarchetypeVersion` from the
 table and choose distinct artifact IDs such as `portal-q3` and `portal-q4`.
@@ -449,7 +449,9 @@ for defaults, accepted values, units, authentication-specific keys and examples.
 The [demo overrides](primefaces-admin-demo/ARCHITECTURE.md#configuration) cover
 the example pages and development accounts.
 
-The starter exposes language, date and time, navigation and appearance.
+The [preferences sidebar](primefaces-admin-starter/ARCHITECTURE.md#editing-preferences)
+is an example. Keep it, reuse individual fields on a settings page, or build
+your own editor. The starter exposes language, date and time, navigation and appearance.
 The demo also enables the full theme configurator. Use `app.features.*` in
 `application.properties` to choose which sections your application offers.
 
@@ -536,12 +538,13 @@ After all captures succeed, the script replaces the PNGs in [docs/screenshots](d
 
 | Symptom | What to check |
 | --- | --- |
-| Maven cannot find the archetype or shared core | Install the source checkout with the same Maven settings and local repository used for generation. Check `17.0.0-M2-Q4-SNAPSHOT`. |
+| Maven cannot find the archetype or shared core | Install the source checkout with the same Maven settings and local repository used for generation. Check `17.0.0-M3-Q4-SNAPSHOT`. |
 | A generated app reports an existing Maven project | Run generation outside the checkout in a directory without a `pom.xml`. Choose an unused artifact ID. |
 | Port 8082 is busy | Stop the starter or another generated app, or run `./mvnw quarkus:dev -Dquarkus.http.port=8090`. Update OIDC redirects if needed. |
 | Changes to core or themes are missing | Reinstall the changed JAR and restart the consuming app. Check saved preferences if a theme selection persists. |
 | A generated project still has older pages | Generation is a one-time copy. Generate a fresh comparison project and merge template changes into your application. |
 
+Before changing PrimeFaces versions, follow the [upgrade checklist](docs/primefaces-upgrade.md).
 See the [release checks and upgrade guide](primefaces-admin-archetype/RELEASE.md)
 and [changelog](primefaces-admin-archetype/CHANGELOG.md) before upgrading or distributing a portal.
 

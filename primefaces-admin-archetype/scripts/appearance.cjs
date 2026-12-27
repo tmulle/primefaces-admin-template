@@ -41,6 +41,8 @@ const { chromium } = require('playwright');
         });
         const visit = path => page.goto(path, { waitUntil: 'networkidle' });
         await visit('/index.xhtml');
+        assert.equal(await page.evaluate(() => typeof window.connectAdminConfigurator === 'function'), demo,
+            'Only portals with theme preferences enabled should load the configurator adapter');
         const checkStartup = async () => {
             assert.deepEqual(await page.evaluate(() => [...window.startupOverlays]), []);
             assert.ok(await page.locator('#topbar-menu').isHidden());
@@ -56,7 +58,7 @@ const { chromium } = require('playwright');
         await page.click('#layout-config-button');
         if (demo) {
             await page.click('[data-tc-preset=ocean]');
-            await page.click('[data-tc-scheme=dark]');
+            await page.click('[data-tc-setting=scheme] input[value=dark] + label');
         } else {
             await page.check('input[name="admin-scheme"][value="dark"]');
         }
