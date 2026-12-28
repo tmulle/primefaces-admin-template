@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.mullet</groupId>
     <artifactId>primefaces-admin-starter</artifactId>
-    <version>17.0.0-M2-Q3-SNAPSHOT</version>
+    <version>17.0.0-M3-Q3-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>PrimeFaces Admin</name>
     <description>PrimeFaces Admin starter for Quarkus</description>
@@ -18,7 +18,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <omnifaces-quarkus.version>5.5.8</omnifaces-quarkus.version>
-        <primefaces-quarkus.version>4.17.0-M2</primefaces-quarkus.version>
+        <primefaces-quarkus.version>4.17.0-M3</primefaces-quarkus.version>
         <quarkus.version>3.40.1.2</quarkus.version>
         <lombok.version>1.18.48</lombok.version>
         <commonmark.version>0.24.0</commonmark.version>
@@ -38,7 +38,7 @@
         <dependency>
             <groupId>io.github.mullet</groupId>
             <artifactId>primefaces-admin-core</artifactId>
-            <version>17.0.0-M2-Q3-SNAPSHOT</version>
+            <version>17.0.0-M3-Q3-SNAPSHOT</version>
         </dependency>
         <!-- Render the local developer guides without a CDN or external service. -->
         <dependency>

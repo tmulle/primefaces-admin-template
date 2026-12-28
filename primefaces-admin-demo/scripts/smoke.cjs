@@ -15,6 +15,31 @@ const { chromium } = require('playwright');
         };
         await visit('/index.xhtml');
         await page.waitForLoadState('networkidle');
+        // A missing icon font leaves otherwise functional controls blank.
+        const icon = page.locator('.pi:visible').first();
+        await icon.waitFor();
+        assert(await icon.evaluate(async element => {
+            await document.fonts.ready;
+            const glyph = getComputedStyle(element, '::before');
+            return glyph.fontFamily.includes('primeicons') && !['none', 'normal', '""'].includes(glyph.content)
+                && [...document.fonts].some(font => font.family.includes('primeicons') && font.status === 'loaded');
+        }), 'Expected a visible PrimeIcons glyph and a loaded web font');
+        assert(await page.locator('#user-display').evaluate(button => {
+            const box = button.getBoundingClientRect();
+            const icon = button.querySelector('.pi-user').getBoundingClientRect();
+            return icon.width > 0 && icon.width < box.width
+                && Math.abs(icon.left + icon.width / 2 - box.left - box.width / 2) < 1
+                && Math.abs(icon.top + icon.height / 2 - box.top - box.height / 2) < 1;
+        }), 'Center the guest icon in the account button');
+        const stageIcons = page.locator('.request-stage-icon > .pi');
+        assert.equal(await stageIcons.count(), 3);
+        assert(await stageIcons.evaluateAll(icons => icons.every(icon => {
+            const tile = icon.parentElement.getBoundingClientRect();
+            const glyph = icon.getBoundingClientRect();
+            return glyph.width > 0 && glyph.height > 0
+                && Math.abs(glyph.left + glyph.width / 2 - tile.left - tile.width / 2) < 1
+                && Math.abs(glyph.top + glyph.height / 2 - tile.top - tile.height / 2) < 1;
+        })), 'Center each service request icon in its tile');
         const toggle = page.locator('.scheme-toggle');
         const target = await toggle.getAttribute('data-target');
         await toggle.click();
@@ -64,7 +89,7 @@ const { chromium } = require('playwright');
             await page.click('[data-tc-preset=' + value + ']');
             await checkPreset(value);
             for (const scheme of ['dark', 'light']) {
-                await page.click('[data-tc-scheme=' + scheme + ']');
+                await page.click('[data-tc-setting=scheme] input[value=' + scheme + '] + label');
                 const expected = value === 'quarkus'
                     ? ['rgb(248, 250, 252)', 'rgb(2, 6, 23)']
                     : ['rgb(237, 247, 248)', 'rgb(7, 30, 37)'];
@@ -92,6 +117,12 @@ const { chromium } = require('playwright');
         await finish('cancel');
         assert.deepEqual(await appearance(), initial);
         await open();
+        // M3 creates SelectOneButton widgets for these controls. Cancel replaces the editor.
+        const density = page.locator('[data-tc-setting=density]');
+        await density.locator('input[value=compact] + label').click();
+        await page.waitForSelector('html[data-p-density=compact]');
+        await density.locator('input[value=normal] + label').click();
+        await page.waitForFunction(() => document.documentElement.dataset.pDensity !== 'compact');
         await page.click('[data-tc-preset=glass]');
         await page.click('[data-tc-primary][title=purple]');
         await page.click('[data-tc-surface=stone]');
@@ -119,7 +150,7 @@ const { chromium } = require('playwright');
         await visit('/index.xhtml');
         await open();
         await page.click('[data-tc-preset=ocean]');
-        await page.click('[data-tc-scheme=light]');
+        await page.click('[data-tc-setting=scheme] input[value=light] + label');
         await finish('save');
         await toggle.click();
         await page.waitForFunction(() => PrimeFaces.ajax.Queue.isEmpty());
@@ -135,7 +166,7 @@ const { chromium } = require('playwright');
         assert.equal(await page.evaluate(() => document.documentElement.style.colorScheme), 'dark');
         await open();
         await page.click('[data-tc-preset=quarkus]');
-        await page.click('[data-tc-scheme=light]');
+        await page.click('[data-tc-setting=scheme] input[value=light] + label');
         await finish('save');
         await page.reload();
         await page.waitForLoadState('networkidle');

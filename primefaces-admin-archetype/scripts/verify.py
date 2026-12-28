@@ -149,7 +149,7 @@ def inspect_artifact(app):
                         raise RuntimeError(f'Development identity packaged in {jar.name} {name}')
 
 
-def verify_coexistence(work):
+def verify_coexistence(work, q3_version=None):
     """Exercise both installed archetypes without installing or publishing any artifact."""
     prefix, separator, qualifier = VERSION.rpartition('-Q')
     if not separator or qualifier.split('-')[0] not in ('3', '4'):
@@ -157,6 +157,8 @@ def verify_coexistence(work):
     apps = []
     for major in ('3', '4'):
         version = f"{prefix}-Q{major}{qualifier[1:]}"
+        if major == "3" and q3_version:
+            version = q3_version
         app = generate(work, f'portal-q{major}', version=version)
         pom = ElementTree.parse(app / 'pom.xml')
         runtime = pom.findtext('{*}properties/{*}quarkus.version', '')
@@ -227,8 +229,11 @@ def verify(work):
     inspect_artifact(ROOT / 'primefaces-admin-starter')
     with server(demo, dev=True, demo=True) as env:
         run(demo, 'node', SCRIPTS / 'appearance.cjs', 'demo', env=env)
-        for test in ['smoke', 'navigation', 'date-time', 'idle', 'changes', 'notifications']:
+        for test in ['smoke', 'navigation', 'date-time', 'idle', 'changes', 'notifications', 'locales']:
             run(demo, 'node', f'scripts/{test}.cjs', env=env)
+    # The account test needs an empty in-memory preference store.
+    with server(demo, dev=True, demo=True) as env:
+        run(demo, 'node', 'scripts/preference-accounts.cjs', env=env)
     print('Release checks passed', flush=True)
 
 
@@ -236,12 +241,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--coexistence', action='store_true',
                         help='Test both locally installed Q3 and Q4 archetypes without reinstalling')
+    parser.add_argument('--q3-version', help='Installed Q3 archetype when its milestone differs from Q4')
     args = parser.parse_args()
+    if args.q3_version and not args.coexistence:
+        parser.error('--q3-version requires --coexistence')
     if os.name != 'posix':
         raise SystemExit('Run this local browser suite on macOS or Linux.')
     run(SCRIPTS.parent, 'node', '-e', "require('playwright')")
     with tempfile.TemporaryDirectory(prefix='admin-verify-') as temp:
         if args.coexistence:
-            verify_coexistence(Path(temp))
+            verify_coexistence(Path(temp), args.q3_version)
         else:
             verify(Path(temp))

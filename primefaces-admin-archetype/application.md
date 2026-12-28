@@ -16,8 +16,12 @@ Use JDK 21 or newer. Run `./mvnw clean verify` and then `./mvnw quarkus:dev`.
 On Windows, use `mvnw.cmd`. Open [Home](http://localhost:8082/index.xhtml).
 
 This project targets Quarkus 3. Install or publish the matching
-`io.github.mullet:primefaces-admin-core:17.0.0-M2-Q3-SNAPSHOT` for new machines
+`io.github.mullet:primefaces-admin-core:17.0.0-M3-Q3-SNAPSHOT` for new machines
 and CI. Keep any optional Admin themes dependency at that same version.
+The supplied [preferences panel](ARCHITECTURE.md#editing-preferences) is optional.
+Keep it, reuse its fields on a dedicated page, or provide your own settings UI.
+A fixed theme works without the PrimeFaces configurator.
+
 Your application's own version can change independently. Check **About**
 to see the running Quarkus, Admin core and application versions.
 The application owns its menus, page templates, translations and security configuration.

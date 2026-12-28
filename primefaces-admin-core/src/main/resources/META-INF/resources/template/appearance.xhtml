@@ -1,4 +1,6 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets">
+    <!-- Serve the stylesheet directly so its relative font URLs resolve beside it. -->
+    <link rel="stylesheet" href="#{request.contextPath}/_static/primeicons/7.0.0/primeicons.css"/>
     <!-- Keep these synchronous even when PrimeFaces moves other scripts to the end of the body. -->
     <ui:fragment rendered="#{app.themePreferences}">
         <script src="#{resource['primefaces:theme.js']}" data-p-no-move="true"></script>

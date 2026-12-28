@@ -7,9 +7,10 @@
             <ui:repeat value="#{requestDesk.stages}" var="stage" varStatus="pos">
                 <div class="col-12 md:col-4">
                     <h:link outcome="/examples/board" styleClass="card flex align-items-center gap-3">
-                        <i class="pi #{stage eq 'New' ? 'pi-inbox' : stage eq 'In progress' ? 'pi-clock' : 'pi-check-circle'} request-stage-icon"
-                           data-request-stage="#{stage eq 'New' ? 'new' : stage eq 'In progress' ? 'in-progress' : 'resolved'}"
-                           aria-hidden="true"/>
+                        <span class="request-stage-icon" aria-hidden="true"
+                              data-request-stage="#{stage eq 'New' ? 'new' : stage eq 'In progress' ? 'in-progress' : 'resolved'}">
+                            <i class="pi #{stage eq 'New' ? 'pi-inbox' : stage eq 'In progress' ? 'pi-clock' : 'pi-check-circle'}"/>
+                        </span>
                         <span class="text-color font-semibold">#{msg['stage'.concat(pos.index)]}</span>
                         <strong class="text-3xl ml-auto">#{requestDesk.inStage(stage).size()}</strong>
                     </h:link>

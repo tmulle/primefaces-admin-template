@@ -26,9 +26,11 @@
                 </span>
                 <button type="button" id="user-display" aria-controls="topbar-menu" aria-expanded="false"
                         aria-label="#{msg.userMenu}, #{displayName}, #{jobTitle}">
-                    <h:graphicImage rendered="#{not empty avatarUrl}" value="#{avatarUrl}" alt="" styleClass="avatar"/>
+                    <h:graphicImage rendered="#{not empty avatarUrl}" value="#{avatarUrl}" alt="" styleClass="border-circle w-full h-full"/>
                     <ui:fragment rendered="#{empty avatarUrl}">
-                        <i class="avatar pi pi-user" aria-hidden="true"/>
+                        <span class="inline-flex align-items-center justify-content-center border-circle bg-primary w-full h-full" aria-hidden="true">
+                            <i class="pi pi-user"/>
+                        </span>
                     </ui:fragment>
                 </button>
 

@@ -1,6 +1,6 @@
 # PrimeFaces Admin Core
 
-This checkout targets Quarkus 3 with Admin version `17.0.0-M2-Q3-SNAPSHOT`.
+This checkout targets Quarkus 3 with Admin version `17.0.0-M3-Q3-SNAPSHOT`.
 See [using both Quarkus versions](../README.md#using-both-quarkus-versions)
 for side-by-side installation and generation.
 
@@ -48,3 +48,12 @@ To generate a standalone application from the starter, follow the
 ## License
 
 [MIT License](../LICENSE) · [Third-party notices](../THIRD-PARTY-NOTICES.md)
+
+## PrimeIcons
+
+PrimeFaces 17 M3 no longer bundles the PrimeIcons font. Core supplies
+`org.mvnpm:primeicons` at runtime. The shared `/template/appearance.xhtml`
+loads its CSS for normal and error pages. Keep the version in the stylesheet
+path aligned with the core POM. The direct static URL lets the browser resolve
+the relative font paths. After upgrading core, restart dev mode or rebuild
+the packaged application to pick up the dependency.

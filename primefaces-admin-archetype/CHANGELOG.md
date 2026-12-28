@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Load the PrimeFaces configurator adapter only when theme preferences are
+  enabled. Existing configurator users should follow the
+  [template update instructions](RELEASE.md#optional-theme-configurator).
+- Check the PrimeIcons and PrimeFlex stylesheet paths against the resolved
+  runtime dependencies during Maven tests.
+
 - Qualify all Admin modules with Q3 or Q4 so both archetypes and their
   dependencies can coexist. Generated applications retain their own versions.
 
@@ -12,7 +18,7 @@
   options. Show ISO 8601 on About when both saved selectors use it.
 - Keep the idle warning countdown live across tabs.
 
-- Upgrade PrimeFaces to 17.0.0-M2 and Quarkiverse PrimeFaces to 4.17.0-M2.
+- Upgrade PrimeFaces to 17.0.0-M3 and Quarkiverse PrimeFaces to 4.17.0-M3.
   Reinstall the core and archetype snapshots before generating a new portal.
 - Include the MIT license and third-party notices in the source distribution,
   generated projects and packaged artifacts.

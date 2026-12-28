@@ -56,7 +56,7 @@ async function capture(browser, staging) {
         await page.click('[data-tc-preset="' + theme + '"]');
         await page.waitForFunction(preset => [...document.styleSheets].some(sheet =>
             sheet.href?.includes('ln=primefaces-' + preset + '&')), theme);
-        await page.click('[data-tc-scheme="' + scheme + '"]');
+        await page.click('[data-tc-setting=scheme] input[value="' + scheme + '"] + label');
         await page.click('.pref-save');
         await page.locator('#preferences').waitFor({state: 'hidden'});
         await idle();
